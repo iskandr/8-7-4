@@ -1,0 +1,1008 @@
+% Build with pdftex -ini -interaction=nonstopmode -halt-on-error tensor-geometry.tex
+\input pdftexconfig.tex
+\input plain
+\pdfoutput=1
+\pdfinfo{/Title (How Far Does an Index Travel? Euclidean and Arithmetic Tensor Geometry)}
+\pdfpagewidth=595bp \pdfpageheight=842bp
+\hoffset=-12bp \voffset=-22bp \hsize=475bp \vsize=740bp
+\font\titlefont=cmssbx10 at 25pt
+\font\subtitle=cmssbx10 at 14pt
+\font\label=cmssbx10 at 10pt
+\font\caption=cmss10 at 10pt
+\font\body=cmr10 at 12pt
+\font\bodyit=cmti10 at 12pt
+\font\bodybf=cmbx10 at 12pt
+\font\mathi=cmmi10 at 12pt
+\font\maths=cmsy10 at 12pt
+\font\mathe=cmex10 at 12pt
+\font\mathb=msbm10 at 12pt
+\font\srm=cmr8 \font\smi=cmmi8 \font\ssy=cmsy8
+\textfont0=\body \textfont1=\mathi \textfont2=\maths \textfont3=\mathe
+\scriptfont0=\srm \scriptfont1=\smi \scriptfont2=\ssy
+\def\rm{\fam0\body}\def\it{\bodyit}\def\bf{\bodybf}
+\def\ink{\pdfliteral{0.075 0.154 0.23 rg 0.075 0.154 0.23 RG}}
+\def\teal{\pdfliteral{0.0 0.38 0.38 rg 0.0 0.38 0.38 RG}}
+\def\red{\pdfliteral{0.72 0.22 0.08 rg 0.72 0.22 0.08 RG}}
+\def\grey{\pdfliteral{0.28 0.36 0.42 rg 0.28 0.36 0.42 RG}}
+\def\link#1#2{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}\teal #2\ink\pdfendlink}
+\def\base{https://github.com/openai/math/blob/main/preprints/}
+\def\euclid{\base Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}
+\def\arith{\base Arithmetic-tensor-geometry-December-11-2026}
+\def\dec#1{\base #1-December-11-2026/paper.pdf}
+\def\nov#1{\base #1-November-24-2026/paper.pdf}
+\def\logg{\log_2}
+\def\real{\hbox{\mathb R}}\def\rat{\hbox{\mathb Q}}
+\def\rad{\mathop{\rm rad}}\def\rank{\mathop{\rm rank}}
+\def\Pcal{{\cal P}}
+\long\def\call#1{\par\vskip 8pt\hbox{\red\vrule width 2.5pt\ink\hskip 12pt\vbox{\hsize=451bp\parskip=0pt\noindent #1\par}}\vskip 3pt}
+\def\fig#1#2{\par\vskip 7pt\hbox to\hsize{\vbox to #1bp{\vfil\hbox{\spaceskip=0.001pt\ignorespaces #2}}\hfil}\vskip 6pt}
+\def\draw#1{\pdfliteral{q #1 Q}}
+\def\at#1#2#3{\hbox to 0pt{\kern #1bp\raise #2bp\hbox to0pt{\hss\spaceskip=0pt #3\hss}\hss}}
+\def\legend#1#2#3{\at{#1}{#2}{\caption #3}}
+\output={\shipout\box255\advancepageno}
+\rm\baselineskip=16pt \parskip=5pt \parindent=0pt
+\abovedisplayskip=7pt \belowdisplayskip=6pt
+\abovedisplayshortskip=4pt \belowdisplayshortskip=5pt
+\tolerance=1500 \emergencystretch=12pt
+
+\def\one{{\bf 1}}
+\def\ind#1{{\bf 1}_{#1}}
+\def\pp#1{\pi_{#1}}
+\def\alg{\overline{\rat}}
+\def\CC{\hbox{\mathb C}}
+\def\ZZ{\hbox{\mathb Z}}
+
+\pdfcatalog{/PageMode /UseOutlines /PageLayout /OneColumn}
+\font\bigtitle=cmssbx10 at 33pt
+\font\deck=cmr10 at 19pt
+\font\chapter=cmssbx10 at 21pt
+\font\minor=cmssbx10 at 12.8pt
+\font\num=cmssbx10 at 11pt
+\font\reftext=cmr10 at 11pt
+\def\jump#1#2{\leavevmode\pdfstartlink attr{/Border [0 0 0]} goto name{p#1}\teal #2\ink\pdfendlink}
+\def\ref#1{\jump{31}{[#1]}}
+\def\otherref#1{\jump{32}{[#1]}}
+\def\page#1#2#3#4{\pdfoutline goto name{p#1}{#2. #3}
+\vbox to\vsize\bgroup\pdfdest name{p#1} xyz\ink
+\def\idx{#1}
+\hbox to\hsize{\label\jump{1}{HOW FAR DOES AN INDEX TRAVEL?}\hfil\grey #4\ink}
+\vskip8pt\hrule height .45pt\vskip18pt
+\hbox{\chapter\teal #2\quad\ink #3}\vskip10pt}
+\def\heading#1{\par\vskip 8pt plus 1fil\hbox{\minor\teal #1\ink}\nobreak\vskip2pt\nobreak}
+\def\bottom#1{\par\vskip 12pt plus 1.7fil\grey\hrule height .4pt\vskip7pt
+\hbox to\hsize{\vtop{\hsize=439bp\caption\baselineskip=12.4pt\parskip=0pt\rightskip=0pt plus 1fil #1\par}\hfil\num\teal\folio\ink}
+\egroup\eject}
+\def\toc#1#2#3{\par\hbox to\hsize{\hbox to34bp{\label\teal #1\ink\hfil}\jump{#1}{\bodybf #2}\hfil\caption #3}}
+\def\entry#1#2#3{\par\smallskip\hbox{\hbox to44bp{\label\teal [#1]\ink\hfil}\vtop{\hsize=430bp\reftext\baselineskip=14pt\rightskip=0pt plus 1fil #2\enspace #3\par}}}
+\def\case#1{{\bf #1.}\enspace}
+\def\eps{\varepsilon}
+\def\floor#1{\lfloor #1\rfloor}
+\def\abs#1{\left|#1\right|}
+\def\price{H}
+\def\why#1{\par{\teal\label QUESTION\ink}\quad #1\par}
+\def\EE{\hbox{\mathb E}}
+\def\FF{\hbox{\mathb F}}
+\def\Frob{\mathop{\rm F}}
+\def\spanop{\mathop{\rm span}}
+\def\im{\mathop{\rm im}}
+\def\VP{\hbox{\rm VP}}\def\VNP{\hbox{\rm VNP}}
+\def\lnat{\mathop{\rm ln}}
+
+
+\pdfoutline goto name{p1}{How far does an index travel?}
+\vbox to\vsize\bgroup\pdfdest name{p1} xyz\ink
+\hbox to\hsize{\label\teal EXPOSITORY PAPER\hfil\grey 12 DECEMBER 2026\ink}
+\vskip 9pt\hrule height .5pt\vskip 17pt
+\hbox{\bigtitle How far does an index travel?}
+\vskip 10pt
+\hbox{\deck Euclidean and arithmetic tensor geometry}
+\vskip 14pt
+\fig{102}{
+\draw{0 .38 .38 RG 1.7 w 9 48 m 102 48 l S
+169 12 m 169 85 l 242 85 l 242 12 l h S
+318 12 m 318 85 l 391 85 l 391 12 l h S
+.72 .22 .08 RG 1.8 w 169 12 m 242 85 l 169 85 m 242 12 l S
+318 85 m 354.5 63 l 391 85 l 318 12 m 354.5 34 l 391 12 l S
+.075 .15 .23 RG 2.5 w 354.5 34 m 354.5 63 l S
+.075 .15 .23 rg 6 45 6 6 re 99 45 6 6 re 166 9 6 6 re 166 82 6 6 re 239 9 6 6 re 239 82 6 6 re 315 9 6 6 re 315 82 6 6 re 388 9 6 6 re 388 82 6 6 re 351.5 60 6 6 re 351.5 31 6 6 re f}
+\at{55}{59}{$i$}\at{134}{45}{$\longrightarrow$}\at{280}{45}{$\longrightarrow$}
+\at{366}{45}{$s$}\legend{441}{56}{a choice}\legend{441}{41}{of pairing}}
+\vskip 8pt
+{\label\teal ABSTRACT\ink}\quad
+How many squares are needed to multiply two sums of squares? For $n$ a power of two, $n$ bilinear squares suffice modulo 4. Modulo 8 the minimum is $n^{\sqrt2+o(1)}$ as $n$ grows. The extra bit lets us pass from a polynomial to an integer tensor. The square root comes from moving two points inside a square.
+
+We start from matrix rank and Strassen's spectrum. One inequality for moving tensor indices gives a common proof of a quantum rank inequality and the Loomis--Whitney projection theorem. A different inequality controls sums of competing computations. We use this distinction to prove circuit lower bounds that survive coefficient errors and imperfect correlation. Finally we follow the arithmetic comparison from divisibility to heights and the periods of logarithms.
+\heading{Contents}
+\toc{2}{I. From matrices to placed tensors}{Operations, prices and mean width}
+\toc{6}{II. One tensor, many cuts}{Ranks, shadows and an elementary proof}
+\toc{10}{III. Many tensors, one placement}{Sums, paths and grids}
+\toc{12}{IV. Measuring two errors}{Determinants and arithmetic stability}
+\toc{15}{V. One more bit}{Bilinear squares and circuit lower bounds}
+\toc{19}{VI. Approximate computation}{Errors and correlation}
+\toc{22}{VII. Places and periods}{Heights, prime factors and logarithms}
+\toc{29}{Exercises and solutions}{Eight problems with worked answers}
+\toc{31}{References}{Sources and scope of the results}
+\toc{33}{Teaching guide and seven seminars}{Strassen, geometry and arithmetic}
+\bottom{Parts I--VI assume linear algebra, calculus and congruences. Part VII also uses elementary number fields and Galois theory. The geometric arguments assume the cited 2026 preprints. We give independent proofs where indicated. Contents and references are linked.}
+
+\page{2}{1.1}{An index is an instruction to agree}{I    /    FROM MATRICES TO PLACED TENSORS}
+A dot product uses the same address twice. In $x_1y_1+x_2y_2$ the two lists may contain any numbers, but each pair of factors must come from the same position. The coefficient matrix is
+$$ D_2=e_1\otimes e_1+e_2\otimes e_2=\pmatrix{1&0\cr0&1\cr}.$$
+In this paper the entries of a tensor belong to a field $F$ and its index sets are finite. An order-three tensor $T$ is simply the table $T_{ijk}$, or equivalently the multilinear form $\sum T_{ijk}x_i y_j z_k$. In chosen bases it is the vector $\sum T_{ijk}e_i\otimes e_j\otimes e_k$. Use the table to read coefficients and the vector to apply linear maps.
+\heading{The two operations to try first}
+\case{Change a list} A linear map $A$ on the first factor produces the table with entries $\sum_i A_{ui}T_{ijk}$. A tensor obtained by applying a map at each factor is called a {\it restriction}. We allow rectangular maps, including maps to scalars. For matrices this gives $M\mapsto AMB^{\rm t}$. It can decrease rank. Invertible maps can be undone.
+
+\case{Make two independent choices} If $T$ and $U$ have the same number of factors, their grouped tensor product has entries
+$$ (T\otimes U)_{(i,i'),(j,j'),(k,k')}=T_{ijk}\,U_{i'j'k'}.$$
+Two independent copies of $D_2$ give $D_4$ after relabeling. A single shared bit copied to four readers still has only two choices. This distinction will account for a factor of two in our first geometric example.
+\heading{A wire and a joint operation}
+The identity table $D_q=\sum_{i=1}^q e_i\otimes e_i$ is a {\it wire}. To see the name, sum against one end. The result $\sum_j\delta_{ij}x_j=x_i$ supplies the list at the other end.
+
+Place a wire of size $q$ between $A$ and $B$, another between $B$ and $C$. At $B$ the two indices can be used jointly. The functional $e_i\otimes e_j\mapsto\delta_{ij}$ turns
+$$ \sum_{i,j} e_i^A\otimes (e_i\otimes e_j)^B\otimes e_j^C
+ \quad\hbox{into}\quad\sum_i e_i^A\otimes e_i^C.$$
+We have joined two wires. Any cost that respects local operations and adds on independent wires must obey the triangle inequality on these three sites.
+\bottom{All logarithms are binary through Part VI unless written $\ln$. Superscripts on basis vectors indicate sites. For a first reading, work out the last displayed operation with $q=2$ before continuing.}
+
+\page{3}{1.2}{What should count as a cost?}{I    /    FROM MATRICES TO PLACED TENSORS}
+Suppose a tensor has several indices at the same site. Group them into one factor there. A restriction now means a separate linear operation at each site, which may use all the site's indices at once. Whether two positions coincide matters. A matrix at one site can be supplied by a local map from a scalar. The same matrix between two sites can carry a label.
+
+For fixed sites $S$, consider a numerical invariant $\Phi$ obeying the following arithmetic. For tensors $T,U$ on those sites,
+$$\Phi(T\otimes U)=\Phi(T)\Phi(U),\qquad
+  \Phi(T\oplus U)=\Phi(T)+\Phi(U).$$
+It is nonnegative, is one on nonzero simple tensors $v_1\otimes\cdots\otimes v_d$, is zero at zero, and cannot increase under restrictions. Such an invariant is a {\it spectral point}. A nonzero tensor has value at least one by extracting a nonzero entry.
+\heading{Why two kinds of addition appear}
+In $T\oplus U$ every site has separate blocks for the two summands. All entries with a mixture of blocks vanish. For two sites this is block diagonal juxtaposition. When the original formats agree, the map $(x,y)\mapsto x+y$ at each site sends this direct sum to $T+U$. Hence
+$$\Phi(T+U)\le\Phi(T)+\Phi(U).$$
+The distinction is useful when computing a polynomial. An algorithm may add two terms with cancellations, even though the proof temporarily keeps their labels apart.
+
+\case{Two sites force rank} Gaussian elimination turns a matrix of rank $r$ into $D_r$ with zero rows and columns appended. Removing and restoring zeros are restrictions. Since $D_r$ is a direct sum of $r$ units, $\Phi(M)=r$. Taking a logarithm makes independent costs additive.
+\heading{Many sites give many ranks}
+Choose a subset $I$ of the factors. Combine its indices into a row, the others into a column. The rank $r_I(T)$ of this {\it flattening} is a spectral point for a nontrivial cut of the sites. A wire has rank $q$ if the cut separates its endpoints and rank one otherwise. Different cuts may report very different answers.
+
+For $T_{ijkl}=\delta_{ik}\delta_{jl}$, the cut $ij\mid kl$ gives an identity matrix of size $q^2$. The cut $ik\mid jl$ gives an outer product of two lists and rank one. Keep this table in mind. It will be the target on page 16.
+\bottom{Strassen's asymptotic spectrum \otherref{St} is developed on \jump{34}{pages 34--38}, starting with seven products. A tensor power $T^{\otimes n}$ repeats an experiment independently at the same sites.}
+
+\page{4}{1.3}{A geometry for shared labels}{I    /    FROM MATRICES TO PLACED TENSORS}
+Put the factors at points $x_1,\ldots,x_d$ of a Euclidean space. For a nonempty set of sites $I$ write $D_I(q)=\sum_{j=1}^q\bigotimes_{x\in I} e_j$. It is a common $q$-valued label, with a scalar at unused sites. The two-site case should cost distance times $\log q$. What cost can we give it on a triangle?
+\call{{\bf Euclidean price theorem} \ref{E}.\quad Over every field there is a compatible assignment $H(T;x)$ to placed tensors. For a fixed set $S$ of distinct sites of positive diameter it has the form $W(S)\log\Phi_S(T)$ for a spectral point. A shared label costs $W(I)\log q$, where $W$ is normalized mean width. In the plane $W(I)$ is half the perimeter of the convex hull, with the length for a segment and zero for a point.}
+Compatible means that adding or deleting a trivial factor at another site does not change $H$. Write $H(0)=-\infty$. A nonzero tensor concentrated at one site costs zero. While $\Phi_S$ depends on $S$, the cost of a wire is unchanged by the presence of other sites.
+\fig{115}{
+\draw{0 .38 .38 RG 2 w 24 58 m 104 58 l S 195 32 m 275 32 l 235 101 l h S 365 32 m 445 32 l 405 101 l h S
+0.075 0.154 0.23 rg 21 55 6 6 re 101 55 6 6 re 192 29 6 6 re 272 29 6 6 re 232 98 6 6 re 362 29 6 6 re 442 29 6 6 re 402 98 6 6 re f}
+\at{64}{66}{$i$}\at{235}{55}{$i$}\at{373}{68}{$i$}\at{437}{68}{$j$}\at{405}{40}{$k$}
+\legend{64}{10}{One wire / cost 1}\legend{235}{10}{One shared bit / cost 1.5}\legend{405}{10}{Three bits / cost 3}}
+All edges above have length one. The middle triangle has just two allowed assignments, $000$ and $111$. On the right the three edges choose independent bits. A vertex there receives two labels.
+
+\heading{Why half the perimeter?}
+Project a convex polygon onto the line in direction $u=(\cos\theta,\sin\theta)$. Walking around its boundary takes the shadow once from its minimum to maximum and back. Thus twice the shadow length is $\sum_e |e\cdot u|$ over edge vectors $e$. Since $\int_0^\pi |\cos\theta|\,d\theta=2$, integrating the shadow length gives the perimeter.
+
+The same integral for a unit segment gives two. Dividing by two normalizes the segment and explains the planar formula. In any dimension use average shadow length divided by the average for a unit segment in that dimension. Equivalently,
+$$W(I)=\sqrt{2\pi}\,\EE\max_{x\in I}\langle g,x\rangle$$
+for a standard Gaussian vector $g$. This calculation identifies the geometry. The existence of compatible spectral points realizing it is the deep assertion.
+\bottom{Each vertex on the right holds an ordered pair of bits. The tensor represents $\sum_{i,j,k}X_{ij}Y_{jk}Z_{ki}$. On \jump{38}{page 38} we measure matrix multiplication. The polygon calculation is Cauchy's projection formula in dimension two.}
+
+\page{5}{1.4}{Two triangle inequalities}{I    /    FROM MATRICES TO PLACED TENSORS}
+Two quite different additions recur in the proofs. The first keeps the tensor fixed and adds lists of positions. The second keeps the positions fixed and adds tensors. Confusing them would turn most of the arguments below into false proofs.
+\heading{Move the same indices}
+The system in \ref{E} can be chosen translation invariant, invariant under rotations and reflections, homogeneous under positive dilations and jointly convex in the positions. For nonzero $T$ put $p_T(x)=H(T;x)$. Homogeneity and midpoint convexity give
+$$p_T(x+y)=2p_T((x+y)/2)\le p_T(x)+p_T(y). \eqno (1)$$
+Reflection gives symmetry, so $p_T$ is a seminorm. It can vanish on a nonzero placement. For instance, separate the factors of a simple tensor as far as desired. No label needs to be communicated. On a line the placement $\ind I$ has a 1 at exactly the indices of $I$. The two-site rule gives $p_T(\ind I)=\log r_I(T)$.
+\heading{Add different tensors}
+Write $W=W(S)>0$. The direct sum argument of page 3 gives, at fixed outputs,
+$$H\left(\sum_{j=1}^m T_j\right)
+ \le W\log\left(\sum_j 2^{H(T_j)/W}\right)
+ \le\max_j H(T_j)+W\log m. \eqno (2)$$
+Compatibility allows different auxiliary sites in the constructions of different terms. Contract the interior first, then apply (2) at the common outputs. An invertible scalar rescaling has no effect.
+\heading{A local estimate for moving one index}
+Moving a $q$-valued index from $x$ to $y$ increases price by at most $\|x-y\|\log q$. Introduce a wire and contract the old index at $x$. Reverse the move to bound the absolute difference. For a label already readable at both $x$ and $y$, the copying inequality of \ref{E} gives a sharper cost for appending a copy at $z$,
+$$ {1\over2}(\|x-z\|+\|z-y\|-\|x-y\|)\log q.$$
+For a single shared label the increase is exact by page 4. For a general tensor, readability means the two local spaces split into labeled blocks and the tensor uses only matching blocks. A copy between existing readers costs zero.
+\bottom{Equation (1) concerns positions of one object. Equation (2) concerns a sum of objects. Only (1) requires the choice of a globally symmetric homogeneous system. The fixed-placement estimate holds for each compatible system with the stated label prices.}
+
+\page{6}{2.1}{A rank inequality in one picture}{II    /    ONE TENSOR, MANY CUTS}
+Take a nonzero array $T_{abcd}$ over any field. Make it a matrix in four ways. Write $r_A$ for the rank with row index $a$ and column index $(b,c,d)$. Write $r_{AB}$ for the rank with row $(a,b)$ and column $(c,d)$, and similarly for the other cuts.
+\call{{\bf The four-party rank inequality.}\quad $r_A^2\le r_{AB}\,r_{AC}\,r_{AD}$.\par
+If the three pair cuts all have rank at most $100$, then $r_A$ is at most $1{,}000$.}
+\heading{Put each index at zero or one}
+
+Let $p=p_T$ be the seminorm of (1) on four real coordinates. We want three terms on the right, so write down the three indicator vectors. The positions of $B,C,D$ balance one another exactly.
+\fig{116}{
+\draw{.91 .96 .95 rg 149 26 42 72 re f .7 .78 .79 RG .6 w 62 24 m 400 24 l S}
+\def\lineup#1#2#3#4#5#6{\legend{102}{#1}{#2}\at{170}{#1}{#3}\at{226}{#1}{#4}\at{282}{#1}{#5}\at{338}{#1}{#6}}
+\lineup{104}{}{$A$}{$B$}{$C$}{$D$}
+\lineup{80}{$AB$}{$1$}{$1$}{$0$}{$0$}
+\lineup{58}{$AC$}{$1$}{$0$}{$1$}{$0$}
+\lineup{36}{$AD$}{$1$}{$0$}{$0$}{$1$}
+\lineup{5}{\label\teal SUM\ink}{\teal$3$\ink}{$1$}{$1$}{$1$}}
+Subtract one from every entry of the sum. What remains is two copies of the placement for $A$. The triangle inequality gives the entire proof.
+$$2\log r_A=p(3,1,1,1)\le p(\ind{AB})+p(\ind{AC})+p(\ind{AD}).$$
+\heading{Why the square appears}
+Cadney, Huber, Linden and Winter prove this for complex quantum states by first making a reduced state maximally mixed, then using two entropy inequalities. Their $r_{BC}$ equals $r_{AD}$ by transposition. The picture explains the square and works in every characteristic.
+
+
+\case{Equality} Give $A$ three independent $q$-valued labels, one shared with each of $B,C,D$. Isolating $A$ cuts all three wires, so $r_A=q^3$. Every two-against-two cut crosses two wires, so the three ranks on the right are $q^2$. The inequality is sharp at every $q$.
+\bottom{See \otherref{CH}, Theorem 2. For a complex pure state, flattening into $M$ gives the reduced matrix $MM^*$ on the row factors, of rank $\rank M$. This explains the quantum terminology. See \jump{39}{page 39} for a cube and \jump{9}{page 9} for a second proof.}
+
+\page{7}{2.2}{A box inside the projection data}{II    /    ONE TENSOR, MANY CUTS}
+Let $E$ be a nonempty finite set of $d$-tuples. The projection $\pi_S E$ keeps just the coordinates in $S$. Can one box have the same volume as $|E|$ and fit under every projection count simultaneously? Its side lengths may be real. Only the sizes matter.
+\call{{\bf Discrete Bollob\'as--Thomason box theorem.}\quad There exist $b_i\ge1$ such that
+$$\prod_{i=1}^d b_i=|E|,\qquad\prod_{i\in S} b_i\le|\pi_S E|\quad\hbox{for every } S.$$}
+\heading{One extra index remembers the point}
+Make a table with one index for each coordinate and a reference index $R$ whose possible values are the points of $E$. In basis notation the tensor is
+$$T_E=\sum_{x\in E}e_{x_1}\otimes\cdots\otimes e_{x_d}\otimes e_x.$$
+Keep $R$ at zero. Across a cut $S$, the nonzero rows are precisely the different projections $x_S$. Two different rows have disjoint supports because the column contains $x$. Thus $r_S=|\pi_S E|$. Without the reference index, even a full rectangular array of ones would give rank one.
+\heading{Touch the price at a single point}
+Write $p(u)$ for the line price of this table at $(u_1,\ldots,u_d,0)$. Take a supporting linear functional $w$ for this seminorm at the all-ones vector $\one$. In other words,
+$$ w\cdot u\le p(u)\quad\hbox{for every }u,\qquad
+ w\cdot\one=p(\one)=\log_2|E|.$$
+Such a functional exists by the supporting hyperplane theorem, or by extending the linear functional $t\one\mapsto t\,p(\one)$ dominated by $p$.
+
+Evaluate at each $\ind S$. It gives $\sum_{i\in S}w_i\le\log_2|\pi_S E|$. Taking $S$ to omit just $i$ shows $w_i\ge \log_2|E|-\log_2|\pi_S E|\ge0$. Exponentiate with $b_i=2^{w_i}$. This single choice works for every projection.
+\heading{A concrete box}
+For $E=\{000,001,010,100\}$, each two-coordinate projection has three points. By symmetry one can average the six permutations of a feasible $w$. This gives the cube with side $4^{1/3}$, whose face area $4^{2/3}$ is less than three.
+\bottom{The extra reference index is a purification of the uniform distribution on $E$ \otherref{CH}. For the box theorem and its relation to entropy see \otherref{BT}. Real side lengths are allowed even though the sets being counted are discrete.}
+
+\page{8}{2.3}{Shadows, triangles and boundaries}{II    /    ONE TENSOR, MANY CUTS}
+Suppose $S_1,\ldots,S_m$ are subsets of the coordinate positions $[d]$ and each position is in exactly $k$ of them, with $k>0$. Add the indicator vectors and use the triangle inequality with the reference index fixed at zero.
+$$\sum_j\ind{S_j}=k\one\quad\Longrightarrow\quad
+ |E|^k\le\prod_j|\pi_{S_j} E|.$$
+This is the uniform cover inequality. For finite sets the same conclusion holds if each coordinate occurs at least $k$ times. Delete surplus occurrences, which can only decrease projection counts. For arbitrary tensor ranks the exact-cover argument still works, but ranks need not decrease on deletion. A wire between 1 and 2 has $r_{12}=1$ and $r_1=q$.
+\heading{1. How big can a set with three small shadows be?}
+Take $S_j$ to be the three coordinate pairs. Every coordinate occurs twice, so the discrete Loomis--Whitney inequality in dimension three reads
+$$|E|^2\le|\pi_{12} E|\,|\pi_{13} E|\,|\pi_{23} E|.$$
+If all three shadows have at most 100 points, there are at most 1,000 points. The $10$ by $10$ by $10$ cube attains this. For three coordinates, page 6 with the reference playing the role of $A$ proves exactly this bound.
+\heading{2. How many triangles can $m$ edges support?}
+For a graph containing a triangle, let $E$ be the ordered triples that form triangles in a simple graph. Each triangle gives six triples. Every two-coordinate projection is contained in the set of $2m$ oriented edges. Thus the number $t$ of triangles satisfies
+$$ (6t)^2\le(2m)^3,\qquad t\le (2m)^{3/2}/6.$$
+Complete graphs approach equality. More generally, for any fixed simple $k$-regular graph on $v$ labeled vertices, $k>0$, cover the positions by its edges. The number of labeled embeddings is at most $(2m)^{v/2}$, since there are $kv/2$ edges in the cover.
+\heading{3. Which finite lattice sets expose the fewest edges?}
+Let $E\subset\ZZ^d$ be finite and nonempty. Count nearest-neighbor edges with just one endpoint in $E$. Every occupied line parallel to coordinate $i$ contributes at least two. Let $s_i$ count these lines, the projection size after dropping $i$. For $d\ge2$,
+$$|\partial E|\ge 2\sum_i s_i\ge 2d\big(\prod_i s_i\big)^{1/d}
+  \ge 2d|E|^{(d-1)/d}.$$
+The last inequality uses the $d$ projections, each coordinate occurring $d-1$ times. Cubes attain the bound, since every occupied line has one interval and the shadows have equal size.
+\bottom{Compare \otherref{Count} for entropy and projection proofs. In a graph with no triangles the triangle bound is automatic. For a regular graph with no embeddings the same convention applies.}
+
+\page{9}{2.4}{An independent proof by elimination}{II    /    ONE TENSOR, MANY CUTS}
+The geometry suggests a useful question. Can we find the same box of numbers directly for the ranks of an arbitrary array? Yes. The proof needs just echelon form and entropy.
+\call{{\bf Claim.} Take a nonzero tensor on $d$ coordinates and a reference $R$. There are real $b_i\ge1$ with $\prod_i b_i=r_R$ and $\prod_{i\in S}b_i\le r_S$ for every subset of the $d$ coordinates.}
+\heading{Step 1. Turn ranks into a set of pivot positions}
+Regard the array as a matrix with rows indexed by all $d$ coordinates and columns indexed by $R$. Call its column space $W$. Order the rows lexicographically. Let $E$ be all possible first nonzero positions of vectors in $W$. Echelon form gives $|E|=\dim W=r_R$.
+
+Fix $x\in E$ and a vector leading at $x$. Freeze every coordinate outside $S$ at the corresponding value of $x$. The resulting slice leads at $x_S$, because fixing the other coordinates preserves the lexicographic order on $S$.
+
+The slice belongs to the column space of the flattening with rows indexed by $S$. Indeed it is the original linear combination of the $R$ columns with the frozen coordinates fixed. Distinct leading positions give independent vectors. Thus
+$$ |\pi_S E|\le r_S\qquad\hbox{simultaneously for all }S.$$
+\heading{Step 2. Build the side lengths by revealing coordinates}
+For probabilities $p_j$, Shannon entropy is $-\sum p_j\log p_j$, omitting zeros. It is concave since $-t\log t$ is concave, so averaging distributions increases entropy relative to the average, and the uniform distribution maximizes it by symmetry.
+
+Choose $X$ uniformly from $E$. Let $w_i$ be the conditional Shannon entropy in bits of $X_i$ given the earlier coordinates. Equivalently it is the average of the negative logarithm of the conditional probability of the observed symbol. Define $b_i=2^{w_i}$.
+
+The conditional probabilities multiply to $1/|E|$, so $\sum_i w_i=\log_2|E|$. When revealing just the coordinates in $S$, we condition on less information. Each conditional entropy can only increase, by concavity of entropy. The entropy of the resulting projection is at most the logarithm of its support size. Hence
+$$\sum_{i\in S}w_i\le H(X_S)\le\log_2|\pi_S E|\le\log_2 r_S.$$
+This proves the claim. For page 6 take $R=A$ and multiply the three pair bounds on $B,C,D$. Each side length occurs twice.
+\bottom{This proof also handles covers with excess multiplicity, since the $b_i$ are at least one. What fails on page 8 is the argument by deleting indices from cut ranks. The pivot proof avoids that step.}
+
+\page{10}{3.1}{When every cut gives the same answer}{III    /    MANY TENSORS, ONE PLACEMENT}
+The line argument uses only ranks of matrices. To see what the plane adds, we need an example where even the complete list of cut ranks cannot distinguish two tensors. Place three indices at the vertices of a unit equilateral triangle. For $d\ge2$ let
+$$\eqalign{Y&=\sum_{j=1}^d e_j\otimes e_j\otimes e_j,\cr
+ U&=\sum_{j=2}^d (e_1\otimes e_j\otimes e_j+
+ e_j\otimes e_1\otimes e_j+e_j\otimes e_j\otimes e_1).\cr}$$
+Across any cut the rank of $Y$ is $d$. For $U$ consider the first index. Row 1 has positions $(j,j)$ with $j\ge2$. Row $j\ge2$ has positions $(1,j)$ and $(j,1)$. These rows have disjoint nonempty supports. Symmetry gives rank $d$ for every cut.
+\heading{Use the same triangle three times}
+$Y$ shares one label among three readers. In $U$ collect the terms according to the location of $e_1$. Each group is a single wire between the other two points, accompanied by a fixed vector. Equation (2) now gives
+$$ H(Y)={3\over2}\log d,\qquad
+ H(U)\le\log(d-1)+{3\over2}\log 3.$$
+For $d=64$ the prices are 9 and at most $8.36$. The gap grows like half a logarithm. In particular, for $d=64$ no separate linear maps at the three points can turn $U$ into $Y$, even though each individual matrix comparison permits it.
+\heading{Why the obvious average fails}
+Could we simply average logarithms of cut ranks? A square gives a warning. Take a horizontal binary wire and a vertical one, with scalar factors at the unused corners. Their ranks at the two midline cuts are $(2,1)$ and $(1,2)$. Their direct sum has ranks $(3,3)$. The geometric mean of the two ranks would assign the summands $\sqrt2$ each and the sum 3. Since $3>2\sqrt2$, it violates even subadditivity before taking logarithms.
+\call{A different cut can favor each summand. A compatible price makes one comparison for the whole sum. We will use exactly this advantage for two competing circuits on page 18.}
+\bottom{The example in \ref{A}, introduction, uses the small Coppersmith--Winograd tensor. The direct sum example is from \ref{E}, section 1.1. The numerical separation is a bound on local conversion.}
+
+\page{11}{3.2}{From a matrix chain to a grid}{III    /    MANY TENSORS, ONE PLACEMENT}
+Attach a label in $\{1,\ldots,q\}$ to each edge of a graph. At a vertex $v$ put a table $X_v$ with one index per incident edge. The {\it state sum} is
+$$ Z_{G,q}=\sum_{\ell:E(G)\to [q]}\prod_{v} X_v(\ell|_{E(v)}).$$
+Here $[q]=\{1,\ldots,q\}$, $E(v)$ lists the incident edges and all entries are distinct variables. For any selection of one entry per vertex the coefficient is one precisely when both ends of every edge select the same label. Thus the coefficient tensor is a product of wires.
+\heading{A computation where reuse matters}
+Take a row $x$, then $n-2$ square matrices $A_1,\ldots,A_{n-2}$ of order $n$, then a column $y$, with a fresh variable in every entry. How many additions and multiplications does it take to write the scalar
+$$x A_1 A_2\cdots A_{n-2} y\,?$$
+Computing and retaining each intermediate row uses $O(n^3)$ arithmetic operations. In a formula, the computation is a tree. If an intermediate result is needed twice, its whole subexpression occurs twice. The path theorem in the Euclidean series says that even the best such formula needs $n^{\Omega(\log\log n)}$ operations over any field.
+
+To see the path, expand the product. Each index shared between two neighbors becomes an edge label. Each matrix entry depends on the labels to its left and right. This gives the path state sum with $q=n$.
+\heading{Why a grid is harder}
+On an $n$ by $n$ square grid, give each edge one of $n$ labels. A labeling selects one variable per vertex, so its weight is an easy product of $n^2$ variables. Sum those weights over all labelings.
+
+This is the grid polynomial of the hierarchy paper. A single weight can be computed efficiently given the labels, which puts the sum in VNP. The paper gives a circuit size lower bound $n^{\Omega((\log n)^{1/12})}$, ruling out polynomial-size circuits even with reuse. VP requires polynomial degree and polynomial-size arithmetic circuits. This gives VP $\ne$ VNP. The geometry is applied to the coefficient table, where each edge imposes equality of its two endpoint labels.
+
+\heading{Where the argument needs more}
+Each edge of length $\ell$ contributes $\ell\log q$. To turn that fact into a circuit lower bound one also needs to decompose what a small circuit computes into terms with controlled costs. The hierarchy paper proves such decompositions. Page 18 makes this step explicit in a restricted model.
+\bottom{Results quoted from \ref{Grid}, Theorem 1.1. For the grid take $q=n$. Encode each label in binary and give unused codes weight zero. A vertex has at most $n^4$ entries, so a polynomial-size circuit can select its entry by testing the possible codes.}
+
+\page{12}{4.1}{A matrix that can lose half its rank}{IV    /    MEASURING TWO ERRORS}
+So far every tensor identity has been exact. Arithmetic gives two different ways for a table to be close to a target. An entry may be small in absolute value. It may instead be divisible by a large power of a prime. To see why both matter, try the following problem.
+Put $m=2n$. Start with $mI_n$. You can add any multiple of $m^2$ to any entry, then change each entry by at most one. How small can the real rank become?
+\call{\bf Exact answer.\rm\quad Among matrices $A=mI_n+m^2 K+E$ with $K,E$ integral and $|E_{ij}|\le1$, the minimum rank is $\lceil n/2\rceil$.}
+\heading{One block for every pair}
+Pair up the coordinates. For each pair use the following block, and keep a final $[m]$ if $n$ is odd.
+$$\pmatrix{m&1\cr m^2&m\cr}
+ =\pmatrix{1\cr m\cr}\pmatrix{m&1\cr}.$$
+The $1$ is a small change. The $m^2$ is a large divisible change. With only the small changes, strict diagonal dominance forces full rank. With only multiples of $m^2$, divide by $m$ and take the determinant modulo $m$ to get full rank again.
+\heading{The lower bound in three steps}
+{\bf 1. Find a nonzero integer.} Set $B=A-m^2K=mI_n+E$. If $Bv=0$, choose a coordinate where $|v_i|$ is largest. Then $m|v_i|=|(Ev)_i|\le n|v_i|$, so $v=0$. Thus $D=|\det B|$ is positive.
+
+{\bf 2. Count divisibility.} Write $r=\rank A$. Expand $\det(A-m^2K)$ by choosing one of the two rows at each position. Any term using more than $r$ rows of $A$ vanishes. All surviving terms carry at least $n-r$ factors of $m^2$. Hence
+$$ D\ge m^{2(n-r)}.$$
+{\bf 3. Bound size.} Each row of $B$ has length at most $\sqrt{(m+1)^2+n-1}<m+2$. Hadamard's determinant inequality gives
+$$ D < (m+2)^n=m^n(1+1/n)^n < e\,m^n.$$
+For $n\ge2$ this is less than $m^{n+1}$, so $2(n-r)\le n$. For $n=1$, the only entry is $2+4K_{11}+E_{11}$, which cannot be zero.
+\call{\bf The common quantity.\rm\quad Low rank forces divisibility. A separate estimate caps the absolute size of the very same integer. With many indices, one must also control sums in which the useful matrix grouping changes from term to term.}
+\bottom{Adapted from the minor argument in \ref{A}, section on rank with two errors. Hadamard's inequality bounds a determinant by the product of the row lengths, since orthogonal projection in the volume calculation can only shorten them.}
+
+\page{13}{4.2}{How much precision is enough?}{IV    /    MEASURING TWO ERRORS}
+Divide the example on page 12 by $m$. The target is now $I_n$. One term is a matrix $Z=A/m$ with denominators dividing $m$. Another has entries divisible by $m$. The last term is small. Which of those quantities should determine the rank loss?
+
+Suppose, more generally, that $I_n=Z+G+L$, where $Z$ has entries in $2^{-b}\ZZ$, $G$ in $2^q\ZZ$, $b\ge0$ and $q\ge1$ are integers, and $\|L\|_F\le\eps\sqrt n$ with $0\le\eps<1$. Here $\|L\|_F^2=\sum_{ij}|L_{ij}|^2$. We follow \ref{A} and work over the reals.
+\heading{Find a large nonsingular minor}
+Write $s=\rank(I_n-L)$ and $r=\rank Z$. On the kernel of $I_n-L$, the map $L$ acts as the identity. Extend an orthonormal basis of the kernel to the entire space. Its first $n-s$ vectors already contribute $n-s$ to the squared Frobenius norm. Hence
+$$s\ge (1-\eps^2)n.$$
+Choose a nonzero $s$ by $s$ minor of $I_n-L$ and call its absolute determinant $D$. If $r\le s$, expanding in rows from $Z$ and $G$ shows each surviving term has a factor at least $2^{q(s-r)-br}$ in the sense of divisibility by a dyadic rational. Thus
+$$ 2^{q(s-r)-br}\le D\le (1+\eps\sqrt{n/s})^s.$$
+For the upper estimate, the submatrix has Frobenius norm at most $\sqrt s+\eps\sqrt n$. Apply Hadamard and bound the geometric mean of its row lengths by their root mean square.
+\heading{Read the loss in rank}
+Taking logs and rearranging gives
+$$r\ge s\,{q-\log(1+\eps\sqrt{n/s})\over q+b}.$$
+This also holds if $r>s$. For negligible relative error the principal factor is $q/(q+b)$. With $b=q$ it predicts half the rank, just what the paired blocks attain when $m=2n$ is a power of two. With $b=0$ and $L=0$ it gives full rank.
+\call{For a matrix we can identify the minor on which two estimates meet. For sums that use different cuts, we need an analogue that makes a single comparison across the entire placement.}
+\bottom{Dyadic divisibility here means membership in $2^t\ZZ$, even when $t<0$. For the lower estimate with $j\le r$ rows from $Z$, the exponent is $q(s-j)-bj\ge q(s-r)-br$.}
+
+\page{14}{4.3}{The arithmetic comparison on the plane}{IV    /    MEASURING TWO ERRORS}
+Fix a finite set of sites $S$ with positive diameter. Let $Y$ be a product of independent shared labels. For a label with $d_j$ choices and readers $I_j$ put
+$$w(Y)=\sum_j W(I_j)\log d_j,\qquad
+ \Pcal(X)=\sup_H H(X).$$
+Here $H$ ranges over compatible ordinary real spectral systems on the whole plane realizing Euclidean wire lengths. All have the specified shared-label values \ref{E}, so $\Pcal(Y)=w(Y)$. We need only an upper bound valid for {\it every} system on the right. We do not assume that the supremum itself is a spectral point.
+\heading{A quantitative form of the theorem}
+Suppose $Y=Z+G+L$ with entries of $Z$ in $2^{-b}\ZZ$ and of $G$ in $2^q\ZZ$ as on page 13. Put $\eps=\|L\|_F/\|Y\|_F$ and
+$$\alpha=\log(1+3\eps),\qquad\beta={b\over b+q},\qquad
+ \theta=1-\alpha-\beta>0.$$
+The modular approximation theorem of \ref{A}, using the existence of the modular plane there, gives the following bound. Write $K_X=\max(0,\Pcal(X)-w(Y))$, with $K_0=0$, and $h$ for Shannon entropy in bits.
+$$\theta\big(w(Y)-\Pcal(Z)\big)\le
+ \alpha K_L+\beta K_G+W(S)h(\theta,\alpha,\beta). \eqno (3)$$
+\call{\case{Exact congruence principle} If $Z$ is integral and $Z\equiv Y$ entrywise modulo 2, then $\Pcal(Z)\ge w(Y)$. Indeed take $L=0$, $b=0$, $q=1$. Now $\theta=1$ and the entire right side vanishes.}
+\heading{What (3) says about repetition}
+For $Y^{\otimes n}$ the target price is $nw(Y)$. Any error of this format costs $O(n)$ at most, by supplying its whole table from one site and sending its indices to the others. If $\eps\to0$ and $b/q\to0$, the loss in (3) is $o(n)$. By (2), a sum of $2^{o(n)}$ wire constructions for $Z$ must therefore have a term costing at least $nw(Y)-o(n)$.
+
+The proof in \ref{A} expands repeated products, separating terms requiring many norm corrections from those gaining divisibility. The entropy term counts choices of correction positions. It is essential to control the two types in stages, since a small real error times a highly divisible integer can be enormous.
+\bottom{The input is the theorem on modular approximation of shared labels in \ref{A}, radix 2. See \jump{41}{page 41} for the role of Strassen's theorem. The exact statement above needs the sharp zero-error specialization.}
+
+\page{15}{5.1}{Multiplying two sums of squares}{V    /    ONE MORE BIT}
+How many squares does it take to multiply two sums of squares? With two variables on each side, complex multiplication gives a familiar answer.
+$$ (a^2+b^2)(c^2+d^2)=(ac+bd)^2+(ad-bc)^2. $$
+For $n$ variables in each block, let $r_m(n)$ be the least number of bilinear forms $B_s(x,y)=\sum_{i,j} b^{(s)}_{ij}x_i y_j$ with integer coefficients such that
+$$\left(\sum_i x_i^2\right)\left(\sum_j y_j^2\right)
+      \equiv \sum_{s=1}^r B_s(x,y)^2 \pmod m .$$
+Compare coefficients. Equivalently, it suffices to test zero-one vectors with at most two ones in each block. The support of each monomial determines it, so inclusion-exclusion recovers the coefficients from these tests.
+\call{\bf The jump.\rm\quad For $n=2^d$, we have $r_4(n)=n$. We will use (3) to show $r_8(n)\ge n^{\sqrt2-o(1)}$ as $n$ grows, without a restriction to powers of two.}
+\heading{One square per variable modulo 4}
+Index both sets of variables by $d$-bit strings. Color cell $(i,j)$ by the bitwise exclusive-or $i\oplus j$. Set $B_s=\sum_{i\oplus j=s}x_i y_j$. Each product occurs once.
+\fig{95}{
+\draw{0.89 0.95 0.94 rg 35 41 60 34 re f
+0 .38 .38 RG 0.6 w 34 76 m 155 76 l 34 76 m 34 6 l S}
+\at{18}{80}{$\oplus$}
+\def\row#1#2#3#4#5#6{\legend{18}{#1}{\teal #2\ink}\legend{50}{#1}{#3}\legend{80}{#1}{#4}\legend{110}{#1}{#5}\legend{140}{#1}{#6}}
+\row{80}{}{00}{01}{10}{11}\row{63}{00}{00}{01}{10}{11}\row{46}{01}{01}{00}{11}{10}\row{29}{10}{10}{11}{00}{01}\row{12}{11}{11}{10}{01}{00}
+\at{316}{67}{\label\teal TWO PAIRS, ONE MONOMIAL\ink}
+\at{316}{44}{$2(x_{00}y_{00})(x_{01}y_{01})+2(x_{00}y_{01})(x_{01}y_{00})$}
+\at{316}{22}{$=4x_{00}x_{01}y_{00}y_{01}$}}
+In the table the two-bit entries name the colors. Two different cells of the same color lie in different rows and columns. The other two corners of their rectangle also have equal colors, since $i\oplus j=k\oplus l$ implies $i\oplus l=k\oplus j$. The cross terms thus come in pairs of twos. Their sum vanishes modulo 4 and survives modulo 8.
+\heading{Why fewer cannot work}
+Fix $y=e_1$. The coefficient vectors of the $x_i$ across the $r$ forms have odd squared lengths. Their pairwise dot products are even by comparing the $x_i x_k$ coefficients for $i\ne k$. Reducing modulo 2 gives $n$ orthonormal vectors in dimension $r$, hence $r\ge n$.
+\bottom{Modulo 2 even one square suffices, since $(\sum_{i,j}x_i y_j)^2=\sum_{i,j}x_i^2 y_j^2$ in characteristic two. The argument above uses coefficients over the integers. Beware of dividing a congruence by 2 without changing the modulus.}
+
+\page{16}{5.2}{From a polynomial to four indices}{V    /    ONE MORE BIT}
+Write $Q=(\sum x_i^2)(\sum y_j^2)$ and $P=\sum_{s=1}^r B_s^2$. Turn each polynomial into a four-index table by distributing the coefficient of $x_i x_k y_j y_l$ equally over all distinct orderings within the two pairs of indices.
+$$T_{ijkl}=\delta_{ik}\delta_{jl}\quad\hbox{for }Q,\qquad
+ Z_{ijkl}={1\over2}\sum_{s=1}^r
+ (b^{(s)}_{ij}b^{(s)}_{kl}+b^{(s)}_{il}b^{(s)}_{kj})\quad\hbox{for }P.$$
+To check the second formula, multiply by $x_i y_j x_k y_l$ and sum. Swapping $j,l$ makes the two sums identical. The displayed average is symmetric in each pair, which uniquely determines the equal distribution.
+\heading{Counting the copies}
+\medskip
+\centerline{\vbox{\tabskip=0pt\halign{\strut\hbox to 147bp{#\hfil}&\hbox to 113bp{\hfil#\hfil}&\hbox to 155bp{\hfil#\hfil}\cr
+\label Monomial&\label Orderings&\label If $P-Q$ is $0$ mod 8\cr
+\noalign{\smallskip\hrule\smallskip}
+$x_i^2y_j^2$&1&$Z-T$ in $8{\hbox{\mathb Z}}$\cr
+$x_i^2y_j y_l$, $j\ne l$&2&$Z-T$ in $4{\hbox{\mathb Z}}$\cr
+$x_i x_k y_j^2$, $i\ne k$&2&$Z-T$ in $4{\hbox{\mathb Z}}$\cr
+$x_i x_k y_j y_l$, $i\ne k,\ j\ne l$&4&$Z-T$ in $2{\hbox{\mathb Z}}$\cr}}}
+\medskip
+Consequently $Z$ is integral and agrees with $T$ modulo 2. Modulo 4 the last row would yield only integrality. Also, the two halves of $Z$ may each have denominators. Reducing them separately modulo 2 would be invalid.
+\heading{Use the congruence principle}
+Place $i,j,k,l$ in cyclic order on a square of side 2. The two equalities in $T$ are the two diagonals. Each has length $2\sqrt2$ and carries $n$ choices. Set $L=\log n$.
+\call{The last column is precisely what (3) requires. We have $Z=T+2K$ for some integral table $K$. Hence $\Pcal(Z)\ge w(T)=4\sqrt2\,L$.}
+For exact real identities, $Z=T$ and the Euclidean formula alone gives this value. For congruences the arithmetic theorem transfers the bound to $Z$, even though its entries may be arbitrarily large. The next page bounds every price of $Z$ from above.
+
+{\bf Try the smallest example.} For $n=2$ the unsigned construction uses $ac+bd$ and $ad+bc$. Its error is $4abcd$, which puts a $1$ into each of four slots of $Z-T$. Changing the second plus to a minus cancels the error exactly. The lower bound concerns large $n$.
+\bottom{Symmetrization here is over the rationals. The final $Z$ is integral because the polynomial has the stipulated coefficients modulo 8. Its displayed decomposition is a decomposition over the reals. This is exactly why comparison across arithmetic settings is useful.}
+
+\page{17}{5.3}{Where the square root of two comes from}{V    /    ONE MORE BIT}
+Write $Z=(U+V)/2$ as on page 16. The sum $U_{ijkl}=\sum_s b^{(s)}_{ij}b^{(s)}_{kl}$ has rank at most $r$ with rows $ij$ and columns $kl$. For $V$ the useful rows and columns are $il$ and $kj$. We can put both factorizations on the same square.
+\fig{136}{
+\def\frame#1{\hbox to0pt{\kern #1bp
+\draw{.69 .76 .79 RG .6 w -41 28 82 82 re S
+.075 .154 .23 rg -44 25 6 6 re 38 25 6 6 re -44 107 6 6 re 38 107 6 6 re f}
+\at{-52}{107}{$i$}\at{52}{107}{$j$}\at{52}{25}{$k$}\at{-52}{25}{$l$}\hss}}
+\frame{73}\frame{237}\frame{401}
+\draw{0 .38 .38 RG 1.8 w
+32 110 m 114 28 l 32 28 m 114 110 l S
+196 110 m 237 87 l 278 110 l 196 28 m 237 51 l 278 28 l S
+360 110 m 383 69 l 360 28 l 442 110 m 419 69 l 442 28 l S
+.72 .22 .08 RG 2.5 w 237 87 m 237 51 l 383 69 m 419 69 l S
+.72 .22 .08 rg 234 84 6 6 re 234 48 6 6 re 380 66 6 6 re 416 66 6 6 re f}
+\at{248}{66}{\red$r$\ink}\at{401}{76}{\red$r$\ink}
+\legend{73}{2}{Target / two diagonals}\legend{237}{2}{First sum / top and bottom}\legend{401}{2}{Second sum / left and right}}
+\heading{Move the two inner points apart}
+Center the square at the origin with corners $(\pm1,\pm1)$. For $U$ put the inner points at $(0,\pm t)$, where $0<t\le1$. Send the four corner labels to the corresponding inner points. Share a label $s$ of size $r$ between those points. At each, insert the coefficient table $b^{(s)}$ as a linear functional on the three incoming indices. Contracting these wires gives exactly $U$. Rotate the construction for $V$.
+
+Each outer wire has length $a(t)=\sqrt{1+(1-t)^2}$. The middle wire has length $2t$. The square has half-perimeter 4. Equations (2) and (3) meet here. Rescaling by $1/2$ has no cost, so
+$$4\sqrt2\,L \le \Pcal(Z)\le 4a(t)L+2t\log r+4.$$
+\heading{The first-order saving}
+Since $a(0)=\sqrt2$, $a'(0)=-1/\sqrt2$ and $a''(t)=1/a(t)^3\le1$, we have $a(t)\le\sqrt2-t/\sqrt2+t^2/2$. Substituting and dividing by $2t$ yields
+$$ \log r\ge\sqrt2\,L-tL-2/t.$$
+\call{Take $t=\sqrt{2/L}$ for $n\ge4$. Then $\log_2 r\ge\sqrt2\log_2 n-2\sqrt{2\log_2 n}$. The same lower bound holds for exact real identities and for integer identities modulo 8.}
+Exponentiating gives $r\ge n^{\sqrt2-o(1)}$. The $\sqrt2$ comes from the rate at which four slanting wires shorten when the middle wire grows.
+\bottom{The moving points argument follows the two-block case of Sra \otherref{Sra}, section 3. The congruence deduction combines it with \ref{A}. See \jump{42}{page 42} for the matching upper exponent modulo 8 and {\it Marking a Chessboard} for more blocks.}
+
+\page{18}{5.4}{A circuit with a choice of two cuts}{V    /    ONE MORE BIT}
+Give four lists of $n$ variables to a circuit. Consider the polynomial
+$$F(x,y,z,w)=\left(\sum_i x_i z_i\right)\left(\sum_j y_j w_j\right).$$
+Two inner products and one multiplication suffice, using $O(n)$ binary operations. Suppose instead that each final product gate must pair neighboring lists in the cyclic order $x,y,z,w$. Allow the gates to choose their pairings independently.
+\call{\case{Circuit model} Compute $F$ over the reals as
+$$\sum_{s=1}^p A_s(x,y)B_s(z,w)+
+  \sum_{s=1}^q C_s(x,w)D_s(z,y),$$
+where the factors are arbitrary bilinear forms. Count only the $p+q$ displayed products. Internal computation of the forms and additions are free.}
+\heading{One cut is easy to analyze}
+If $q=0$, flatten the coefficient tensor with rows $(i,j)$ and columns $(k,l)$. The result is the $n^2$ by $n^2$ identity. Every summand is an outer product. Exactly $n^2$ gates are necessary and sufficient, by rank and the monomial expansion. The other pairing by itself gives the same answer.
+
+With both pairings the very first gate on the other cut can have rank $n^2$ in this matrix. For example $(x\cdot w)(z\cdot y)$ gives a permutation matrix. Counting rank-one terms on the first cut now tells us little.
+\heading{The square treats both choices together}
+The target has coefficients $T_{ijkl}=\delta_{ik}\delta_{jl}$. The first sum has rank at most $p$ across $ij\mid kl$, the second at most $q$ across $il\mid kj$. Factor them through the two pairs of inner points on page 17. The tables at the ends of each middle wire can be different. With $r=\max(p,q)$ this gives the identical inequality
+$$4\sqrt2\,L\le4a(t)L+2t\log r+4.$$
+Thus $p+q\ge n^{\sqrt2-o(1)}$. Even allowing each gate its own pairing cannot restore the linear construction. The same bound holds for an integer output table congruent to $T$ modulo 2 by (3), even if intermediate coefficients are real.
+\bottom{This is the crossing problem of \ref{E} and the two-factor partial-transpose problem of \otherref{Sra} in circuit language. The restriction on final products is essential. On \jump{40}{page 40} the construction excludes a metric.}
+
+\page{19}{6.1}{The square has a useful center}{VI    /    APPROXIMATE COMPUTATION}
+Suppose a proposed sum of squares is right modulo 8 on almost every coefficient. May a few arbitrarily large errors save an entire power of $n$? A single failure already breaks the congruence argument on page 16. To make use of (3) we need to understand the prices of the error tables, even though we know almost nothing about their entries.
+\heading{The maximum price in this format}
+Use the same four sites $(\pm1,\pm1)$ as on page 17. Write $T_{ijkl}=\delta_{ik}\delta_{jl}$, $L=\log n$ and $w=4\sqrt2\,L$. We have already seen that $T$ costs $w$ in every compatible system. In fact every table $B$ of this format satisfies
+$$\Pcal(B)\le w. \eqno (6)$$
+\fig{105}{
+\draw{0 .38 .38 RG 1.65 w 58 19 m 136 97 l 58 97 m 136 19 l S
+289 19 m 367 97 l 289 97 m 367 19 l S
+.075 .15 .23 rg 55 16 6 6 re 133 16 6 6 re 55 94 6 6 re 133 94 6 6 re 286 16 6 6 re 364 16 6 6 re 286 94 6 6 re 364 94 6 6 re f
+.72 .22 .08 rg 321 51 14 14 re f}
+\at{213}{55}{$2\cdot 2\sqrt2=4\cdot\sqrt2$}
+\at{386}{55}{$B$}
+\legend{97}{1}{Two independent equalities}\legend{328}{1}{An arbitrary table at the center}}
+To prove (6), take four independent $n$-valued wires from the origin to the corners. Apply the functional with coefficients $B_{ijkl}$ to their four inner ends. This leaves exactly $B$ at the corners. The four lengths add to the length of the two diagonals, including multiplicities. The target saturates this elementary upper bound.
+\heading{Both error costs disappear}
+Write $T=Z+G+R$ as in (3), using $R$ for the norm error. By (6) the two excess costs $K_G$ and $K_R$ vanish. Since $W(S)=4$ and entropy on three symbols is at most $\log 3$, we get
+$$\Pcal(Z)\ge w-C,\qquad C={4\log 3\over\theta}. \eqno (7)$$
+A fixed positive lower bound for $\theta$ suffices. We may tolerate a fixed relative norm error and a fixed denominator penalty together.
+\bottom{The important equality is geometric. Splitting each diagonal at a common center costs nothing. For other configurations, gathering every index at a single site can cost more than the target. The full inequality (3) is what lets us exploit this equality.}
+
+\page{20}{6.2}{How many coefficients can be wrong?}{VI    /    APPROXIMATE COMPUTATION}
+Use $P,Q$ from page 16 and keep integer coefficients in the bilinear forms. Count an error whenever the coefficient of a distinct monomial $x_i x_k y_j y_l$, $i\le k$, $j\le l$, differs between $P$ and $Q$ modulo 8. Include monomials absent from $Q$.
+\call{\case{A robust version of the squares bound} Assume the modular theorem in \ref{A}. If at most $n^2/400$ coefficients are wrong, the number of bilinear squares still satisfies $r\ge n^{\sqrt2-o(1)}$. The magnitudes of the discrepancies are unrestricted.}
+\heading{Separate magnitude from divisibility}
+The symmetrized table $Z$ on page 16 is always half-integral because each entry is half a sum of integer products. At a correct monomial, $T-Z$ is even on all corresponding entries. At a wrong monomial it may even have a denominator.
+
+Round each entry of $T-Z$ to a nearest even integer to form $G$. Put $R=T-Z-G$. Every entry of $R$ has absolute value at most 1. A bad monomial affects at most four entries and all the other entries of $R$ vanish. Thus for $D$ wrong coefficients,
+$$ \|R\|_F\le2\sqrt D,\qquad
+ \|T\|_F=n,\qquad \eps\le2\sqrt D/n\le1/10.$$
+We have $b=q=1$, so $\beta=1/2$ and $\theta\ge 1/2-\log_2(13/10)>0$. In (7) we may therefore take the absolute constant $C=4\log_2 3/(1/2-\log_2(13/10))$.
+\heading{Put the inner points back}
+The upper bound on page 17 was derived from the form of $Z$ alone. Subtract $C$ from the target price on the left of that comparison. The same calculation gives
+$$ \log r\ge\sqrt2\,L-tL-{4+C\over 2t}.$$
+Taking $t=L^{-1/2}$ for $n\ge2$ loses only $O(\sqrt L)$, which proves the claim.
+\call{\case{Why the scale matters} $Q$ has $n^2$ nonzero coefficients among $\big({n+1\choose 2}\big)^2$ possible ones. Allowing $n^2$ errors would admit the zero polynomial. Our allowance is a small constant fraction of the support size, and the wrong entries may be anywhere.}
+\bottom{Here both parts of (3) matter. Direct reduction modulo 2 is unavailable for half-integral $Z$, and ordinary approximation fails when the multiples of 8 are huge. See \jump{43}{page 43} for a worked example.}
+
+\page{21}{6.3}{A circuit that only needs to correlate}{VI    /    APPROXIMATE COMPUTATION}
+Return to the real circuit on page 18. Let $X\ne0$ be its output coefficient table and measure its agreement with the target by the absolute cosine
+$$\gamma={|\langle X,T\rangle|\over\|X\|_F\|T\|_F}.$$
+Suppose $\gamma>0$. The correlation theorem in \ref{A} gives
+$$\Pcal(X)\ge w-4\log(\gamma^{-2}). \eqno (8)$$
+We can derive this case using the real variant of (3), which permits arbitrary real tables if $G=0$ and sets $\beta=0$. This is a separate clause of the theorem.
+\heading{Turn correlation into a small norm error}
+Scale $X$ so its orthogonal projection onto the target line is $T$. Its norm is now $\|T\|_F/\gamma$. Multiply the first and third indices by the same independent random signs indexed by their labels. Do likewise with fresh signs on the second and fourth. Averaging erases every entry except $i=k$, $j=l$. Now uniformly permute the labels on each matched pair, independently between pairs. The expected output is $T$ since the surviving entries have average one. Every operation is locally invertible and preserves norm.
+
+Repeat with $X^{\otimes k}$, grouping the $k$ copies so each index has $n^k$ labels. The target is $T^{\otimes k}$. An average of $M=\lceil100\gamma^{-2k}\rceil$ independent transformed copies has expected squared error at most $\|T^{\otimes k}\|_F^2\gamma^{-2k}/M$ by the variance identity. Some average therefore has relative error at most $1/10$.
+
+By (7) this average costs at least $kw-O(1)$. By (2) it costs at most $k\Pcal(X)+4\log M$. Divide by $k$ and pass to the limit. This proves (8).
+\heading{A quantitative circuit consequence}
+For $r=\max(p,q)\ge1$, the bound on page 18 combines with (8) to give
+$$ 8\log(1/\gamma)\ge2t(\sqrt2\,L-\log r)-2t^2 L-4.$$
+In particular if $r\le n$, take $t=(\sqrt2-1)/2$. Then
+$$\gamma\le\sqrt2\,n^{-(\sqrt2-1)^2/16}.$$
+Even a fixed positive correlation eventually lies out of reach of these linear-size circuits.
+\bottom{Correlation concerns the entire real coefficient table. It is invariant under scalar multiplication and measures a different kind of approximation from the number of errors modulo 8. The averaging argument specializes the proof of the correlation theorem in \ref{A}.}
+
+\page{22}{7.1}{What can several absolute values see?}{VII    /    PLACES AND PERIODS}
+Return to the determinant on page 12. It was a nonzero integer bounded above by a real estimate and below by divisibility. For a rational number one can account for all prime divisors at once. For a prime $p$, write $v_p(x)$ for the exponent of $p$ in a nonzero rational $x$, with a minus sign for denominator factors, and set $|x|_p=p^{-v_p(x)}$. In this part we use natural logarithms.
+$$\ln|x|_\infty+\sum_p\ln|x|_p=0. \eqno (4)$$
+This is prime factorization. At $x=12/5$ the nonzero terms are $\ln(12/5)$, $-2\ln2$, $-\ln3$ and $\ln5$. A {\it place} specifies one of these ways of measuring size. The ordinary absolute value is called archimedean.
+\heading{A trace creates the common integer}
+For an algebraic integer in a number field $K$, the sum of its images under the embeddings of $K$ into $\CC$ is an integer. Apply this trace entrywise to a tensor. It puts several estimates on the same table. For example, in $\rat(\sqrt2)$,
+$$ (A+\sqrt2 B)+(A-\sqrt2 B)=2A$$
+for integral tables $A,B$. One conjugate can be small and the other large. The sum is even regardless of their sizes.
+
+Here is a model calculation with actual cancellation. Set $A=I_n$ and $B$ equal to the all-ones matrix. The part $-\sqrt2 B$ of the second conjugate has rank one although its Frobenius norm is $\sqrt2\,n$. When replacing the second conjugate by a simpler table it matters which measure of its complexity we can afford.
+\heading{How the two errors arise}
+Schematically, a weighted trace can have the form $G=Y+A+R$ where $G$ is divisible, $Y$ is a target, $A$ has a low-cost description, and $R$ has small ordinary norm. Rearrange to $Y=(-A)+G-R$. This is the pattern of (3) if $-A$ is dyadic with suitable denominator control.
+
+The last condition is substantial. In \ref{A} local descriptions can be complex. The proof uses tensor powers, polynomial descriptions of the maps and controlled rounding to get dyadic data while preserving the comparison. Merely rounding each coefficient could destroy a rank bound.
+\bottom{See \jump{44}{page 44} for a numerical trace and a height. For the actual transfer theorems, with their height and precision hypotheses, see \ref{A}, part on tensor approximation over number fields.}
+
+\page{23}{7.2}{The tensor product formula}{VII    /    PLACES AND PERIODS}
+The word {\it adelic} here means keeping the different places in the same comparison. Take a totally imaginary number field $K$, for example $\rat(i)$. A completion $K_v$ allows limits for the absolute value at $v$. Use the usual extensions of the absolute values of page 22, with weight
+$$ n_v=[K_v:\rat_{v_0}]/[K:\rat]$$
+where $v_0$ is the underlying rational place. For each rational place the weights above it sum to one. For nonzero $c\in K$, the analogue of (4) reads $\sum_v n_v\ln|c|_v=0$.
+
+For a nonzero table $T$ over $K$, take $F_v(T)$ to be the Euclidean norm of its entries at an infinite place, and their maximum absolute value at a finite place. Its height $h(T)=\sum_v n_v\ln F_v(T)$ is unchanged by scaling by any nonzero $c\in K$, by the product formula.
+\heading{Global geometry and local size}
+The adelic comparison theorem \ref{Ad} gives a global geometric functional $H$ and, for each $\lambda>0$, distributions of local functionals $P_v$. The global one uses the same wire prices as before, now in natural logarithms. A local one assigns a scalar $c$ the value $\lambda\ln|c|_v$. It cannot increase under local maps of operator norm at most one. Both kinds add under tensor products.
+
+The two estimates we need to understand the comparison are
+$$ P_v(T)\le H(T)+\lambda\ln F_v(T),\qquad
+ \sum_v n_v\big(\EE P_v(T)-H(T)\big)\ge0. \eqno (5)$$
+The first holds for local functionals in the support of the distribution. The second concerns their expectations. If $T$ is a scalar, $H(T)=0$ and we recover the product formula. For a general tensor define the nonnegative gap $g_v=H(T)+\lambda\ln F_v(T)-P_v(T)$. By subtraction,
+$$\sum_v n_v\EE g_v\le\lambda h(T).$$
+\call{\case{A useful test} Suppose at certain places every allowed functional has gap at least $d_v\ge0$. Then $\sum n_v d_v\le\lambda h(T)$ over those places. Local improvements proved using quite different descriptions of the same tensor can therefore be combined.}
+\bottom{We quote parts of \ref{Ad}, Theorem A.1. The distributions and the use of one common tensor matter. One cannot take separate optimal global functionals for unrelated experiments and then sum their bounds.}
+
+\page{24}{7.3}{From local estimates to global constraints}{VII    /    PLACES AND PERIODS}
+How much more can (5) see than rank after reduction? Put $T=\mathop{\rm diag}(1,p^m)$, $m\ge1$, between two sites a unit apart. The global value is $\ln2$. Its reduction modulo $p$ has rank one, whatever $m$ is. At a place above $p$, $F_v(T)=1$. By the finite-place direct sum rule of \ref{Ad}, exponentiating the two scalar values and adding gives
+$$ P_v(T)=\ln(1+p^{-m\lambda}),\qquad
+ g_v=\ln2-\ln(1+p^{-m\lambda}).$$
+For $\lambda=1$ and $p=2$ the gap grows from $\ln(4/3)$ at $m=1$ towards $\ln2$. The local measurement remembers the depth of divisibility lost by reducing modulo the prime.
+\heading{The three marked points of abc}
+For coprime positive $a+b=c$, write $t=a/c$ and $1-t=b/c$. At a prime dividing $a$ the point reduces to 0, at a prime dividing $b$ to 1, and at a prime dividing $c$ to infinity on the projective line. At all other primes it misses these three points. Counting each contact once with weight $\ln p$ gives exactly $\ln\rad(abc)$. The usual logarithmic height of the reduced fraction is $\ln c$.
+
+The problem is to compare a global size with this count even when some contacts have high multiplicity. In the direct approach of \ref{ABC}, auxiliary matrices transport interpolation data. Copies of the indices used to select rows and columns sit at additional sites. The descriptions chosen locally can vary with the prime. The adelic comparison constrains them together. The construction and the resulting bounds on exceptional heights require further theorems.
+\heading{Why periods also give tensors}
+If $C$ is a matrix of integrals, each degree-$d$ monomial in its entries is an entry of $C^{\otimes d}$. For instance $C_{11}C_{22}-C_{12}C_{21}=0$ is a linear relation on two entries of $C^{\otimes2}$. Adding lower powers handles a polynomial of mixed degrees.
+
+The period work \ref{Orb} uses this passage together with arithmetic comparisons of nested subspaces, called filtrations, and their transforms. Its orbit theorem says which changes of the integration paths must preserve these relations. We state the needed case on page 26. Equation (5) alone does not imply that statement.
+\bottom{These are two routes out of \ref{Ad}. The stronger explicit threshold in \ref{ABC} uses the effective height inequality \ref{V}. The prime-factor application on the next page uses only the qualitative abc inequality.}
+
+\page{25}{7.4}{Two questions about prime factors}{VII    /    PLACES AND PERIODS}
+The same data, the exponents $v_p(n)$, can be encoded in two ways. One retains every level of divisibility. The other records just the first contact.
+\heading{When must three numbers have the same pairwise gcd?}
+Suppose each number on a list of distinct positive integers has at most $k$ prime factors, counted with multiplicity. The sunflower theorem \ref{Sun} implies that, for an absolute constant $C$, a list longer than $C^k$ contains three numbers with
+$$\gcd(a,b)=\gcd(a,c)=\gcd(b,c).$$
+Encode $a$ by $S(a)=\{(p,j):p\hbox{ prime},\ 1\le j\le v_p(a)\}$, where $v_p(a)$ is the exponent of $p$ in $a$. These sets have size at most $k$, and
+$$ S(a)\cap S(b)=S(\gcd(a,b)). $$
+Apply the three-petal sunflower bound, which guarantees three sets with the same pairwise intersection. For example, $12,20,28$ all have pairwise gcd 4.
+\call{{\bf Why count multiplicity?}\quad The list $2,4,8,16,\ldots$ defeats any bound using only the number of distinct primes. For a lower bound of $2^k$, take $k$ disjoint pairs of primes and form all products choosing one from each pair. In any three distinct choices, some pair splits two against one, spoiling equality of the gcds.}
+\heading{Square factors of a factorial plus one}
+Assume $abc$ \ref{ABC}, which asserts $c\le K_\epsilon\rad(abc)^{1+\epsilon}$ for every coprime positive triple $a+b=c$ and fixed $\epsilon>0$. For every fixed $\eta>0$, once $n$ is sufficiently large,
+$$ d^2\mid n!+1\quad\Longrightarrow\quad d\le(n!+1)^\eta\qquad(d>0).$$
+In particular $n!+1$ can be a perfect square for only finitely many $n$.
+
+Write $N=n!+1$. The radical $\rad(a)$ multiplies the distinct prime factors of $a$. For $n\le 2^h<2n$, primes between $2^{j-1}$ (exclusive) and $2^j$ divide $ {2^j\choose 2^{j-1}}$, so their product is at most $2^{2^j}$. Multiplying over $1\le j\le h$ gives $\rad(n!)\le2^{4n}=N^{o(1)}$, since $n!\ge(n/2)^{\lfloor n/2\rfloor}$.
+
+If $d^2\mid N$, then $\rad(N)\le N/d$. Apply $abc$ to $1+n!=N$ for fixed $\epsilon>0$ to get
+$$ N\le K_\epsilon\big(\rad(n!)\,N/d\big)^{1+\epsilon},
+ \qquad d\le K_\epsilon^{1/(1+\epsilon)}\rad(n!)N^{\epsilon/(1+\epsilon)}.$$
+Choose $\epsilon<\eta/2$ and absorb the other factors for large $n$.
+\bottom{The sunflower result used here is a companion application of Euclidean prices. A three-petal sunflower consists of three distinct sets whose pairwise intersections coincide. The factorial argument gives no list of exceptional values.}
+
+\page{26}{7.5}{Why the logarithm of two can move}{VII    /    PLACES AND PERIODS}
+Suppose a nonzero polynomial with algebraic coefficients vanished at $\log 2$. The period-orbit theorem in the arithmetic tensor series would force it to vanish at infinitely many points. To see the motion, keep taking square roots of 2.
+\heading{A loop and an open path}
+Let $z_j$ be chosen logarithms of algebraic numbers $\alpha_j\ne0,1$. Put $\tau=2\pi i$. The integral of $du/u$ on $u(t)=\exp(tz_j)$, $0\le t\le1$, is $z_j$. A path from 1 to $\alpha_j$ with integral $z_j$ of $du/u$, together with one positive loop, has comparison matrix
+$$ C_j=\pmatrix{\tau&z_j\cr 0&1\cr}.$$
+The first row records the integrals of $du/u$. The second records whether the path has a boundary. On the loop and paths the arithmetic action has blocks
+$$g_j=\pmatrix{a&b_j\cr0&1\cr},\qquad
+ C_jg_j=\pmatrix{a\tau&z_j+\tau b_j\cr0&1\cr}.$$
+Here $a$ is common to the blocks. For $N=2^h$, follow the path under the cover $u\mapsto u^N$ starting at 1. Its lifted endpoint is $\rho_{j,h}=\exp(z_j/N)$. An arithmetic symmetry $\sigma$ changes this root by
+$$\sigma(\rho_{j,h})/\rho_{j,h}=\exp(\tau b_j(\sigma)/N),$$
+where the exponent uses the residue of the 2-adic integer $b_j(\sigma)$ modulo $N$.
+\call{{\bf Period-orbit input.} Choose a finite extension $K$ of the field of the endpoints so that the Zariski closure $G$ of the image of all Galois automorphisms fixing $K$ is connected. The theorem says that $G$ is defined over $\rat$ in these coordinates. Every polynomial relation over $\alg$ satisfied by $z$ also holds at $z+\tau b(g)$ for every $g\in G(\CC)$.}
+Zariski closure means the common zero set of the polynomial equations satisfied by the image inside the matrix group. The preprint statement acts on $C^{-1}$ by left multiplication. Inverting gives $Cg^{-1}$, and inversion permutes the group. Clearing determinant denominators transfers polynomial relations. We never embed an individual 2-adic translation into the complex numbers.
+\heading{An Eisenstein polynomial finishes the proof}
+If there were such a polynomial, the coordinate $b$ would take only finitely many values on the connected group. Hence it would be constant, necessarily zero at the identity. The same equation then holds for the Galois image. Every $2^{1/2^h}$ would belong to the one field $K$. Yet $X^{2^h}-2$ is Eisenstein at 2, so these degrees are unbounded.
+\bottom{Use \ref{Orb}, period orbit bound, and \ref{Sch}, section 3, for the path and root description. A 2-adic integer here means a compatible sequence of residues modulo all powers of two. See \jump{45}{page 45} for a failed path argument.}
+
+\page{27}{7.6}{Baker's theorem from rationality}{VII    /    PLACES AND PERIODS}
+The qualitative logarithm theorem of Baker \otherref{Bak} says that if $z_1,\ldots,z_s$ are logarithms of nonzero algebraic numbers, linearly independent over $\rat$, then $1,z_1,\ldots,z_s$ are linearly independent over $\alg$. If an endpoint is 1, divide its nonzero logarithm by a large power of 2 so the new endpoint is a root of unity different from 1. This preserves both independence questions.
+\heading{An algebraic relation would fix a rational direction}
+If $c_0+\sum c_j z_j=0$ with algebraic coefficients, subtract the equation at $z$ from the translated equation on page 26. Since $\tau\ne0$,
+$$ \sum c_j b_j(g)=0\qquad(g\in G(\CC)).$$
+If some $c_j$ with $j>0$ is nonzero, there must be a nonzero integer vector $m$ with $m\cdot b=0$ on $G$. Indeed $G$ and the coordinate functions $b_j$ are defined over $\rat$. Linear dependence of these regular functions survives descent to $\rat$ by ordinary row reduction in their rational span. Clear denominators.
+\heading{A fixed direction would trap infinitely many roots}
+Put $w=\sum m_j z_j\ne0$. For every $h$ the root
+$$u_h=\exp(w/2^h)=\prod_j\rho_{j,h}^{m_j}$$
+is fixed by every automorphism over $K$, since its multiplier comes from $m\cdot b=0$. Thus all $u_h$ lie in $K$. But $u_h\to1$ and $u_h\ne1$ for all sufficiently large $h$.
+
+Why is this impossible? Write $\alpha=e^w$. Clear denominators to choose a positive integer $D$ with $D\alpha$ an algebraic integer. Then $Du_h$ is an algebraic integer because $(Du_h)^{2^h}=D^{2^h}\alpha$ is one. At every embedding $\sigma$ of $K$,
+$$|\sigma(Du_h)|\le D\max(1,|\sigma(\alpha)|).$$
+The minimal polynomials have bounded degree and bounded integer coefficients by the elementary symmetric formulas. There are only finitely many possibilities. This contradiction proves the theorem.
+\call{{\bf Gelfond--Schneider in two lines.} Take algebraic $a\ne0,1$ and irrational algebraic $\beta$. If $a^\beta$ were algebraic, $z=\log a$ and $\beta z$ would be logarithms of algebraic numbers, independent over $\rat$ but dependent over $\alg$. This includes $2^{\sqrt2}$ and $e^\pi=(-1)^{-i}$ with $\log(-1)=i\pi$.}
+\bottom{The fixed-endpoint argument assumes the period theorem. It recovers the qualitative result, with no effective bound on a nonzero linear form. The descent to a rational relation is where the field of definition of the group enters.}
+
+\page{28}{7.7}{Prime logarithms and random gcds}{VII    /    PLACES AND PERIODS}
+\heading{A family of algebraically independent numbers}
+Assume Schanuel's conjecture \ref{Sch}. For $m$ rationally independent complex arguments, the field generated by them and their exponentials has transcendence degree at least $m$, meaning it contains $m$ algebraically independent numbers. For distinct primes $p_1,\ldots,p_k$, the numbers
+$$e,\quad \pi,\quad \log p_1,\ldots,\log p_k$$
+are algebraically independent. This means that no nonzero polynomial in these numbers with rational coefficients can vanish. 
+
+Apply Schanuel to $1,i\pi,\log p_1,\ldots,\log p_k$. For rational linear independence, clear denominators. The imaginary part removes $i\pi$. Exponentiating the remaining relation gives $e^a\prod p_j^{b_j}=1$ for integers $a,b_j$. Taking $1$ alone in Schanuel gives transcendence of $e$, so $a=0$. Unique factorization then forces all $b_j=0$.
+
+Schanuel gives transcendence degree at least $k+2$ for the arguments and their exponentials together. The exponentials are $e,-1,p_1,\ldots,p_k$. After discarding algebraic constants and replacing $i\pi$ by $\pi$, only $k+2$ numbers remain. Thus all are needed.
+\call{{\bf A one-line payoff.}\quad $e+\pi+\log 2$ is transcendental. If it satisfied a nonzero polynomial $f$ over the rationals, then $f(X+Y+Z)$ would give a forbidden relation.}
+\heading{Why are pairs and triples different?}
+Choose $s\ge2$ independent integers uniformly from $1$ to $M$. Let $P_s$ be the limiting probability that their gcd equals one. To exclude common prime divisors up to a fixed $B$, count residues modulo the product of these primes. The Chinese remainder theorem gives the limiting probability $\prod_{p\le B}(1-p^{-s})$. The chance of a larger common prime is at most $\sum_{j>B}j^{-s}$, which tends to zero. Hence
+$$P_s=\prod_p(1-p^{-s})=1/\zeta(s).$$
+Euler's even-value formulas give $P_2=6/\pi^2$ and $P_4=90/\pi^4$, so $2P_4=5P_2^2$. By the odd-zeta preprint \ref{Z}, $\pi,\zeta(3),\zeta(5),\ldots$ are algebraically independent. Consequently
+$$P_2,\ P_3,\ P_5,\ P_7,\ldots\quad\hbox{are algebraically independent.}$$
+Indeed any polynomial relation uses finitely many terms. Substitute the formulas and clear denominators. Distinct monomials still have distinct exponent vectors, giving a nonzero polynomial in the independent constants.
+\call{{\bf A boundary to remember.}\quad These two arguments do not imply joint independence of $e$ and $\zeta(3)$. Independence of two separate lists need not survive their union.}
+\bottom{Page 27 uses fixed algebraic endpoints. The input 1 here has endpoint $e$, so the fixed-endpoint proof does not suffice. Both applications use the conclusions of the companion preprints. For the even values we use Euler's classical formulas.}
+
+\page{29}{A}{Eight problems for a second reading}{EXERCISES    /    FROM THE LINE TO THE PRIMES}
+Each problem asks which piece of the theory is doing the work. Use binary logarithms except in the last problem. Solutions follow on the next page.
+\heading{Compare two descriptions}
+\case{1. The midpoint} Sites $A,B$ are at $(-1,0)$ and $(1,0)$. A $q$-valued label is shared between them. What is the extra price for a third reader at $(0,h)$? Explain why the increase begins at order $h^2$, and why a reader anywhere on the original segment costs nothing extra.
+
+\case{2. A signed identity} For any tensor on $A,B,C,D$ prove
+$$ r_A^2\le r_{AB}\,r_{AC}\,r_{BC}$$
+using the indicator identity with a minus sign and no translation. Then give the corresponding proof for $r_{AB}\le r_A r_B$. Which of the two additions on page 5 did you use?
+
+\case{3. A fractional cover} Let $E$ be a finite nonempty set of tuples. Suppose nonnegative real weights $c_S$ obey $\sum_{S\ni i}c_S\ge1$ at each coordinate. Prove $|E|\le\prod_S|\pi_S E|^{c_S}$ without approximating the weights by rational numbers.
+\heading{Test a lower bound}
+\case{4. Three wires} Replace 64 on page 10 by a variable $d$. Determine the least $d\ge2$ for which our numerical estimate proves the impossibility of $U\to Y$. Does the estimate alone prove anything about the reverse conversion?
+
+\case{5. One error at a time} Let $Z$ be an integer matrix congruent to $I_n$ modulo 2. Give a determinant proof of full real rank. Then recover this fact from the two-site case of (3). Why can the rank drop in the block example on page 12?
+
+\case{6. The wrong pairing} In the circuit model on page 18 verify the permutation-matrix assertion by writing out the row and column indices. How many products are needed if only the natural opposite pairing is allowed?
+\heading{Quantify the error}
+\case{7. The error budget} For $D\le c n^2$ bad coefficients, how large can the fixed constant $c$ be while the argument on page 20 still guarantees a positive lower bound on $\theta$?
+
+\case{8. A scalar check} Compute $h((3,4))$ and $h((3/5,4/5))$ using page 23. At which places does the contribution move? Use the standard Euclidean norm at infinity.
+\bottom{For a short alternative to the \jump{33}{seven meetings}, use pages 2--8 and problems 1--3. In a second session use pages 12--18 and problems 4--6. For a third session compare the two approximation models on pages 19--21 and discuss problems 7--8.}
+
+\page{30}{B}{Solutions}{EXERCISES    /    FROM THE LINE TO THE PRIMES}
+\case{1} The new half-perimeter is $1+\sqrt{1+h^2}$, compared with 2 originally. The increment is
+$$ (\sqrt{1+h^2}-1)\log q={h^2\log q\over \sqrt{1+h^2}+1}.$$
+It is asymptotic to $h^2(\log q)/2$ as $h$ tends to zero for $q>1$. Inserting any point on the segment leaves the convex hull unchanged.
+
+\case{2} Use $2\ind A=\ind{AB}+\ind{AC}-\ind{BC}$. Symmetry gives $p(-u)=p(u)$. Apply (1) twice and exponentiate. Likewise $\ind{AB}=\ind A+\ind B$. These are additions of placements. No sums of tensors appear.
+
+\case{3} Take the box of page 7. Every $b_i$ is at least one, so
+$$\prod_S |\pi_S E|^{c_S}\ge\prod_i b_i^{\sum_{S\ni i}c_S}
+ \ge\prod_i b_i=|E|.$$
+With equality in every cover constraint one may also apply (1) directly, using real homogeneity.
+
+\case{4} The strict price gap is equivalent to $d^3>27(d-1)^2$. The ratio $d^3/(d-1)^2$ decreases to $d=3$ and then increases, by logarithmic differentiation. It is below 27 at 2 and 24, and $25^3=15625>15552=27\cdot24^2$. The first certified value is 25. This comparison supplies no map in the reverse direction.
+
+\case{5} $\det Z$ is odd. Alternatively at unit distance (3) gives $\log\rank Z\ge\log n$. The matrix on page 12, divided by $m$, has denominators. In particular the upper right entry of the displayed block is $1/m$.
+
+\case{6} The coefficient of $x_i y_j z_k w_l$ is $\delta_{il}\delta_{jk}$. Thus row $(i,j)$ has its only 1 at column $(j,i)$. On the opposite pairing the target is already a single product of two bilinear forms.
+
+\case{7} We need $\log_2(1+6\sqrt c)<1/2$. Thus every $c<(\sqrt2-1)^2/36$ works. At equality the estimate no longer ensures a positive margin. The actual threshold could be higher.
+
+\case{8} The integral pair has norm 5 at infinity and 1 at all finite places. The divided pair has norm 1 at infinity and 5 at places over 5. Both heights are $\ln5$. The weights over 5 sum to one.
+\heading{A numerical check on problem 7}
+Take $n=32$. In the $n^2$-square expansion of $Q$, replace $x_1y_1$ by $x_1y_1+t x_2y_2$ in one square, with $t$ odd. The discrepancy is $2t x_1 x_2 y_1 y_2+t^2 x_2^2 y_2^2$. Both coefficients are wrong modulo 8. The first gives four table entries of size $|t|/2$ and the second gives one of size $t^2$. After removing nearest even integers the absolute residuals are four halves and one unit, so $\|R\|_F=\sqrt2$ independently of $t$. Try $t=1$ and $t=1{,}000{,}001$ in the companion program.
+\bottom{The move in problem 8 is a useful check on any proposed local normalization. A common rescaling of the coefficients must leave the global height unchanged.}
+
+\page{31}{C}{The geometric and arithmetic inputs}{REFERENCES    /    READING GUIDE}
+The following are preprints attributed to OpenAI in the \link{https://github.com/openai/math}{public collection}. It describes varying levels of verification. The proofs here that invoke these inputs are conditional deductions. We have not checked the full preprint proofs. The \link{https://github.com/openai/math/blob/main/history.md}{release history} records versions and corrections.
+\heading{Euclidean series, 24 November 2026}
+\entry{E}{\link{\euclid/paper.pdf}{Euclidean geometry in the asymptotic spectrum of tensors}.}{Theorem 1.1, Proposition 5.2, Theorem 5.3 and the \link{\euclid/build/hilbert.tex}{discussion of seminorms}. The source of the placement and sum rules.}
+\entry{Grid}{\link{\nov{Paths-trees-and-grids-separate-Valiants-hierarchy}}{Paths, trees and grids separate Valiant's hierarchy}.}{Theorem 1.1 and the graph state sum. We use the path and grid statements on page 11.}
+\entry{Sun}{\link{\nov{An-exponential-bound-for-sunflowers}}{An exponential bound for sunflowers}.}{Theorem 1.1 for three petals, applied on page 25 to prime powers.}
+\heading{Arithmetic series, 11 December 2026}
+\entry{A}{\link{\arith/paper.pdf}{Arithmetic tensor geometry}.}{See the introduction, the rank estimate with two errors, and the theorems on Euclidean flats for modular comparison and modular approximation of shared labels. For (3) use the \link{\arith/build/main.tex}{full theorem in the source}, including its entropy term.}
+\entry{Ad}{\link{\dec{Adelic-comparison-for-tensors-and-Hodge-filtrations}}{Adelic comparison for tensors and Hodge filtrations}.}{Theorem A.1, especially parts (1)--(3). Page 24 follows its example of a diagonal matrix at a finite place.}
+\entry{Orb}{\link{\dec{Monodromy-and-algebraic-relations-among-periods}}{Monodromy and algebraic relations among periods}.}{The period orbit bound, including rationality of the connected group. This is the arithmetic input on pages 26--27.}
+\entry{Sch}{\link{\dec{Schanuels-conjecture}}{Schanuel's conjecture}.}{Section 3 gives the matrices and root action for the logarithm example. The full conjecture is assumed only in the first application on page 28.}
+\entry{Z}{\link{\dec{Algebraic-independence-of-odd-zeta-values}}{Algebraic independence of odd zeta values}.}{The independence statement includes $\pi$. This accounts for the appearance of $P_2$ on page 28.}
+\entry{ABC}{\link{\dec{The-abc-conjecture}}{The abc conjecture}.}{Introduction and section on arithmetic tensor geometry. We use the qualitative conclusion and describe the direct route.}
+\entry{V}{\link{\dec{Vojtas-conjecture-and-strong-Bombieri-Lang}}{Vojta's conjecture and strong Bombieri--Lang}.}{See the specialization to the line marked at zero, one and infinity for the effective route.}
+\bottom{The dates above identify the manuscript editions. The December series appears under 12 December in the release history. For earlier literature and other authors see \jump{32}{page 32}.}
+
+\page{32}{D}{Related work and a reading path}{REFERENCES    /    READING GUIDE}
+\entry{St}{Volker Strassen, {\it The asymptotic spectrum of tensors}.}{Journal f\"ur die reine und angewandte Mathematik 384 (1988), 102--152. The algebra of restrictions, sums and products underlying the notion of a spectral point.}
+\entry{CH}{Josh Cadney, Marcus Huber, Noah Linden and Andreas Winter, \link{https://arxiv.org/abs/1308.0539}{Inequalities for the ranks of multipartite quantum states}.}{Linear Algebra and its Applications 452 (2014), 153--171. See equation (14) and Theorem 2 in the \link{https://arxiv.org/pdf/1308.0539}{preprint}.}
+\entry{BT}{B\'ela Bollob\'as and Andrew Thomason, \link{https://doi.org/10.1112/blms/27.5.417}{Projections of bodies and hereditary properties of hypergraphs}.}{Bulletin of the London Mathematical Society 27 (1995), 417--424. Compare the discrete form in \link{https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec17-18.pdf}{MIT 18.225, lectures 17--18}.}
+\entry{Count}{For the two counting examples see \link{https://danielnaylor.uk/notes/III/Lent/EMC/EMC.pdf}{Entropy Methods in Combinatorics} and Russell Lyons and Yuval Peres, \link{https://www.stat.berkeley.edu/\string~aldous/206-SNET/Papers/lyons_peres.pdf}{Probability on Trees and Networks}.}{The latter derives lattice isoperimetry using discrete Loomis--Whitney.}
+\entry{Sra}{Suvrit Sra, \link{https://hexagonmath.org/pdf/2611.01066v1}{Euclidean Tensor Prices and Sharp Multiquadratic Composition Bounds}.}{Hexagon 2611.01066v1, 25 November 2026. The moving-point proof is specialized from section 3. We use only the lower-bound argument.}
+\entry{Bak}{Michel Waldschmidt, \link{https://webusers.imj-prg.fr/\string~michel.waldschmidt/articles/pdf/LIL.pdf}{Linear independence of logarithms of algebraic numbers}.}{For the development of the auxiliary-function approach see also the \link{https://mathshistory.st-andrews.ac.uk/LMS/baker_alan_lms_obit.pdf}{London Mathematical Society memoir of Alan Baker}.}
+\heading{What can be read independently?}
+The companion file {\tt examples.py} uses only Python 3 and its standard library. It expands the modulo 4 construction and checks the rounding estimate on small perturbed sums of squares. The computations illustrate the inequalities and are unnecessary for the proofs.
+
+Pages 6--9 admit two routes. Use the placement theorem for the short geometric argument, or begin at page 9 and build the projection estimates from pivots and entropy. Pages 12--13, the modulo 4 calculation and the Gaussian elimination argument are independent of the recent preprints.
+
+For the central example, read pages 14--18 in order. Page 14 supplies arithmetic stability. Page 16 explains the modulus. Page 17 gives the geometric bound. Page 18 shows how the same calculation becomes a circuit theorem. The unrestricted circuit, Diophantine and period results are additional inputs with their own proofs.
+\bottom{These notes are expository. The calculations combining the cited results, including the congruence and circuit examples, carry no claim of priority. \jump{1}{Return to contents.}}
+
+
+% A linked teaching sequence. The main text retains its original pagination.
+\def\src#1{\jump{46}{[#1]}}
+\def\course#1{\bottom{\jump{33}{Seminar guide}\quad #1}}
+\def\MM{M}
+\def\RR{\widetilde R}
+\def\QQ{\widetilde Q}
+\def\getsfrom{\longleftarrow}
+\page{33}{E}{A seminar in seven meetings}{TEACHING GUIDE}
+Draw a triangle and write $X_{ij}Y_{jk}Z_{ki}$ beside it. Return to the drawing each time its meaning changes. By the third meeting the class should see a computation, a set of allowed triples and three independent wires in the same picture.
+
+Each meeting takes about fifty minutes. Give the opening question five quiet minutes. Work the example together, then read the indicated argument. Save the last five minutes for a fresh example with the notes closed. Use {\tt tensor-lab.html} for the experiments in meetings II, III and IV.
+\heading{I \quad Can one multiplication do two jobs?}
+\jump{34}{Start with seven products.} Read \jump{2}{pages 2--3}, then \jump{35}{reverse the arrow}. Have students explain a restriction in words before stating \jump{36}{Strassen's theorem}. Ask what survives after taking a million copies.
+\heading{II \quad How many products can we get back?}
+\jump{37}{Delete variables from a triangle.} Try to create an unintended triangle, then prevent it with a sphere of lattice points. On \jump{39}{page 39} count all triangles using shadows and compare with the number isolated. Read \jump{6}{pages 6--9}.
+\heading{III \quad Why Euclidean distance?}
+\jump{38}{Measure the same triangle}, then read \jump{4}{pages 4--5} and \jump{10}{10--11}. Use the two ways to pair four terminals on \jump{18}{page 18}. Finish by trying to make \jump{40}{a square with the wrong metric}.
+\heading{IV \quad What can go wrong in two bits of precision?}
+Reveal the two off-diagonal entries of the block on \jump{12}{page 12} separately. Predict rank each time. Read \jump{41}{the arithmetic version of the comparison} before tackling \jump{13}{pages 13--14}.
+\heading{V \quad When does a second direction matter?}
+\jump{42}{Mark a board}, then read \jump{15}{pages 15--18}. Find the division by two that fails modulo four. Use the crossing construction to recover the upper exponent.
+\heading{VI \quad How much can a wrong answer cost?}
+\jump{43}{Corrupt one coefficient.} Then erase noise by averaging signs. Compare the two operations with \jump{19}{pages 19--21}. Which proof still works for arbitrary real coefficients?
+\heading{VII \quad Can the same number be large and small?}
+\jump{44}{Compute a trace and a height}, then read \jump{22}{pages 22--25}. End with \jump{45}{a logarithm and its roots} and \jump{26}{pages 26--28}. For a class new to Galois theory use two meetings.
+\bottom{The first three meetings form a shorter course. For a single lecture on arithmetic comparison use pages 12, 41, 42, 16 and 17. Links return to the relevant proofs. \jump{46}{Sources for the seminar.}}
+
+\page{34}{E.1}{Seven products instead of eight}{STRASSEN I    /    ALGORITHMS}
+\why{Which multiplication could help compute two different entries of a matrix product?}
+Write
+$$X=\pmatrix{a&b\cr c&d},\qquad Y=\pmatrix{e&f\cr g&h}.$$
+Give the class $(a+d)(e+h)$. It contains $ae$ for the upper left and $dh$ for the lower right, but also $ah$ and $de$. A useful product creates work elsewhere. Volker Strassen found a way to share the corrections too \src{S69}.
+\heading{Let one half of the class check each column}
+$$\eqalign{
+ p_1&=(a+d)(e+h),\cr
+ p_2&=(c+d)e,\qquad \qquad p_3=a(f-h),\cr
+ p_4&=d(g-e),\qquad p_5=(a+b)h,\cr
+ p_6&=(c-a)(e+f),\qquad p_7=(b-d)(g+h).\cr}$$
+$$ XY=\pmatrix{p_1+p_4-p_5+p_7&p_3+p_5\cr
+                p_2+p_4&p_1-p_2+p_3+p_6}.$$
+For example, collect the four contributions to the top left.
+$$ (ae+ah+de+dh)+(dg-de)-(ah+bh)+(bg+bh-dg-dh)=ae+bg.$$
+The order of the two inputs in each product was preserved. We may therefore let each letter stand for a whole square matrix.
+\heading{What does one saved product buy?}
+At size $2^m$, the recursive construction uses $7^m$ scalar multiplications, compared with $8^m$ by the ordinary recursion. Counting additions as well gives $T(n)\le7T(n/2)+Cn^2$. Summing the level costs $Cn^2(7/4)^j$ gives $T(n)=O(n^{\log_2 7})$ for powers of two. Pad with zeros for other sizes.
+\call{\case{Try it} If the algorithm used a thousand block additions at every step, would the exponent change? The constant $C$ would grow. The ratio of costs on consecutive levels would still be $7/4$.}
+\heading{Keep an eye on the output}
+Each $p_s$ is one linear form in $X$ times one in $Y$. Its four coefficients in the output give a third list. On the next page we give this list variables of its own. Then all three lists can be treated alike.
+\course{Read \jump{2}{pages 2--3} for tensors, restriction and direct sum. Then \jump{35}{put a price on the algorithm}. The seven-product display is an upper bound. Its optimality for one copy is unnecessary.}
+
+\page{35}{E.2}{Read the arrow both ways}{STRASSEN II    /    RESTRICTION}
+Write $A\to B$ when separate linear maps on the factors of $A$ produce $B$. For a multilinear form this means linear substitutions in its separate variable lists. The arrow points from the available computation to the one we want.
+$$ D_r(x,y,z)=\sum_{s=1}^r x_s y_s z_s,\qquad
+ M_n(X,Y,Z)=\sum_{i,j,k=1}^n X_{ij}Y_{jk}Z_{ki}.$$
+The coefficient of $Z_{ki}$ is $(XY)_{ik}$. Here $D_r$ has three readers.
+\fig{105}{
+\draw{.07 .15 .23 rg 65 20 6 6 re 65 51 6 6 re 65 82 6 6 re 133 51 6 6 re 313 20 6 6 re 435 20 6 6 re 374 85 6 6 re f
+0 .38 .38 RG 1.6 w 71 23 m 136 54 l 71 54 m 136 54 l 71 85 m 136 54 l 316 23 m 438 23 l 377 88 l h S
+.72 .22 .08 RG 1.5 w 190 67 m 282 67 l 275 71 m 282 67 l 275 63 l 282 40 m 190 40 l 197 44 m 190 40 l 197 36 l S}
+\at{148}{51}{$s$}\at{54}{20}{$z$}\at{54}{51}{$y$}\at{54}{82}{$x$}
+\at{236}{77}{\caption Build}\at{236}{23}{\caption Extract}
+\at{303}{20}{$X$}\at{452}{20}{$Y$}\at{377}{94}{$Z$}
+\at{377}{28}{$j$}\at{332}{55}{$i$}\at{421}{55}{$k$}
+\legend{104}{1}{Same address in three lists}\legend{377}{1}{Each edge chooses an address}}
+\heading{How many products suffice?}
+The rank $R(T)$ is the least $r$ with $D_r\to T$. Indeed substitute a separate triple of linear forms for each $x_s,y_s,z_s$. The result is a sum of $r$ simple tensors. Conversely any such sum specifies the substitutions.
+
+Page 34 gives $D_7\to M_2$. For the first product use $x_1=a+d$, $y_1=e+h$, $z_1=Z_{11}+Z_{22}$. Repeat for the other six products.
+\heading{How many independent products can we extract?}
+The subrank $Q(T)$ is the largest $r$ with $T\to D_r$. Delete all off-diagonal variables to see $M_n\to D_n$. Can many copies do better per copy?
+
+Every spectral point of \jump{3}{page 3} gives $Q(T)\le\Phi(T)\le R(T)$ by applying it to the two arrows. For a matrix both quantities equal rank. For $M_2$, flatten at $X$. The four rows have disjoint nonempty supports, giving
+$$ 2\le Q(M_2)\le 4\le R(M_2)\le7.$$
+\call{\case{Check the direction} A fast algorithm bounds $R$ from above. Deleting variables to get a diagonal bounds $Q$ from below. Neither construction reverses itself.}
+\course{\jump{36}{Repeat the computation.} The passage from bilinear algorithms to trilinear forms is exact when only products of one linear form in each input are charged.}
+
+\page{36}{E.3}{What all the tests can tell us}{STRASSEN III    /    DUALITY}
+A single copy can be misleading. A grouped product $M_n\otimes M_m$ is $M_{nm}$ because $(i,i')$ is one new index with $nm$ choices. In particular, repeating $M_2$ independently $s$ times gives the tensor of a matrix product of order $2^s$.
+\heading{First let a small overhead disappear}
+Fix the field and the number of factors, at least two. The tensor semiring uses $\oplus$ for addition and the grouped product for multiplication. Write $A\succeq_{\rm a} B$ if there are positive integers $c_s$ with $\log c_s=o(s)$ and
+$$ \bigoplus_{j=1}^{c_s} A^{\otimes s}\longrightarrow B^{\otimes s}.$$
+For example $c_s=s^5$ is allowed. Apply any spectral point to this arrow. Direct sum adds and grouped product multiplies, so
+$$ c_s\Phi(A)^s\ge\Phi(B)^s,\qquad
+ c_s^{1/s}\Phi(A)\ge\Phi(B).$$
+The extra factor tends to one. We just proved the forward implication below.
+\call{\case{Strassen's spectral theorem} For the full tensor semiring with restriction,
+$$ A\succeq_{\rm a} B\quad\Longleftrightarrow\quad
+    \Phi(A)\ge\Phi(B)\quad\hbox{for every spectral point }\Phi.$$
+The converse is the deep part \src{S88}. A failed asymptotic conversion has a numerical witness somewhere in the spectrum.}
+\heading{A formula worth deriving in class}
+For $T\ne0$, set $\RR(T)=\lim_s R(T^{\otimes s})^{1/s}$. Products of algorithms give submultiplicativity. Writing $s=ak+b$, $0\le b<k$, bounds the upper limit by $R(T^{\otimes k})^{1/k}$ for each $k$. Thus the limit is the infimum.
+
+Every $\Phi(T)$ is at most $\RR(T)$. Put $u=\sup_\Phi\Phi(T)$. For any $k$, the theorem gives $D_{\lceil u^k\rceil}\succeq_{\rm a} T^{\otimes k}$. Therefore $R(T^{\otimes ks})\le c_s\lceil u^k\rceil^s$. Take $ks$-th roots and let $s$, then $k$, tend to infinity. We have proved
+$$ \RR(T)=\sup_\Phi \Phi(T).$$
+For $M_2$ this puts the exponent $\log_2\RR(M_2)$ between 2 and $\log_2 7$.
+\course{The theorem is asymptotic. One point can forbid an arrow. To infer an arrow one needs every point. On \jump{37}{page 37} we compute the reverse rate by construction. On \jump{41}{page 41} the comparison itself changes.}
+
+\page{37}{E.4}{Keep the triangles you chose}{STRASSEN IV    /    SUBRANK}
+\why{Can we extract nearly $n^2$ independent products from $M_n$?}
+Think of three columns of vertices $i,j,k$. The variables $X_{ij},Y_{jk},Z_{ki}$ are edges joining pairs of columns. A monomial is a triangle. We can delete edges by setting their variables to zero. We want edge-disjoint triangles with no other triangles assembled from the surviving edges.
+\heading{Why a midpoint can spoil everything}
+Let $m=\lfloor n/3\rfloor$ and $A\subseteq\{1,\ldots,m\}$. For each $1\le x\le m$ and $a\in A$ retain the three edges of
+$$ (i,j,k)=(x,x+a,x+2a).$$
+Each edge determines $x,a$, so none is reused. In an unintended triangle the three edge differences would obey
+$$ j-i=a,\quad k-j=b,\quad k-i=2c,\qquad a+b=2c,\qquad a,b,c\in A.$$
+Try $A=\{1,2,3\}$, $m\ge3$. The triple $(3,4,7)$ borrows edges from $(3,4,5)$, $(1,4,7)$ and $(3,5,7)$. Delete 2 from $A$ and this cannot happen. In general a set with no nonconstant three-term arithmetic progression forces $a=b=c$. Rename the variables of each remaining triangle with its own common address. We have obtained $D_{m|A|}$.
+\heading{Build a large set using a sphere}
+Use Behrend's idea \src{B}. For large $m$ let $d=\lfloor\sqrt{\log_2 m}\rfloor$, $b=\lfloor m^{1/d}/2\rfloor$. Encode vectors in $\{0,\ldots,b-1\}^d$ as base-$2b$ integers, then add one. The results lie in $[1,m]$. The added ones cancel in a midpoint equation and there are no carries. A midpoint equation therefore holds coordinate by coordinate.
+
+Group vectors by squared length. At most $1+d(b-1)^2$ lengths occur, so one sphere holds at least
+$$ {b^d\over 1+d(b-1)^2}\ \ge\ m\,2^{-O(\sqrt{\log m})}$$
+vectors, since $b\ge m^{1/d}/4$ for large $m$. The midpoint of distinct vectors on a sphere lies strictly inside. Its selected integers give the required $A$.
+\call{Flattening gives $Q(M_n)\le n^2$. Our construction gives $Q(M_n)\ge n^{2-o(1)}$. Taking $n=2^s$ shows that $\QQ(M_2)=\lim_s Q(M_2^{\otimes s})^{1/s}=4$.}
+\course{The midpoint calculation takes place among integer labels and works over any coefficient field. \jump{38}{Measure the same tensor using a triangle.}}
+
+\page{38}{E.5}{A triangle measures the reverse rate}{STRASSEN V    /    DISTANCE}
+Look again at a spectral point on three sites. Give sites $A,B$ a binary wire with a scalar at $C$. Define $d(A,B)=\log_2\Phi(E_{AB}(2))$. The same definition works on any fixed set of sites. Why call this a distance?
+\heading{Derive the unit of length}
+A wire with $q$ labels is denoted by $E_{AB}(q)$. It is possible that $\Phi(E_{AB}(q))$ differs from $q$, because the third site has only a scalar. Put $k=\lfloor s\log_2 q\rfloor$. By discarding extra labels we have
+$$ E_{AB}(2)^{\otimes(k+1)}\to E_{AB}(q)^{\otimes s}\to E_{AB}(2)^{\otimes k}.$$
+Apply $\log_2\Phi$, divide by $s$ and pass to the limit. This forces
+$$ \log_2\Phi(E_{AB}(q))=d(A,B)\log_2 q.$$
+Joining two binary wires at $B$ gives the triangle inequality by \jump{2}{page 2}. Distinct sites can have zero distance. For a cut rank, sites on the same side do. This is a pseudometric.
+\heading{Make a prediction before reading the formula}
+Use the compatible Euclidean system of \jump{4}{page 4}. Place $X,Y,Z$ at the vertices of a triangle with side lengths $a,b,c$ and perimeter $P$. Its normalized mean width is $P/2$. The three indices of $M_n$ each travel along one side independently.
+\fig{91}{
+\draw{0 .38 .38 RG 1.6 w 26 12 m 178 12 l 76 77 l h S 285 12 m 437 12 l 395 41 l h S}
+\at{102}{17}{$j$}\at{41}{45}{$i$}\at{141}{45}{$k$}
+\at{361}{17}{$j$}\at{332}{31}{$i$}\at{431}{34}{$k$}
+\at{102}{0}{\caption Three independent labels}\at{361}{0}{\caption Same normalized value}}
+$$ H(M_n)=P\log_2 n,\qquad
+ \Phi_S(M_n)=2^{H(M_n)/(P/2)}=n^2.$$
+\call{For $M_2$ every such triangle returns 4. Page 37 shows that this is the smallest possible spectral value. By page 36 the forward cost concerns the largest. Moving the triangle cannot tell us whether that largest value exceeds 4.}
+\course{The passage from a spectral point to distances is elementary. The reverse direction, realizing prescribed Euclidean distances with compatible values on all tensors, is the existence theorem \ref{E}. See \jump{40}{page 40} for a metric that fails.}
+
+\page{39}{E.6}{When does a shadow count rank?}{PROJECTIONS AND CUTS}
+\why{A cube has eight vertices. Looking straight along any axis we see four. If we know just those three counts, could a different set have nine points?}
+Take a finite set $E$ of triples. Denote by $s_{ij},s_{ik},s_{jk}$ the numbers of distinct pairs in its three projections. The expected bound is $|E|^2\le s_{ij}s_{ik}s_{jk}$. Try proving it by placing a 1 at each occupied triple and a 0 elsewhere.
+\heading{A plausible argument breaks}
+The full two-by-two-by-two cube gives the all-ones tensor. Every flattening has rank one. Four different visible pairs produce four identical rows. A projection counts occupied rows, whereas a matrix rank counts independent rows.
+\heading{Give every point its own name}
+Attach a fresh index $R$ with one basis vector per point. Use
+$$ T=\sum_{(i,j,k)\in E} e_i\otimes e_j\otimes e_k\otimes e_{(i,j,k)}^R.$$
+Across $ij\mid kR$ the nonzero rows now have disjoint supports. A column contains a name, so it knows the row it belongs to. Thus $r_{ij}=s_{ij}$, and likewise for the other pairs. Across $R\mid ijk$ we have $r_R=|E|$.
+\call{\case{Put the positions on a line} In coordinate order $i,j,k,R$ add
+$$ (1,1,0,0)+(1,0,1,0)+(0,1,1,0)=(2,2,2,0).$$
+The position inequality on \jump{5}{page 5} gives $2\log|E|\le\log s_{ij}+\log s_{ik}+\log s_{jk}$ for nonempty $E$. Nine is impossible.}
+\heading{Two different counts on the same triangle}
+The support of $M_n$ is indexed by triples $(i,j,k)$. Its three sets of variables correspond to the three projections of $[n]^3$. There are $n^2$ variables of each kind and $n^3$ monomials, attaining the shadow bound. To extract a diagonal by deleting variables, each surviving variable must occur only once. This caps the count at $n^2$. Page 37 nearly attains this second bound.
+
+\case{Try it} If two shadows have sizes 6 and 10 and the third has size 15, the bound is 30. A $2$ by $3$ by $5$ box realizes all four numbers.
+\course{\jump{9}{Page 9} gives an elementary route from linear algebra to shadows via pivots. For the reverse surprise, two tensors with identical ranks on every cut, read \jump{10}{page 10}.}
+
+\page{40}{E.7}{A square that costs too little}{WHY EUCLIDEAN DISTANCE?}
+\why{Joining wires gives the triangle inequality. Would any metric satisfying it work?}
+Try the maximum norm $\|(x,y)\|_\infty=\max(|x|,|y|)$. Put output sites at east, north, west and south, the four signed coordinate vectors. Join opposite sites by independent wires of dimension $n$. The two lengths are 2, so the price is $4\log_2 n$.
+\fig{122}{
+\def\diamond#1{\hbox to0pt{\kern #1bp
+\draw{.74 .8 .81 RG .7 w 0 14 m 47 61 l 0 108 l -47 61 l h S
+.07 .15 .23 rg -3 11 6 6 re -3 105 6 6 re 44 58 6 6 re -50 58 6 6 re f}\hss}}
+\diamond{71}\diamond{237}\diamond{403}
+\draw{0 .38 .38 RG 1.6 w 24 61 m 118 61 l 71 14 m 71 108 l S
+237 108 m 260.5 84.5 l 284 61 l 237 14 m 213.5 37.5 l 190 61 l S
+403 108 m 379.5 84.5 l 356 61 l 403 14 m 426.5 37.5 l 450 61 l S
+.72 .22 .08 RG 2.6 w 213.5 37.5 m 260.5 84.5 l 379.5 84.5 m 426.5 37.5 l S
+.72 .22 .08 rg 210.5 34.5 6 6 re 257.5 81.5 6 6 re 376.5 81.5 6 6 re 423.5 34.5 6 6 re f}
+\legend{71}{0}{Two opposite pairs}\legend{237}{0}{Group east with north}\legend{403}{0}{Group west with north}}
+\heading{Use a real algorithm to test a proposed distance}
+The zero-shift crossing theorem \src{X} expresses this target as the ordinary sum of two tables. Each has matrix rank at most $n^{\sqrt2+o(1)}$ across its indicated split. For the first table put its two matrix factors at $(1/2,1/2)$ and $(-1/2,-1/2)$. Reflect these points for the second. Each of the four outer wires has length $1/2$ in this metric. The middle wire has length 1. Each summand therefore costs at most
+$$ (2+\sqrt2+o(1))\log_2 n.$$
+If the same scaled spectral point realized all these distances, ordinary addition would cost at most an extra constant by \jump{3}{page 3}. In fact, for $H=c\log_2\Phi$ the penalty is $c$ for two terms. This contradicts $4>2+\sqrt2$ as $n$ grows.
+\call{\case{Change just the ruler} In Euclidean distance the four arms each have length $1/\sqrt2$ and the middle has length $\sqrt2$. The resulting coefficient is $2\sqrt2+2>4$. This contradiction disappears.}
+\heading{Why this test belongs in the theory}
+We used a fast algorithm to exclude a distance. On \jump{17}{page 17} we use a distance to exclude fast algorithms. The general rigidity proof in \ref{E} uses unequal ranks on the two splits to force the parallelogram law for normed planes. Constructing Euclidean systems in every dimension is a further theorem.
+\course{All eight sites must be tested in one system, with the same normalization for both summands. The diagram shows incidence. Distances during the contradiction are measured by the maximum norm.}
+
+\page{41}{E.8}{Strassen returns in arithmetic}{A DIFFERENT COMPARISON}
+On \jump{36}{page 36} we asked if a supply could simulate a target at the same asymptotic rate. Keep the direct sums, tensor products and numerical tests. Change what counts as a successful simulation.
+\heading{A calculation before the definition}
+Suppose a coordinate error is $2^{12}u+2^{-12}v$, where $u$ is an integer and $|v|\le1$. Divide it by 8. The first term still has nine factors of two. Multiply the original error by 8 instead. The small term is now at most $2^{-9}$. Either operation loses at most three bits from one of the two guarantees. Adding eight errors can also lose three bits of ordinary precision.
+\call{\case{The modular comparison of \ref{A}} Write $A\succeq_{\rm M} B$ for dyadic tensors on the same sites if, for every $\eta>0$ and positive integer $c$, at all sufficiently large $s$ we can obtain $P_s$ by restricting at most $2^{\eta s}$ direct copies of $A^{\otimes s}$ so that
+$$ B^{\otimes s}=P_s+G_s+L_s,\qquad
+ (G_s)_i\in 2^{cs}\ZZ,\quad |(L_s)_i|\le2^{-cs}.$$
+Each local map entry is dyadic. Its magnitude and reduced denominator must both be at most $2^{O(s)}$ for fixed data, $\eta,c$.}
+The map bounds explain the quantifiers. Composing maps can cost linearly many bits because a coordinate can also sum exponentially many terms. Ask for those extra bits at the earlier step. A single successful rounding at one precision does not suffice.
+\heading{What does Strassen supply this time?}
+A modular spectral point is an ordinary rational-tensor spectral point monotone for this comparison. The spectral comparison lemma in \ref{A} gives
+$$ A\succeq_{\rm M}B\quad\Longleftrightarrow\quad
+ \varphi(A)\ge\varphi(B)\quad\hbox{for all modular points }\varphi.$$
+The proof verifies that this order respects sums and products, applies Strassen's general theorem, then absorbs the extra copies by grouping powers into blocks. A more permissive comparison puts more conditions on a monotone test.
+\heading{Where the hard arithmetic enters}
+One still has to realize Euclidean distances using modular points. The existence proof in \ref{A} treats a first missing dimension by compressing replicated computations with precision control. A separate transfer argument yields the bound for ordinary real prices on \jump{14}{page 14}. Neither conclusion follows from duality alone.
+\course{The definition uses entrywise errors at arbitrarily high rates. The application on page 14 uses a relative Frobenius error at a single size. The two statements play different roles.}
+
+\page{42}{E.9}{The missing factor of two}{FROM A BOARD TO A POLYNOMIAL}
+\why{Write the four letters $a,b,c,d$ in reading order on a two-by-two board. How many diagonal pairs are marked on the two sheets $\{a,d\}$ and $\{b,c\}$ together?}
+There are two. Every cell has been marked once. Within any row or column no sheet has two marks. The full board passes a test for an even number of pairs and fails a test for divisibility by four.
+\heading{Turn the letters into monomials}
+Set $a=x_1y_1$, $b=x_1y_2$, $c=x_2y_1$, $d=x_2y_2$. Replace a sheet by the sum of its letters, then square it.
+$$ (a+d)^2+(b+c)^2=a^2+b^2+c^2+d^2+4x_1x_2y_1y_2.$$
+Two diagonal pairs have become one coefficient. Each pair contributed twice. There is a second doubling when we average over the two diagonals. The corresponding entry of $Z$ on \jump{16}{page 16} is the coefficient divided by four. A multiple of four gives an integer. A multiple of eight gives an even integer.
+\call{\case{A useful objection} Change the second sheet to $b-c$. The extra term disappears exactly. The board forbids signs. The polynomial allows them. This tiny example explains the denominator and gives no lower bound by itself.}
+\heading{Now obtain the upper exponent}
+For a list $x$ put $S_x=\sum_i x_i$, $E_x=\sum_{i<j}x_i x_j$. Multiply $S_x^2-2E_x$ by the analogous expression for $y$.
+$$ Q=S_x^2S_y^2-2E_x S_y^2-2S_x^2 E_y+4E_x E_y.$$
+The first three terms use $O(n)$ signed squares because $E_x=\sum_i x_i\sum_{j>i}x_j$ and $2FG=(F+G)^2-F^2-G^2$. The last term vanishes modulo four.
+
+For modulus eight use the integral crossing theorem \src{X}. In the two dot products on \jump{18}{page 18} substitute the two length-$n$ lists for $E_x$ and the two for $E_y$. Both allowed pairings give bilinear forms in $x,y$. Thus $E_x E_y$ costs at most $n^{\sqrt2+o(1)}$ products $FG$. Apply the same identity to $4FG$ and replace each negative square by seven copies modulo eight. This matches the exponent on \jump{17}{page 17}.
+\course{The companion {\it Marking a Chessboard} proves the many-block result and gives the separate conversion from signed coefficients to actual sheets. The ordinary two-square identity explains the objection above.}
+
+\page{43}{E.10}{Two ways to rescue an answer}{APPROXIMATION}
+\why{What can we conclude from an output whose largest coefficient error is a million?}
+Almost nothing from that number alone. One experiment uses arithmetic to remove large multiples of a modulus. The other uses symmetry to recover a signal. Work them separately before reading \jump{19}{pages 19--21}.
+\heading{A wrong coefficient of unbounded size}
+Start with $Q=\sum_{i,j}(x_i y_j)^2$. Replace just its first square by $(x_1y_1+t x_2y_2)^2$, where $t$ is an arbitrarily large odd integer. The errors are $2t$ on the mixed monomial and $t^2$ on one diagonal monomial. In the symmetrized table the four mixed entries change by $t/2$ and one diagonal entry by $t^2$.
+
+Subtract a nearest even integer from each error. The four residual magnitudes are $1/2$ and the last one is 1. The squared norm is exactly 2. The target has norm $n$. For $n=32$ the relative error is about $0.044$, regardless of $t$. The high part can be arbitrarily large and still has the required divisibility.
+\heading{A real signal with no congruences}
+Take a different problem. We want $I_2$ and receive a real matrix $X$ of trace two. Give the class one row operation and its matching column operation.
+$$ X=\pmatrix{3&7\cr5&-1},\qquad
+ D=\pmatrix{1&0\cr0&-1},\qquad
+ {X+DXD\over2}=\pmatrix{3&0\cr0&-1}.$$
+Swap both rows and columns of the result and average with the unswapped version. We get $I_2$. The first average tests agreement of addresses. The second forgets their names. With a different nonzero trace, rescale first.
+
+For the crossed wires of \jump{21}{page 21} do this independently on the two pairs. Enumerating every sign pattern and permutation is expensive. For independent random samples the expected squared error of the average is the one-sample variance divided by the sample count. This is why correlation enters squared.
+\call{\case{Try it} What if the trace were zero? Every signed conjugate and permutation conjugate would still have trace zero. The target direction is absent. This averaging procedure cannot recover it.}
+\course{The board calculation uses integral coefficients. The real averaging argument uses invertible maps, common output sites and a bound for ordinary sums. \jump{21}{Page 21} explains why the number of samples matters.}
+
+\page{44}{E.11}{Which size should we trust?}{PLACES AND HEIGHTS}
+\why{The number $17+12\sqrt2$ is within $0.03$ of an even integer. Can you find the integer without approximating $\sqrt2$?}
+Its conjugate $17-12\sqrt2$ is its reciprocal, since $17^2-2\cdot12^2=1$. The larger number exceeds $100/3$ by $\sqrt2>7/5$, so the second is positive and less than $0.03$. The two numbers sum to 34. We have an even integer and a small real correction in a single equation,
+$$17+12\sqrt2=34-(17-12\sqrt2).$$
+Taking powers gives infinitely many such examples. The two powers are conjugate and their sum is twice the coefficient of 1 in the basis $1,\sqrt2$. This is the simplest trace calculation behind \jump{22}{page 22}.
+\heading{Let a denominator travel to another place}
+Give students the vector $(1,3/2)$ and its double $(2,3)$. Use the Euclidean norm at infinity and the maximum of the two $p$-adic absolute values at a prime. In the following table every omitted factor is 1.
+$$\vcenter{\halign{\strut\hfil #\hfil&\qquad\hfil #\hfil&\qquad\hfil #\hfil&\qquad\hfil #\hfil\cr
+Vector &At infinity &At 2 &Product\cr\noalign{\hrule\vskip 3pt}
+$(1,3/2)$&$\sqrt{13}/2$&2&$\sqrt{13}$\cr
+$(2,3)$&$\sqrt{13}$&1&$\sqrt{13}$\cr}}$$
+Taking natural logs, the height of either vector is $(\ln 13)/2$. Multiplying by 2 adds $\ln2$ at infinity and subtracts it at 2. This explains why a global bound can be independent of the scale chosen to write a tensor.
+\heading{Turn the inequality into a test}
+On \jump{23}{page 23} the adelic theorem provides nonnegative local gaps with weighted sum at most $\lambda h(T)$. Suppose two disjoint collections of places force weighted contributions at least $0.7$ each, for $\lambda=1$ and a common tensor of height $(\ln 13)/2$. They cannot both occur, since $1.4>1.283$.
+\call{\case{What matters} The two local arguments may use different coordinates and estimates. Both must apply to the same global tensor and to the functionals supplied by the comparison. The numerical example illustrates the inequality without assuming specific gaps for our vector.}
+\course{For the branch toward $abc$, try $1+8=9$ on \jump{24}{page 24}. The primes 2 and 3 have contact orders 3 and 2, while the radical counts each once. The period branch starts on \jump{45}{page 45}.}
+
+\page{45}{E.12}{Why moving a path needs a theorem}{PERIODS}
+\why{A loop adds $2\pi i$ to a logarithm. Does this alone prove that a polynomial vanishing at one logarithm vanishes at all its translates?}
+No. At the endpoint 1 the path of length zero gives 0, a root of $P(X)=X$. Adding a loop gives $2\pi i$, which is no longer a root. The example exposes exactly the step that needs a theorem.
+\heading{First make a nonlinear equation linear}
+Suppose $P(z)=z^2+3z-5$. Write $v=(1,z)$. In the ordered coordinates of $v^{\otimes2}$ the entries are $(1,z,z,z^2)$. Hence $P(z)=0$ is the linear test with coefficients $(-5,3,0,1)$. Higher degrees work by the same device. The constant coordinate keeps track of lower powers.
+
+This encoding does not tell us which transformations preserve a relation. The orbit theorem \ref{Orb} supplies that information in a specific arithmetic setting. Here is the logical chain for $\ln2$.
+\heading{Work from the contradiction backwards}
+\case{1. Degrees} A single number field $K$ of finite degree cannot contain all $\rho_h=2^{1/2^h}$. Eisenstein's criterion at 2 gives $[\rat(\rho_h):\rat]=2^h$.
+
+\case{2. Motion} A Galois automorphism fixing $K$ sends $\rho_h$ to another root, differing by a $2^h$-th root of unity. If every shift were zero for every $h$, all $\rho_h$ would belong to $K$. Thus a translation coordinate must move.
+
+\case{3. Relations} Choose $K$ as on \jump{26}{page 26}. By the period-orbit theorem a polynomial relation over the algebraic numbers at $z=\ln2$ persists at $z+2\pi i\,b(g)$ throughout the complex points of the connected algebraic group there. A nonzero polynomial has finitely many roots. A regular coordinate on a connected group taking only finitely many values is constant. At the identity $b=0$. This forces all the shifts in step 2 to vanish, a contradiction.
+\call{\case{Final check} The compatible shift residues belong to the 2-adic description. The complex translations come from the algebraic group. Substituting a 2-adic number directly into a complex polynomial would bypass the very theorem we need.}
+\course{\jump{27}{Page 27} repeats the argument in several coordinates. Rationality of the group turns a candidate linear relation into an integer direction. The period and Diophantine applications need separate inputs beyond the tensor product formula.}
+
+\page{46}{E.13}{What the proofs use}{SEMINAR SOURCES}
+\heading{Strassen and the two directions of conversion}
+\entry{S69}{Volker Strassen, \link{https://doi.org/10.1007/BF02165411}{Gaussian elimination is not optimal}.}{Numerische Mathematik 13 (1969), 354--356. The seven-product recursion on page 34.}
+\entry{S88}{Volker Strassen, \link{https://doi.org/10.1515/crll.1988.384.102}{The asymptotic spectrum of tensors}.}{Journal f\"ur die reine und angewandte Mathematik 384 (1988), 102--152. For the modern statement of the spectral theorem see \link{https://arxiv.org/pdf/1709.07851}{Christandl, Vrana and Zuiddam}, section 1.2, Theorem 1.1.}
+\entry{B}{For the classical matrix multiplication subrank calculation see \link{https://arxiv.org/abs/1812.06952}{Barriers for fast matrix multiplication from irreversibility} by the same authors.}{Page 37 uses the progression-free construction of F. A. Behrend. For its background see \link{https://www.cs.bgu.ac.il/~elkinm/progfree_math.pdf}{Michael Elkin's account}.}
+\heading{Where the recent inputs enter}
+\entry{X}{\link{\euclid/build/curvature.tex}{The integral crossing identity} in \ref{E}.}{Use the theorem called Shifted crossing, with the two weights equal to 1 and shift zero. Its sizes are $2^{N+o(N)}$. For arbitrary $n$ take $N=\lceil(1+\eps)\log_2 n\rceil$, pad each list and then let $\eps$ decrease to zero in the exponent. Page 40 is a special test of the norm rigidity argument.}
+\entry{M}{\link{\arith/build/main.tex}{Modular comparison and Euclidean flats} in \ref{A}.}{Page 41 follows the modular order definition and spectral comparison lemma. The later theorem on modular approximation of shared labels is used on pages 14 and 20.}
+\entry{P}{The \jump{31}{arithmetic references on page 31}.}{The trace and vector computations on page 44 are elementary. The gap inequality uses the adelic comparison theorem. The passage to complex translates on page 45 requires the period-orbit theorem.}
+\heading{Three checks at the end of the seminar}
+\case{Does the value 4 give a four-product algorithm?} No. It measures a particular spectral point at $M_2$. Even the supremum controls the repeated rate.
+ 
+\case{Can we reduce a half-integral summand modulo two?} No. Check the sum for integrality first, or use a theorem that allows denominators.
+
+\case{Where did Strassen enter twice?} First we tested ordinary restriction on large powers. Then we changed the order to control precision and used the same comparison principle on the new order.
+\course{The seminar quotes the recent preprints as hypotheses. Its elementary calculations can be checked independently. \jump{1}{Main contents}\quad \jump{29}{Problems}\quad \jump{31}{Main references}}
+\bye

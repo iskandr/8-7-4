@@ -1,0 +1,307 @@
+% Build with pdftex -ini -interaction=nonstopmode -halt-on-error marking-a-board.tex
+\input pdftexconfig.tex
+\input plain
+\pdfoutput=1
+\pdfinfo{/Title (Marking a Chessboard: Sums of Squares One Bit at a Time)}
+\pdfpagewidth=595bp \pdfpageheight=842bp
+\hoffset=-12bp \voffset=-22bp \hsize=475bp \vsize=740bp
+\font\titlefont=cmssbx10 at 25pt
+\font\subtitle=cmssbx10 at 14pt
+\font\label=cmssbx10 at 10pt
+\font\caption=cmss10 at 10pt
+\font\body=cmr10 at 12pt
+\font\bodyit=cmti10 at 12pt
+\font\bodybf=cmbx10 at 12pt
+\font\mathi=cmmi10 at 12pt
+\font\maths=cmsy10 at 12pt
+\font\mathe=cmex10 at 12pt
+\font\mathb=msbm10 at 12pt
+\font\srm=cmr8 \font\smi=cmmi8 \font\ssy=cmsy8
+\textfont0=\body \textfont1=\mathi \textfont2=\maths \textfont3=\mathe
+\scriptfont0=\srm \scriptfont1=\smi \scriptfont2=\ssy
+\def\rm{\fam0\body}\def\it{\bodyit}\def\bf{\bodybf}
+\def\ink{\pdfliteral{0.075 0.154 0.23 rg 0.075 0.154 0.23 RG}}
+\def\teal{\pdfliteral{0.0 0.38 0.38 rg 0.0 0.38 0.38 RG}}
+\def\red{\pdfliteral{0.72 0.22 0.08 rg 0.72 0.22 0.08 RG}}
+\def\grey{\pdfliteral{0.28 0.36 0.42 rg 0.28 0.36 0.42 RG}}
+\def\link#1#2{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}\teal #2\ink\pdfendlink}
+\def\base{https://github.com/openai/math/blob/main/preprints/}
+\def\euclid{\base Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}
+\def\arith{\base Arithmetic-tensor-geometry-December-11-2026}
+\def\dec#1{\base #1-December-11-2026/paper.pdf}
+\def\nov#1{\base #1-November-24-2026/paper.pdf}
+\def\logg{\log_2}
+\def\real{\hbox{\mathb R}}\def\rat{\hbox{\mathb Q}}
+\def\rad{\mathop{\rm rad}}\def\rank{\mathop{\rm rank}}
+\def\Pcal{{\cal P}}
+\long\def\call#1{\par\vskip 8pt\hbox{\red\vrule width 2.5pt\ink\hskip 12pt\vbox{\hsize=451bp\parskip=0pt\noindent #1\par}}\vskip 3pt}
+\def\fig#1#2{\par\vskip 7pt\hbox to\hsize{\vbox to #1bp{\vfil\hbox{\spaceskip=0.001pt\ignorespaces #2}}\hfil}\vskip 6pt}
+\def\draw#1{\pdfliteral{q #1 Q}}
+\def\at#1#2#3{\hbox to 0pt{\kern #1bp\raise #2bp\hbox to0pt{\hss\spaceskip=0pt #3\hss}\hss}}
+\def\legend#1#2#3{\at{#1}{#2}{\caption #3}}
+\output={\shipout\box255\advancepageno}
+\rm\baselineskip=16pt \parskip=5pt \parindent=0pt
+\abovedisplayskip=7pt \belowdisplayskip=6pt
+\abovedisplayshortskip=4pt \belowdisplayshortskip=5pt
+\tolerance=1500 \emergencystretch=12pt
+
+\def\one{{\bf 1}}
+\def\ind#1{{\bf 1}_{#1}}
+\def\pp#1{\pi_{#1}}
+\def\alg{\overline{\rat}}
+\def\CC{\hbox{\mathb C}}
+\def\ZZ{\hbox{\mathb Z}}
+
+\pdfcatalog{/PageMode /UseOutlines /PageLayout /OneColumn}
+\font\bigtitle=cmssbx10 at 33pt
+\font\deck=cmr10 at 19pt
+\font\chapter=cmssbx10 at 21pt
+\font\minor=cmssbx10 at 12.8pt
+\font\num=cmssbx10 at 11pt
+\font\reftext=cmr10 at 11pt
+\def\jump#1#2{\leavevmode\pdfstartlink attr{/Border [0 0 0]} goto name{p#1}\teal #2\ink\pdfendlink}
+\def\ref#1{\jump{10}{[#1]}}
+\def\otherref#1{\jump{10}{[#1]}}
+\def\page#1#2#3#4{\pdfoutline goto name{p#1}{#2. #3}
+\vbox to\vsize\bgroup\pdfdest name{p#1} xyz\ink
+\def\idx{#1}
+\hbox to\hsize{\label\jump{1}{MARKING A CHESSBOARD}\hfil\grey #4\ink}
+\vskip8pt\hrule height .45pt\vskip18pt
+\hbox{\chapter\teal #2\quad\ink #3}\vskip10pt}
+\def\heading#1{\par\vskip 8pt plus 1fil\hbox{\minor\teal #1\ink}\nobreak\vskip2pt\nobreak}
+\def\bottom#1{\par\vskip 12pt plus 1.7fil\grey\hrule height .4pt\vskip7pt
+\hbox to\hsize{\vtop{\hsize=439bp\caption\baselineskip=12.4pt\parskip=0pt\rightskip=0pt plus 1fil #1\par}\hfil\num\teal\folio\ink}
+\egroup\eject}
+\def\toc#1#2#3{\par\hbox to\hsize{\hbox to34bp{\label\teal #1\ink\hfil}\jump{#1}{\bodybf #2}\hfil\caption #3}}
+\def\entry#1#2#3{\par\smallskip\hbox{\hbox to44bp{\label\teal [#1]\ink\hfil}\vtop{\hsize=430bp\reftext\baselineskip=14pt\rightskip=0pt plus 1fil #2\enspace #3\par}}}
+\def\case#1{{\bf #1.}\enspace}
+\def\eps{\varepsilon}
+\def\floor#1{\lfloor #1\rfloor}
+\def\abs#1{\left|#1\right|}
+\def\price{H}
+\def\why#1{\par{\teal\label QUESTION\ink}\quad #1\par}
+\def\EE{\hbox{\mathb E}}
+\def\FF{\hbox{\mathb F}}
+\def\Frob{\mathop{\rm F}}
+\def\spanop{\mathop{\rm span}}
+\def\im{\mathop{\rm im}}
+\def\VP{\hbox{\rm VP}}\def\VNP{\hbox{\rm VNP}}
+\def\lnat{\mathop{\rm ln}}
+
+
+
+\def\indset{\mathop{\rm supp}}
+\def\defect{\mathop{\rm err}}
+\def\wt{\mathop{\rm wt}}
+\def\aa{{\bf a}}
+\def\bb{{\bf b}}
+\def\vv{{\bf v}}
+\def\dd{{\bf d}}
+\def\rr{{\bf r}}
+\def\cost{{\cal P}}
+
+\pdfoutline goto name{p1}{Marking a chessboard}
+\vbox to\vsize\bgroup\pdfdest name{p1} xyz\ink
+\hbox to\hsize{\label\teal TENSOR GEOMETRY\quad / \quad A COMPANION NOTE\hfil\grey 12 DECEMBER 2026\ink}
+\vskip 9pt\hrule height .5pt\vskip 25pt
+\hbox{\bigtitle Marking a chessboard}
+\vskip 9pt\hbox{\deck Sums of squares one bit at a time}
+\vskip 12pt
+On each of several transparent sheets, mark any subset of an $n$ by $n$ board. Stack the sheets so the cells line up. Each cell must be marked on an odd number of sheets. There is one further rule.
+
+Draw any rectangle of cells, allowing a single row or column. On each sheet count the unordered pairs of distinct marked cells inside the rectangle. Add these counts across the sheets. The result must be divisible by $q$, for every rectangle.
+\fig{119}{
+\def\board#1#2{\hbox to0pt{\kern #1bp\draw{.915 .95 .96 rg 0 20 84 84 re f
+0 .38 .38 rg #2 f .36 .48 .52 RG .55 w 0 20 84 84 re 0 41 m 84 41 l 0 62 m 84 62 l 0 83 m 84 83 l 21 20 m 21 104 l 42 20 m 42 104 l 63 20 m 63 104 l S
+.8 .24 .05 RG 2.1 w 1 63 40 40 re S}\hss}}
+\board{13}{0 83 21 21 re 21 62 21 21 re 42 41 21 21 re 63 20 21 21 re}
+\board{134}{0 62 21 21 re 21 83 21 21 re 42 20 21 21 re 63 41 21 21 re}
+\board{255}{0 41 21 21 re 21 20 21 21 re 42 83 21 21 re 63 62 21 21 re}
+\board{376}{0 20 21 21 re 21 41 21 21 re 42 62 21 21 re 63 83 21 21 re}
+\legend{55}{2}{1 pair}\legend{176}{2}{1 pair}\legend{297}{2}{0 pairs}\legend{418}{2}{0 pairs}}
+The four sheets above work for $q=2$. The outlined rectangle shows why they fail for $q=4$. What is the fewest sheets that will work?
+\call{\case{Theorem A} For $q=2$ and $n$ a power of two, the answer is exactly $n$. For $q=4$, the answer as $n$ grows is
+$$ n^{\sqrt2+o(1)}.$$
+The second assertion assumes the 2026 tensor comparison and integral crossing results specified on \jump{10}{page 10}.}
+\heading{What changes when we ask for one more bit?}
+The ordinary parity test along a row sees only $n$ independent vectors. The extra bit retains information when the two diagonal counts are averaged. It permits a comparison of two real matrix ranks even though neither diagonal is separately controlled by the rule.
+
+We prove a more general statement for grids of any fixed dimension. The same argument determines the exponent for writing products of sums of squares as sums of multilinear squares modulo each fixed integer. In particular we obtain the matching construction for the bound modulo eight in {\it How Far Does an Index Travel?}, page 17.
+\bottom{Only counting is needed to state the problem. The proofs on pages 2, 3 and 8 are elementary reductions. The lower and upper bounds use different inputs on pages 4--7. The cited preprint results are taken as hypotheses. No priority claim is intended.}
+
+\page{2}{1}{Count each pair exactly once}{THE LOCAL RULE}
+Call the sheets $S_1,\ldots,S_r$, with repetitions allowed. Write $A_{ij}\subseteq [r]$ for the labels of the sheets that mark cell $(i,j)$. The first rule is that $|A_{ij}|$ is odd. The second says
+$$C(R)=\sum_{s=1}^r { |S_s\cap R|\choose 2}\equiv0\pmod q.$$
+Every pair has a unique smallest enclosing rectangle. Let $B(R)$ count the pairs with this smallest rectangle $R$, again with multiplicity. Then $C(R)=\sum_{R'\subseteq R}B(R')$. By induction on area, the two families of congruences $C(R)=0$ and $B(R)=0$ modulo $q$ are equivalent.
+\heading{What can have bounding rectangle $R$?}
+If $R$ has one row or one column and more than one cell, only its two endpoints qualify. Thus any two different cells in the same row or column must have intersection size divisible by $q$. If both sides have length at least two, there are exactly two qualifying pairs. For $i\ne k$, $j\ne l$ we require
+$$ |A_{ij}\cap A_{kl}|+|A_{il}\cap A_{kj}|\equiv0\pmod q. \eqno (1)$$
+Singleton rectangles contribute nothing. In particular the local rules make no reference to distances between rows or columns.
+\heading{The parity case is sharp}
+For even $q$, take the $n$ incidence vectors of the sets in one row over the two-element field. Their dot products give the identity matrix, so they are independent. This is the Oddtown argument \ref{O}, giving $r\ge n$.
+
+For $n=2^h$ label the rows, columns and sheets by $h$-bit strings. Mark cell $(i,j)$ on just the sheet $i\oplus j$, where $\oplus$ is exclusive-or. No pair in a row or column contributes. In (1) the two terms are equal because
+$$i\oplus j=k\oplus l\quad\Longleftrightarrow\quad
+ i\oplus l=k\oplus j.$$
+Their sum is either zero or two, proving the upper bound for $q=2$. For general $n$, restricting from the next power of two uses fewer than $2n$ sheets.
+\call{\case{A small check} On the $2$ by $2$ board with $q=4$, fewer than four sheets cannot work. Intersections along edges would have to vanish. Each sheet then contains at most one diagonal pair. Fewer than four sheets force the total number of such pairs to be zero. Thus every sheet covers at most one cell.}
+\bottom{The rules remain meaningful when shapes repeat. Each occurrence of a sheet gets its own label. The construction with a single mark per sheet always gives an upper bound of $n^2$.}
+
+\page{3}{2}{A whole sequence of exponents}{THE TWO COUNTING PROBLEMS}
+Consider a box with sides $n_1,\ldots,n_k$, with cells indexed by $u=(u_1,\ldots,u_k)$. A rectangle now means a product of contiguous intervals, including singletons. Write $M_q$ for the minimum number of sheets. Also give axis $j$ its own list $x^{(j)}$ of $n_j$ variables. Write
+$$ X_u=\prod_{j=1}^k x^{(j)}_{u_j},\qquad
+ Q=\prod_{j=1}^k\left(\sum_{i=1}^{n_j}(x^{(j)}_i)^2\right)=\sum_u X_u^2.$$
+Let $R_m$ be the least $r$ giving $Q\equiv\sum_{s=1}^r F_s^2$ coefficientwise modulo $m$, with each $F_s$ an integer linear combination of the $X_u$.
+
+Take $n_j=\lceil n^{a_j}\rceil$ with fixed $a_1\ge\cdots\ge a_k>0$. Put $D_d=(a_1^2+\cdots+a_d^2)^{1/2}$ and $D_0=0$. All exponents below are limits of $\log(\hbox{minimum})/\log n$ for fixed $k$ and modulus.
+\call{\case{Theorem B, conditional on page 10} For the board problem the exponent of $M_q$ is $D_{\min(k,v_2(q))}$, where $v_2(q)$ counts the factors of 2 in $q$. For the squares problem the exponent of $R_{2^s}$ is $D_{\min(k,s-1)}$ for $s\ge1$. If $m$ has an odd prime factor, the exponent of $R_m$ is $D_k$.}
+For example, take four blocks of $n$ variables. Each column shows the exponent of the least number of squares. The last two columns cost the same.
+$$\vcenter{\halign{\strut\hfil #\hfil &\quad\hfil #\hfil &\quad\hfil #\hfil &\quad\hfil #\hfil &\quad\hfil #\hfil &\quad\hfil #\hfil &\quad\hfil #\hfil\cr
+Modulus & 2&4&8&16&32&64\cr\noalign{\hrule\vskip 2pt}
+Exponent & 0&1&$\sqrt2$&$\sqrt3$&2&2\cr}}$$
+\heading{The same monomial records a bounding box}
+For a cell $u$ let $v_u$ be the column of its $r$ incidence bits. Form $F_s=\sum_{u\in S_s}X_u$. Since the variables commute,
+$$ \sum_s F_s^2=\sum_u |A_u|X_u^2+
+   2\sum_{\{u,v\}:\,u\ne v}|A_u\cap A_v|X_uX_v. \eqno (2)$$
+Two products $X_uX_v$ coincide precisely when the unordered coordinate pairs coincide on every axis. That is exactly equality of the smallest enclosing boxes. Induction on the number of cells again gives the local rule.
+\call{For $q=2^t$, the diagonal coefficients in (2) are odd and each other coefficient is divisible by $2^{t+1}$. The squares problem asks for more on the diagonal. The lower bound will need only oddness.}
+\bottom{On a cube with three axes the board exponents for $q=2,4,8,16$ are $1,\sqrt2,\sqrt3,\sqrt3$. On a two-dimensional $n$ by $n^2$ board the first two exponents are 2 and $\sqrt5$.}
+
+
+\page{4}{3}{How many times can we halve?}{THE LOWER BOUND}
+For $M_{2^t}$ or $R_{2^{t+1}}$, keep the $d=\min(k,t)$ longest axes. Fix all other coordinates to 1. On the board this takes a slice. In the polynomial put each omitted list equal to $(1,0,\ldots,0)$. For $d=0$ the lower bound is one. Otherwise write $v_u$ for the column of the $r$ coefficients at $X_u$ and set
+$$ C_{u,v}=v_u^{\rm T}v_v,\qquad
+ Z_{u,v}=2^{-d}\sum_{J\subseteq[d]} C_{u^J,v^J}, $$
+where $u^J,v^J$ exchange the coordinates of $u,v$ in $J$. This is an average over all ways of assigning the two indices along each axis to the two factors.
+\heading{An exact accounting of the denominator}
+If $u,v$ differ in $h$ places, there are $2^h$ distinct ordered pairs in this sum, each repeated $2^{d-h}$ times. The sum over those distinct pairs is exactly the coefficient of $X_u X_v$ in $\sum_s F_s^2$. Thus
+$$ Z_{u,v}={ [X_u X_v]\sum_s F_s^2\over 2^h}.$$
+For $h>0$ the numerator is divisible by $2^{t+1}$ and $h\le t$. For $h=0$ it is odd. Hence $Z$ is integral and congruent modulo two to $T_{u,v}=\prod_j\ind{u_j=v_j}$.
+\fig{136}{
+\def\frame#1{\hbox to0pt{\kern #1bp
+\draw{.69 .76 .79 RG .6 w -41 28 82 82 re S
+.075 .154 .23 rg -44 25 6 6 re 38 25 6 6 re -44 107 6 6 re 38 107 6 6 re f}
+\at{-52}{107}{$i$}\at{52}{107}{$j$}\at{52}{25}{$k$}\at{-52}{25}{$l$}\hss}}
+\frame{73}\frame{237}\frame{401}
+\draw{0 .38 .38 RG 1.8 w
+32 110 m 114 28 l 32 28 m 114 110 l S
+196 110 m 237 87 l 278 110 l 196 28 m 237 51 l 278 28 l S
+360 110 m 383 69 l 360 28 l 442 110 m 419 69 l 442 28 l S
+.72 .22 .08 RG 2.5 w 237 87 m 237 51 l 383 69 m 419 69 l S
+.72 .22 .08 rg 234 84 6 6 re 234 48 6 6 re 380 66 6 6 re 416 66 6 6 re f}
+\at{248}{66}{\red$r$\ink}\at{401}{76}{\red$r$\ink}
+\legend{73}{2}{Target / two diagonals}\legend{237}{2}{First sum / top and bottom}\legend{401}{2}{Second sum / left and right}}
+For two axes the average is $(C_{ij,kl}+C_{il,kj})/2$. Each term has rank at most $r$ on the indicated split into rows and columns. Dividing the individual terms by two can produce fractions. We must compare their real ranks with the parity of their sum.
+\bottom{If an odd prime $p$ divides $m$, take all $k$ axes for $R_m$ and work in $\FF_p$. Every denominator $2^h$ is invertible. Coefficient comparison gives $Z=T$ directly.}
+
+\page{5}{4}{Where the square root comes from}{THE LOWER BOUND}
+Place the two indices of axis $j$ at $e_j,-e_j$ in $\real^d$, using orthonormal unit vectors. Put $L_j=\log_2 n_j$, $B=(\sum L_j^2)^{1/2}$. Here are the price rules we use from \ref{E} and \ref{A}.
+\call{An equality table on two sites is a wire. A wire of dimension $m$ costs its length times $\log_2 m$. Independent wires add their costs. Contracting indices and applying linear maps at their sites cannot increase price. A sum of $b$ tables at these terminals costs at most the largest price plus $W_d\log_2 b$, with $W_d$ fixed by the placement.}
+Let $\Pcal$ be the supremum of ordinary real prices compatible across all finite placements in $\real^d$. Our upper estimates apply to each price. By \ref{A}, the congruence on page 4 gives
+$$ \Pcal(Z)\ge \Pcal(T)= w=2\sum_j L_j.$$
+For the odd prime case use an ordinary price over $\FF_p$ from \ref{E}, since $Z=T$.
+
+For intuition, a factorization $M_{ij}=\sum_{s=1}^r A_{is}B_{sj}$ joins $A$ to $B$ by a wire carrying the label $s$. We can place these factors wherever we like, provided we pay to send $i,j$ to their prescribed sites.
+\heading{Move the two factors away from the origin}
+Each summand of the average has rank at most $r$ across a split with one endpoint of each axis on each side. Write the first side as $\eps_j e_j$ for signs $\eps_j$. Put the two matrix factors at $\delta v$ and $-\delta v$, where
+$$ v=\sum_j \eps_j (L_j/B)e_j,\qquad 0<\delta<1.$$
+Join them by a wire of dimension $r$. Send each free index to its own terminal. For axis $j$ both trips have length
+$$\sqrt{1-2\delta L_j/B+\delta^2}\le 1-\delta L_j/B+\delta^2/2.$$
+So each summand costs at most $w-2\delta B+\delta^2\sum L_j+2\delta\log_2 r$. Adding $2^d$ terms and comparing with $w$ yields
+$$\log_2 r\ \ge\ B-{\delta\over2}\sum_j L_j-{dW_d\over 2\delta}.$$
+Choose $\delta=1/\sqrt{\log_2 n}$. This proves $\log_2 r\ge D_d\log_2 n-O(\sqrt{\log n})$.
+\bottom{This motion of the two factors follows Sra \ref{Sra}. The normalized mean width is $W_d=\sqrt{2\pi}\,\EE\max_{1\le j\le d}|g_j|$ for independent standard normal $g_j$. A nonzero scalar can be absorbed into either factor.}
+
+\page{6}{5}{Multiplying two short sums}{THE CONSTRUCTION}
+Suppose we have written two polynomials on disjoint groups of variables as sums of products,
+$$ P=\sum_i A_i B_i,\qquad U=\sum_j C_j D_j.$$
+Suppose their list lengths are at most $n^{a+o(1)}$ and $n^{b+o(1)}$, with fixed positive $a,b$. Direct multiplication gives $n^{a+b+o(1)}$ as a bound on the number of products for $PU$. Allow either of two ways to regroup the four factors.
+\call{\case{Integral crossing rule} One can write $PU$ as a sum of at most $n^{\sqrt{a^2+b^2}+o(1)}$ products over the integers. Each product pairs a linear combination of the $A_i C_j$ with one of the $B_i D_j$, or a combination of the $A_i D_j$ with one of the $B_i C_j$.}
+\heading{How to read the identity}
+The shifted crossing theorem of \ref{E} at shift zero gives integer arrays satisfying
+$$\ind{i=i'}\ind{j=j'}=
+ \sum_\ell U^\ell_{ij}V^\ell_{i'j'}
+ +\sum_\ell W^\ell_{ij'}Y^\ell_{i'j}.$$
+The total number of terms has the stated bound. Multiply both sides by $A_i B_{i'} C_j D_{j'}$ and sum over all four indices. The first sum becomes
+$$\sum_\ell\Big(\sum_{i,j} U^\ell_{ij} A_i C_j\Big)
+              \Big(\sum_{i',j'} V^\ell_{i'j'} B_{i'} D_{j'}\Big).$$
+The other sum pairs $A,D$ and $B,C$. The left side becomes $PU$.
+\heading{Repeat one block at a time}
+A homogeneous integer quadratic $E_j$ on block $j$ is a sum of $n_j$ products $x^{(j)}_i L_i(x^{(j)})$, by assigning each monomial to its first variable. Combining blocks by the rule preserves linearity in every block on each side. Thus for any nonempty set $J$,
+$$\prod_{j\in J}E_j=\sum_\ell F_\ell G_\ell,\qquad
+ \#\{\ell\}\le n^{(\sum_{j\in J}a_j^2)^{1/2}+o(1)}. \eqno (3)$$
+\bottom{The theorem supplies lengths $2^{Na+o(N)},2^{Nb+o(N)}$ at cost $2^{N\sqrt{a^2+b^2}+o(N)}$ per split. Pad the lists with zeros using $N=\lceil(1+\eps)\log_2 n\rceil$. Take the upper limit of the exponent, then let $\eps$ decrease to zero. See \ref{K} for the integer construction and \ref{Sra} for the recursion.}
+
+\page{7}{6}{The bit that pays for a square}{THE CONSTRUCTION}
+For each block put $S_j=\sum_i x^{(j)}_i$ and $E_j=\sum_{i<i'}x^{(j)}_i x^{(j)}_{i'}$. The elementary identity $\sum_i (x^{(j)}_i)^2=S_j^2-2E_j$ gives
+$$ Q=\sum_{J\subseteq[k]}(-2)^{|J|}
+     \left(\prod_{j\in J} E_j\right)
+     \left(\prod_{j\notin J} S_j\right)^2. \eqno (4)$$
+Modulo $2^s$, all terms using $s$ or more corrections vanish. The empty set contributes a single square. For every remaining term use (3), multiplying both factors of each product by the missing $S_j$'s. We now have products $FG$ of forms linear in every block, each with an even coefficient.
+\call{The factor of two we need is already there. Use
+$$ 2FG=(F+G)^2-F^2-G^2.$$
+Multiply by the remaining integer coefficient. Modulo $m$, any coefficient of a square can be replaced by its residue in $\{0,\ldots,m-1\}$ and implemented by repetition.}
+There are only $2^k$ subsets and $m$ is fixed. For $m=2^s$, the largest exponent in (3) comes from the $\min(k,s-1)$ longest axes. For other $m$ keep every term and obtain exponent at most $D_k$. This proves the squares part of Theorem B.
+\heading{See it happen with two blocks}
+For two lists $x,y$ of length $n$ we have
+$$ Q=S_x^2S_y^2-2(E_x S_y^2+S_x^2 E_y)+4E_x E_y.$$
+Modulo two only the first square remains. Modulo four the middle terms require $O(n)$ squares. Modulo eight the last term first appears, at cost at most $n^{\sqrt2+o(1)}$. Page 5 proves that the whole expression requires this exponent, even if one reorganizes all the terms.
+\heading{An exact integer consequence}
+Allow both signs in $Q=\sum_\ell\pm F_\ell^2$ over $\ZZ$. Keep (4) intact and implement the bounded integer coefficients by signed repetitions. The upper exponent is $D_k$. Reducing modulo three turns each negative square into two positive copies, giving the same lower exponent.
+\bottom{The signed result concerns polynomial identities over the integers. A representation with positive signs over the integers is a different question. Over a field of odd characteristic the halving on page 4 works for every axis at once.}
+
+\page{8}{7}{Seven sheets for one coefficient}{BACK TO THE BOARD}
+We still owe the board construction. The squares we have built can have large, even negative coefficients. A sheet has just two choices per cell. The following small table bridges the gap for $q=4$.
+$$\vcenter{\halign{\hfil$#$\hfil\quad &\quad$#$\hfil\quad &\quad\hfil$#$\hfil\cr
+a&B_a&|B_a|\cr
+\noalign{\vskip 3pt\hrule\vskip 4pt}
+0&\emptyset&0\cr
+1&\{1,2,3,4,5\}&5\cr
+2&\{1,2,6,7\}&4\cr
+3&\{3,4,5,6,7\}&5\cr}} \qquad
+ (|B_a\cap B_b|)_{a,b=0}^3=
+ \pmatrix{0&0&0&0\cr 0&5&2&3\cr 0&2&4&2\cr 0&3&2&5\cr}.$$
+Every entry in the matrix is $ab$ modulo four, including the diagonal. For example, two coefficients equal to 3 contribute five common marks, congruent to nine.
+\heading{Turn a square into a stack of sheets}
+Start with a representation modulo eight from page 7. For each form $F_\ell=\sum_u c_{\ell u}X_u$ take seven fresh sheets. Mark cell $u$ on the labels in $B_a$ with $a=c_{\ell u}\bmod 4$. Across all stacks,
+$$ |A_u\cap A_v|\equiv\sum_\ell c_{\ell u}c_{\ell v}\pmod 4.$$
+For $u=v$ this gives odd coverage. For different cells, sum over all unordered pairs with the same bounding box. Twice the sum on the right is the corresponding coefficient of $\sum F_\ell^2$, zero modulo eight. So the box count is zero modulo four. This proves $M_4\le 7R_8$.
+\heading{Every other modulus}
+For $q=2^t$, $t\ge1$, build sets indexed by the residues modulo $q$. For each distinct unordered pair $a,b$, put $ab\bmod q$ fresh labels in exactly $B_a,B_b$. Then add private labels to each $B_a$ to bring its size to $a^2$ modulo $q$. This costs a constant depending only on $q$. The same proof works starting with squares modulo $2q$.
+
+For $q=2^t u$ with $u$ odd, repeat a solution for $2^t$ exactly $u$ times. Coverage stays odd. Conversely every solution works modulo $2^t$. For $t=0$ start with a single full sheet modulo one. This completes Theorem B.
+\bottom{Seven is optimal for this particular table. Both $B_1$ and $B_3$ have size 1 modulo four and share at least three labels. On at most six labels both would have size five, so would share at least four and at most five. Neither is 3 modulo four.}
+
+\page{9}{8}{What if some rectangles fail?}{THE TWO ERRORS}
+Return to an $n$ by $n$ board with $q=4$. Let $a$ cells have even coverage, and let $b$ rectangles fail the divisibility test for $C(R)$.
+\call{\case{Corollary} Subject to $a+64b\le n^2/100$, the minimum number of sheets still has exponent $\sqrt2$. For example, when every rectangle passes we can waive odd coverage on one percent of cells. With exact coverage parity we can allow $\lfloor n^2/6400\rfloor$ failed rectangles.}
+\heading{One failed test affects at most sixteen local counts}
+To count pairs with smallest enclosing rectangle $R$, require the pair to touch every side. Apply inclusion-exclusion to the events of missing a side. Missing the top, for instance, removes the top row from the rectangle. Thus $B(R)$ is an alternating sum of $C$ on rectangles trimmed by at most one cell on each side. Empty rectangles contribute zero. Omit the two tests along a singleton dimension.
+
+Each failed rectangle can occur only in boxes obtained by extending it by zero or one on each side. So $b$ failures leave at most $16b$ possibly bad bounding boxes. Each accounts for at most four ordered pairs of cells, by the two diagonals on page 2.
+\heading{An exact error and a small real error}
+Form $Z$ as on page 4. Its entries are half-integers, since the four swaps come in equal pairs. The $a$ failures of odd coverage affect only the diagonal. Thus $T-Z$ is an even integer outside a set of at most $a+64b$ entries. Round each entry of $T-Z$ to a nearest even integer to form $G$ and put $L=T-Z-G$. The Frobenius norm is the square root of the sum of squares of all entries, so
+$$ \|L\|_F\le\sqrt{a+64b},\qquad \|T\|_F=n,\qquad
+ \eps=\|L\|_F/\|T\|_F\le 1/10.$$
+The two-error theorem on page 10 gives $\Pcal(Z)\ge w-O(1)$. Indeed, $Z$ has one denominator bit and $G$ one divisibility bit, giving
+$$\theta=1/2-\log_2(1+3\eps)\ge 1/2-\log_2(1.3)>0.$$
+Page 5 now applies with just a constant extra loss before division by $2\delta$. The exact construction remains an upper bound.
+\bottom{There are $[n(n+1)/2]^2$ rectangles. The allowed number of failures is of order $n^2$, a vanishing fraction. The constant is chosen for a short calculation. No claim of an optimal tolerance is made.}
+
+\page{10}{9}{Inputs and reading guide}{SOURCES AND SCOPE}
+The statements about asymptotic minima here are deductions from the indicated results of recent preprints. We use those results as hypotheses and have not independently verified their proofs. The counting reductions, the expansion (4) and the conversion to sheets can be read separately.
+\heading{The precise comparison used on page 9}
+For the opposite pairs of terminals of page 5, let $T=Z+L+G$, with $Z$ having entries in $2^{-b}\ZZ$ and $G$ in $2^c\ZZ$, $b\ge0$, $c\ge1$ integers. Put $\eps=\|L\|_F/\|T\|_F$ and
+$$ \alpha=\log_2(1+3\eps),\quad \beta=b/(b+c),\quad
+ \theta=1-\alpha-\beta.$$
+If $\theta>0$, the theorem in \ref{A} specializes here to
+$$\theta(w-\Pcal(Z))\le W_d h(\theta,\alpha,\beta)\le W_d\log_2 3,$$
+where $h$ is Shannon entropy in bits. In the full theorem the two error prices in excess of $w$ also appear. Both vanish here. Any table can be made by placing it at the origin and sending its indices to the terminals at total cost $2\sum L_j=w$. For page 5 set $b=0$, $c=1$, $L=0$. Then $h(1,0,0)=0$.
+\heading{Where to find the inputs}
+\entry{E}{\link{\euclid/paper.pdf}{Euclidean geometry in the asymptotic spectrum of tensors}.}{24 November 2026. The Euclidean price theorem and the \link{\euclid/build/curvature.tex}{shifted crossing theorem} at zero shift. The latter provides integer factorizations on both splits.}
+\entry{A}{\link{\arith/paper.pdf}{Arithmetic tensor geometry}.}{11 December 2026. See the \link{\arith/build/main.tex}{source} for the theorems on Euclidean flats for modular comparison and modular approximation of shared labels. We take radix two.}
+\entry{Sra}{Suvrit Sra, \link{https://hexagonmath.org/pdf/2611.01066v1}{Euclidean Tensor Prices and Sharp Multiquadratic Composition Bounds}.}{Sections 3 and 4 give the geometric lower bound and recursive construction over fields.}
+\entry{K}{Kirill Khoruzhii, \link{https://lemmata.iol.berlin/crossing-decomposition}{Crossing Decomposition for Subquadratic Noncommutative Circuits}.}{See the integral crossing construction.}
+\entry{O}{L\'aszl\'o Babai, \link{https://people.cs.uchicago.edu/\string~laci/REU23/ex.html}{REU exercises}.}{See the Oddtown problem for the row argument on page 2.}
+\bottom{For a first reading follow pages 1, 2, 4, 5 with $d=2$, then pages 6--8. The companion program board\_checks.py checks the small examples and the finite transformations. It cannot test an asymptotic exponent.}
+\bye

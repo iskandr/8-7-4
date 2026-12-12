@@ -1,0 +1,233 @@
+% Build with pdftex -ini -interaction=nonstopmode -halt-on-error seminar.tex
+\input pdftexconfig.tex
+\input plain
+\pdfoutput=1
+\pdfinfo{/Title (One more bit: elementary consequences of tensor geometry)}
+\pdfpagewidth=595bp \pdfpageheight=842bp
+\hoffset=-12bp \voffset=-22bp \hsize=475bp \vsize=740bp
+\font\titlefont=cmssbx10 at 25pt
+\font\subtitle=cmssbx10 at 14pt
+\font\label=cmssbx10 at 10pt
+\font\caption=cmss10 at 10pt
+\font\body=cmr10 at 12pt
+\font\bodyit=cmti10 at 12pt
+\font\bodybf=cmbx10 at 12pt
+\font\mathi=cmmi10 at 12pt
+\font\maths=cmsy10 at 12pt
+\font\mathe=cmex10 at 12pt
+\font\mathb=msbm10 at 12pt
+\font\srm=cmr8 \font\smi=cmmi8 \font\ssy=cmsy8
+\textfont0=\body \textfont1=\mathi \textfont2=\maths \textfont3=\mathe
+\scriptfont0=\srm \scriptfont1=\smi \scriptfont2=\ssy
+\def\rm{\fam0\body}\def\it{\bodyit}\def\bf{\bodybf}
+\def\ink{\pdfliteral{0.075 0.154 0.23 rg 0.075 0.154 0.23 RG}}
+\def\teal{\pdfliteral{0.0 0.38 0.38 rg 0.0 0.38 0.38 RG}}
+\def\red{\pdfliteral{0.72 0.22 0.08 rg 0.72 0.22 0.08 RG}}
+\def\grey{\pdfliteral{0.28 0.36 0.42 rg 0.28 0.36 0.42 RG}}
+\def\link#1#2{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}\teal #2\ink\pdfendlink}
+\def\base{https://github.com/openai/math/blob/main/preprints/}
+\def\euclid{\base Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}
+\def\arith{\base Arithmetic-tensor-geometry-December-11-2026}
+\def\dec#1{\base #1-December-11-2026/paper.pdf}
+\def\nov#1{\base #1-November-24-2026/paper.pdf}
+\def\logg{\log_2}
+\def\real{\hbox{\mathb R}}\def\rat{\hbox{\mathb Q}}
+\def\rad{\mathop{\rm rad}}\def\rank{\mathop{\rm rank}}
+\def\Pcal{{\cal P}}
+\def\top#1#2{\vbox to\vsize\bgroup\ink
+\hbox to\hsize{\label\teal TENSOR GEOMETRY\quad /\quad SEMINAR NOTES\hfil\grey #1\ink}
+\vskip 9pt\hrule height .5pt\vskip 21pt
+\hbox{\titlefont #2}\vskip 13pt}
+\def\heading#1{\par\vskip 10pt plus 1fil\hbox{\subtitle\teal #1\ink}\nobreak\vskip 1pt\nobreak}
+\def\bottom#1{\par\vskip 13pt plus 1.5fil\hrule height .5pt\vskip 7pt
+\hbox to\hsize{\vtop{\hsize=434bp\caption\baselineskip=12.4pt\parskip=0pt\raggedright #1\par}\hfil\label\teal 0\folio\ink}
+\egroup\eject}
+\def\call#1{\par\vskip 8pt\hbox{\red\vrule width 2.5pt\ink\hskip 12pt\vbox{\hsize=451bp\parskip=0pt\noindent #1\par}}\vskip 3pt}
+\def\fig#1#2{\par\vskip 7pt\hbox to\hsize{\vbox to #1bp{\vfil\hbox{\spaceskip=0.001pt\ignorespaces #2}}\hfil}\vskip 6pt}
+\def\draw#1{\pdfliteral{q #1 Q}}
+\def\at#1#2#3{\hbox to 0pt{\kern #1bp\raise #2bp\hbox to0pt{\hss\spaceskip=0pt #3\hss}\hss}}
+\def\legend#1#2#3{\at{#1}{#2}{\caption #3}}
+\output={\shipout\box255\advancepageno}
+\rm\baselineskip=16.2pt \parskip=5pt \parindent=0pt
+\abovedisplayskip=7pt \belowdisplayskip=6pt
+\abovedisplayshortskip=4pt \belowdisplayshortskip=5pt
+\tolerance=1500 \emergencystretch=12pt
+\top{01\quad THE QUESTION}{One more bit}
+How many squares does it take to multiply two sums of squares? With two variables on each side, complex multiplication gives a familiar answer.
+$$ (a^2+b^2)(c^2+d^2)=(ac+bd)^2+(ad-bc)^2. $$
+For $n$ variables in each block, let $r_m(n)$ be the least number of bilinear forms $B_s(x,y)=\sum_{i,j} b^{(s)}_{ij}x_i y_j$ with integer coefficients such that
+$$\left(\sum_i x_i^2\right)\left(\sum_j y_j^2\right)
+      \equiv \sum_{s=1}^r B_s(x,y)^2 \pmod m .$$
+Compare coefficients. Equivalently, it suffices to test zero-one vectors with at most two ones in each block. The support of each monomial determines it, so inclusion-exclusion recovers the coefficients from these tests.
+\call{\bf The jump.\rm\quad For $n=2^d$, we have $r_4(n)=n$. The arithmetic tensor theorem implies $r_8(n)\ge n^{\sqrt2-o(1)}$ as $n$ grows, for all $n$.}
+\heading{One square per variable modulo 4}
+Index both sets of variables by $d$-bit strings. Color cell $(i,j)$ by the bitwise exclusive-or $i\oplus j$. Set $B_s=\sum_{i\oplus j=s}x_i y_j$. Each product occurs once.
+\fig{95}{
+\draw{0.89 0.95 0.94 rg 35 41 60 34 re f
+0 .38 .38 RG 0.6 w 34 76 m 155 76 l 34 76 m 34 6 l S}
+\at{18}{80}{$\oplus$}
+\def\row#1#2#3#4#5#6{\legend{18}{#1}{\teal #2\ink}\legend{50}{#1}{#3}\legend{80}{#1}{#4}\legend{110}{#1}{#5}\legend{140}{#1}{#6}}
+\row{80}{}{00}{01}{10}{11}\row{63}{00}{00}{01}{10}{11}\row{46}{01}{01}{00}{11}{10}\row{29}{10}{10}{11}{00}{01}\row{12}{11}{11}{10}{01}{00}
+\at{316}{67}{\label\teal TWO PAIRS, ONE MONOMIAL\ink}
+\at{316}{44}{$2(x_{00}y_{00})(x_{01}y_{01})+2(x_{00}y_{01})(x_{01}y_{00})$}
+\at{316}{22}{$=4x_{00}x_{01}y_{00}y_{01}$}}
+Two different cells of the same color lie in different rows and columns. The other two corners of their rectangle also have equal colors, since $i\oplus j=k\oplus l$ implies $i\oplus l=k\oplus j$. The cross terms thus come in pairs of twos. Their sum vanishes modulo 4 and survives modulo 8.
+\heading{Why fewer cannot work}
+Fix $y=e_1$. The coefficient vectors of the $x_i$ across the $r$ forms have odd squared lengths. Their pairwise dot products are even by comparing the $x_i x_k$ coefficients for $i\ne k$. Reducing modulo 2 gives $n$ orthonormal vectors in dimension $r$, hence $r\ge n$.
+\bottom{The modulo 4 argument is elementary. Pages 3--5 derive the modulo 8 bound from the cited preprints. The release describes varying levels of verification. Conclusions using these results are conditional on their stated theorems. See the \link{https://github.com/openai/math}{repository notes}.}
+
+\top{02\quad A STANDALONE PROOF}{A matrix that can lose half its rank}
+Put $m=2n$. Start with $mI_n$. You can add any multiple of $m^2$ to any entry, then change each entry by at most one. How small can the real rank become?
+\call{\bf Exact answer.\rm\quad Among matrices $A=mI_n+m^2 K+E$ with $K,E$ integral and $|E_{ij}|\le1$, the minimum rank is $\lceil n/2\rceil$.}
+\heading{A construction worth doing on the board}
+Pair up the coordinates. For each pair use the following block, and keep a final $[m]$ if $n$ is odd.
+$$\pmatrix{m&1\cr m^2&m\cr}
+ =\pmatrix{1\cr m\cr}\pmatrix{m&1\cr}.$$
+The $1$ is a small change. The $m^2$ is a large divisible change. With only the small changes, strict diagonal dominance forces full rank. With only multiples of $m^2$, divide by $m$ and take the determinant modulo $m$ to get full rank again.
+\heading{The lower bound in three steps}
+{\bf 1. Find a nonzero integer.} Set $B=A-m^2K=mI_n+E$. If $Bv=0$, choose a coordinate where $|v_i|$ is largest. Then $m|v_i|=|(Ev)_i|\le n|v_i|$, so $v=0$. Thus $D=|\det B|$ is positive.
+
+{\bf 2. Count divisibility.} Write $r=\rank A$. Expand $\det(A-m^2K)$ by choosing one of the two rows at each position. Any term using more than $r$ rows of $A$ vanishes. All surviving terms carry at least $n-r$ factors of $m^2$. Hence
+$$ D\ge m^{2(n-r)}.$$
+{\bf 3. Bound size.} Each row of $B$ has length at most $\sqrt{(m+1)^2+n-1}<m+2$. Hadamard's determinant inequality gives
+$$ D < (m+2)^n=m^n(1+1/n)^n < e\,m^n.$$
+For $n\ge2$ this is less than $m^{n+1}$, so $2(n-r)\le n$. For $n=1$, the only entry is $2+4K_{11}+E_{11}$, which cannot be zero.
+\call{\bf The idea to keep.\rm\quad Low rank forces divisibility. A separate estimate caps the absolute size of the very same integer. With many indices, one must also control sums in which the useful matrix grouping changes from term to term.}
+\bottom{Adapted from the minor argument in \link{\arith/paper.pdf}{Arithmetic tensor geometry}, section on rank with two errors. The sharp block example and the elementary specialization above require no preprint theorem.}
+
+\top{03\quad THE GEOMETRY}{What does it cost to copy a label?}
+A tensor here is a table with one index at each point. A wire between two points is the identity matrix $\delta_{ij}$. It forces the same label at the two ends. More generally, a shared label on a set $S$ gives the table that is one when all its indices agree and zero elsewhere.
+\fig{115}{
+\draw{0 .38 .38 RG 2 w 24 58 m 104 58 l S 195 32 m 275 32 l 235 101 l h S 365 32 m 445 32 l 405 101 l h S
+0.075 0.154 0.23 rg 21 55 6 6 re 101 55 6 6 re 192 29 6 6 re 272 29 6 6 re 232 98 6 6 re 362 29 6 6 re 442 29 6 6 re 402 98 6 6 re f}
+\at{64}{66}{$i$}\at{235}{55}{$i$}\at{373}{68}{$i$}\at{437}{68}{$j$}\at{405}{40}{$k$}
+\legend{64}{10}{One wire / cost 1}\legend{235}{10}{One shared bit / cost 1.5}\legend{405}{10}{Three bits / cost 3}}
+All edges above have length one. The middle triangle has just two allowed assignments, $000$ and $111$. On the right the three edges choose independent bits. A vertex there receives two labels.
+\heading{The Euclidean theorem in four rules}
+The theorem supplies a numerical price $H$ for nonzero tensors on the plane. Write $\Delta(S)$ for half the perimeter of the convex hull, with segment length for two points. All logarithms on pages 3--5 are binary.
+
+{\bf Shared labels.} A common label with $d$ choices on $S$ costs $\Delta(S)\log d$. A wire of length $\ell$ costs $\ell\log d$.
+
+{\bf Independent labels.} Tensor products add prices. Group indices at the same point and allow any linear map there. These operations at individual points cannot raise the price. In particular, one can sum over internal indices in a network of wires.
+
+{\bf Alternatives.} For tensors on the same outputs $S$,
+$$ H(U+V)\le\max\{H(U),H(V)\}+\Delta(S). $$
+Indeed $2^{H/\Delta(S)}$ adds on direct sums for $\Delta(S)>0$. Merging the two blocks at each site produces the ordinary sum. Set $H(0)=-\infty$.
+
+{\bf Compatibility.} Adding auxiliary sites with trivial output preserves prices. Thus one can bound $U,V$ using different networks, then pay for addition on the output sites alone.
+\call{{\bf Why averaging cuts fails.}\quad A horizontal bit and a vertical bit on a square have ranks $(2,1)$ and $(1,2)$ across the two midline cuts. Their direct sum has ranks $(3,3)$. Taking geometric means gives $3>2\sqrt2$, violating the required addition law.}
+\bottom{See \link{\euclid/build/intro.tex}{Euclidean geometry in the asymptotic spectrum of tensors}, Theorem 1.1 and section 1.1. In higher dimensions the price per bit is normalized mean width. The plane suffices here.}
+
+\top{04\quad FROM POLYNOMIALS TO TABLES}{Where the extra bit goes}
+Write $Q=(\sum x_i^2)(\sum y_j^2)$ and $P=\sum_{s=1}^r B_s^2$. Turn each polynomial into a four-index table by distributing the coefficient of $x_i x_k y_j y_l$ equally over all distinct orderings within the two pairs of indices.
+$$T_{ijkl}=\delta_{ik}\delta_{jl}\quad\hbox{for }Q,\qquad
+ Z_{ijkl}={1\over2}\sum_{s=1}^r
+ (b^{(s)}_{ij}b^{(s)}_{kl}+b^{(s)}_{il}b^{(s)}_{kj})\quad\hbox{for }P.$$
+To check the second formula, multiply by $x_i y_j x_k y_l$ and sum. Swapping $j,l$ makes the two sums identical. The displayed average is symmetric in each pair, which uniquely determines the equal distribution.
+\heading{Counting the copies}
+\medskip
+\centerline{\vbox{\tabskip=0pt\halign{\strut\hbox to 147bp{#\hfil}&\hbox to 113bp{\hfil#\hfil}&\hbox to 155bp{\hfil#\hfil}\cr
+\label Monomial&\label Orderings&\label If $P-Q$ is $0$ mod 8\cr
+\noalign{\smallskip\hrule\smallskip}
+$x_i^2y_j^2$&1&$Z-T$ in $8{\hbox{\mathb Z}}$\cr
+$x_i^2y_j y_l$, $j\ne l$&2&$Z-T$ in $4{\hbox{\mathb Z}}$\cr
+$x_i x_k y_j^2$, $i\ne k$&2&$Z-T$ in $4{\hbox{\mathb Z}}$\cr
+$x_i x_k y_j y_l$, $i\ne k,\ j\ne l$&4&$Z-T$ in $2{\hbox{\mathb Z}}$\cr}}}
+\medskip
+Consequently $Z$ is integral and agrees with $T$ modulo 2. Modulo 4 the last row would yield only integrality. Also, the two halves of $Z$ may each have denominators. Reducing them separately modulo 2 would be invalid.
+\heading{The arithmetic theorem we need}
+Place $i,j,k,l$ in cyclic order on a square of side 2. The two equalities in $T$ are the two diagonals. Each has length $2\sqrt2$ and carries $n$ choices. Set $L=\log n$.
+\call{For a product $T$ of wires and an integer table $Z\equiv T$ modulo 2, the supremum $\Pcal(Z)$ of the ordinary real prices over compatible systems on the whole plane is at least the wire price of $T$. Here this gives $\Pcal(Z)\ge 4\sqrt2\,L$.}
+For exact real identities, $Z=T$ and the Euclidean formula alone gives this value. For congruences the arithmetic theorem transfers the bound to $Z$, even though its entries may be arbitrarily large. The next page bounds every price of $Z$ from above.
+
+{\bf Try the smallest example.} For $n=2$ the unsigned construction uses $ac+bd$ and $ad+bc$. Its error is $4abcd$, which puts a $1$ into each of four slots of $Z-T$. Changing the second plus to a minus cancels the error exactly. The lower bound concerns large $n$.
+\bottom{Use \link{\arith/build/main.tex}{Arithmetic tensor geometry}, theorems on Euclidean flats for modular comparison and modular approximation of shared labels. In the latter take radix 2, denominator exponent 0, precision 1 and zero norm error. Both error parameters vanish.}
+
+
+\top{05\quad THE LOWER BOUND}{Where the square root of two comes from}
+Write $Z=(U+V)/2$ as on page 4. The sum $U_{ijkl}=\sum_s b^{(s)}_{ij}b^{(s)}_{kl}$ has rank at most $r$ with rows $ij$ and columns $kl$. For $V$ the useful rows and columns are $il$ and $kj$. We can put both factorizations on the same square.
+\fig{136}{
+\def\frame#1{\hbox to0pt{\kern #1bp
+\draw{.69 .76 .79 RG .6 w -41 28 82 82 re S
+.075 .154 .23 rg -44 25 6 6 re 38 25 6 6 re -44 107 6 6 re 38 107 6 6 re f}
+\at{-52}{107}{$i$}\at{52}{107}{$j$}\at{52}{25}{$k$}\at{-52}{25}{$l$}\hss}}
+\frame{73}\frame{237}\frame{401}
+\draw{0 .38 .38 RG 1.8 w
+32 110 m 114 28 l 32 28 m 114 110 l S
+196 110 m 237 87 l 278 110 l 196 28 m 237 51 l 278 28 l S
+360 110 m 383 69 l 360 28 l 442 110 m 419 69 l 442 28 l S
+.72 .22 .08 RG 2.5 w 237 87 m 237 51 l 383 69 m 419 69 l S
+.72 .22 .08 rg 234 84 6 6 re 234 48 6 6 re 380 66 6 6 re 416 66 6 6 re f}
+\at{248}{66}{\red$r$\ink}\at{401}{76}{\red$r$\ink}
+\legend{73}{2}{Target / two diagonals}\legend{237}{2}{First sum / top and bottom}\legend{401}{2}{Second sum / left and right}}
+\heading{Move the two inner points apart}
+Center the square at the origin with corners $(\pm1,\pm1)$. For $U$ put the inner points at $(0,\pm t)$, where $0<t\le1$. Send the four corner labels to the corresponding inner points. Share a label $s$ of size $r$ between those points. At each, insert the coefficient table $b^{(s)}$ as a linear functional on the three incoming indices. Contracting these wires gives exactly $U$. Rotate the construction for $V$.
+
+Each outer wire has length $a(t)=\sqrt{1+(1-t)^2}$. The middle wire has length $2t$. The square has half-perimeter 4. The addition rule, unchanged by scaling by $1/2$, gives
+$$4\sqrt2\,L \le \Pcal(Z)\le 4a(t)L+2t\log r+4.$$
+\heading{The first-order saving}
+Since $a(0)=\sqrt2$, $a'(0)=-1/\sqrt2$ and $a''(t)=1/a(t)^3\le1$, we have $a(t)\le\sqrt2-t/\sqrt2+t^2/2$. Substituting and dividing by $2t$ yields
+$$ \log r\ge\sqrt2\,L-tL-2/t.$$
+\call{Take $t=\sqrt{2/L}$ for $n\ge4$. Then $\log_2 r\ge\sqrt2\log_2 n-2\sqrt{2\log_2 n}$. The same lower bound holds for exact real identities and for integer identities modulo 8.}
+Every step after the two price theorems is a calculation with lengths. The $\sqrt2$ comes from the rate at which four slanting wires shorten when the middle wire grows.
+\bottom{The moving points argument follows the two-block case of Suvrit Sra, \link{https://hexagonmath.org/pdf/2611.01066v1}{Euclidean Tensor Prices and Sharp Multiquadratic Composition Bounds}, section 3. The congruence application here combines it with the arithmetic theorem. No matching upper bound modulo 8 is asserted.}
+
+\top{06\quad CONSEQUENCES FOR INTEGERS}{Two questions about prime factors}
+These examples use the conclusions of the companion papers. The deductions below need only prime factorization, a binomial coefficient estimate and the two stated inputs.
+\heading{When must three numbers have the same pairwise gcd?}
+Suppose each number on a list of distinct positive integers has at most $k$ prime factors, counted with multiplicity. The sunflower theorem in the Euclidean series implies that, for an absolute constant $C$, a list longer than $C^k$ contains three numbers with
+$$\gcd(a,b)=\gcd(a,c)=\gcd(b,c).$$
+Encode $a$ by $S(a)=\{(p,j):p\hbox{ prime},\ 1\le j\le v_p(a)\}$, where $v_p(a)$ is the exponent of $p$ in $a$. These sets have size at most $k$, and
+$$ S(a)\cap S(b)=S(\gcd(a,b)). $$
+Apply the three-petal sunflower bound, which guarantees three sets with the same pairwise intersection. For example, $12,20,28$ all have pairwise gcd 4.
+\call{{\bf Why count multiplicity?}\quad The list $2,4,8,16,\ldots$ defeats any bound using only the number of distinct primes. For a lower bound of $2^k$, take $k$ disjoint pairs of primes and form all products choosing one from each pair. In any three distinct choices, some pair splits two against one, spoiling equality of the gcds.}
+\heading{How large can a square factor of a factorial plus one be?}
+Assume $abc$. For every fixed $\eta>0$, once $n$ is sufficiently large,
+$$ d^2\mid n!+1\quad\Longrightarrow\quad d\le(n!+1)^\eta\qquad(d>0).$$
+In particular $n!+1$ can be a perfect square for only finitely many $n$.
+
+Write $N=n!+1$. The radical $\rad(a)$ multiplies the distinct prime factors of $a$. For $n\le 2^h<2n$, primes between $2^{j-1}$ (exclusive) and $2^j$ divide $ {2^j\choose 2^{j-1}}$, so their product is at most $2^{2^j}$. Multiplying over $1\le j\le h$ gives $\rad(n!)\le2^{4n}=N^{o(1)}$, since $n!\ge(n/2)^{\lfloor n/2\rfloor}$.
+
+If $d^2\mid N$, then $\rad(N)\le N/d$. Apply $abc$ to $1+n!=N$ for fixed $\epsilon>0$ to get
+$$ N\le K_\epsilon\big(\rad(n!)\,N/d\big)^{1+\epsilon},
+ \qquad d\le K_\epsilon^{1/(1+\epsilon)}\rad(n!)N^{\epsilon/(1+\epsilon)}.$$
+Choose $\epsilon<\eta/2$ and absorb the other factors for large $n$.
+\bottom{See \link{\nov{An-exponential-bound-for-sunflowers}}{An exponential bound for sunflowers}, Theorem 1.1, and \link{\dec{The-abc-conjecture}}{The abc conjecture}. The qualitative inequality suffices. This argument gives no list of exceptional factorials.}
+
+\top{07\quad CONSEQUENCES FOR CONSTANTS}{Prime logs and random gcds}
+\heading{A family of algebraically independent numbers}
+Assume Schanuel's conjecture. For distinct primes $p_1,\ldots,p_k$, the numbers
+$$e,\quad \pi,\quad \log p_1,\ldots,\log p_k$$
+are algebraically independent. This means that no nonzero polynomial in these numbers with rational coefficients can vanish. Here the logarithms are natural.
+
+Apply Schanuel to $1,i\pi,\log p_1,\ldots,\log p_k$. For rational linear independence, clear denominators. The imaginary part removes $i\pi$. Exponentiating the remaining relation gives $e^a\prod p_j^{b_j}=1$ for integers $a,b_j$. Taking $1$ alone in Schanuel gives transcendence of $e$, so $a=0$. Unique factorization then forces all $b_j=0$.
+
+Schanuel gives transcendence degree at least $k+2$ for the arguments and their exponentials together. The exponentials are $e,-1,p_1,\ldots,p_k$. After discarding algebraic constants and replacing $i\pi$ by $\pi$, only $k+2$ numbers remain. Thus all are needed.
+\call{{\bf A one-line payoff.}\quad $e+\pi+\log 2$ is transcendental. If it satisfied a nonzero polynomial $f$ over the rationals, then $f(X+Y+Z)$ would give a forbidden relation.}
+\heading{Why are pairs and triples different?}
+Choose $s\ge2$ independent integers uniformly from $1$ to $M$. Let $P_s$ be the limiting probability that their gcd equals one. To exclude common prime divisors up to a fixed $B$, count residues modulo the product of these primes. The Chinese remainder theorem gives the limiting probability $\prod_{p\le B}(1-p^{-s})$. The chance of a larger common prime is at most $\sum_{j>B}j^{-s}$, which tends to zero. Hence
+$$P_s=\prod_p(1-p^{-s})=1/\zeta(s).$$
+Euler's even-value formulas give $P_2=6/\pi^2$ and $P_4=90/\pi^4$, so $2P_4=5P_2^2$. By the odd-zeta preprint, $\pi,\zeta(3),\zeta(5),\ldots$ are algebraically independent. Consequently
+$$P_2,\ P_3,\ P_5,\ P_7,\ldots\quad\hbox{are algebraically independent.}$$
+Indeed any polynomial relation uses finitely many terms. Substitute the formulas and clear denominators. Distinct monomials still have distinct exponent vectors, giving a nonzero polynomial in the independent constants.
+\call{{\bf A boundary to remember.}\quad These two arguments do not imply joint independence of $e$ and $\zeta(3)$. Independence of two separate lists need not survive their union.}
+\bottom{See \link{\dec{Schanuels-conjecture}}{Schanuel's conjecture} and \link{\dec{Algebraic-independence-of-odd-zeta-values}}{Algebraic independence of odd zeta values}. Both papers use \link{\dec{Monodromy-and-algebraic-relations-among-periods}}{Monodromy and algebraic relations among periods}. The gcd computation is elementary.}
+
+\top{08\quad CONNECTIONS}{From a matrix chain to a grid}
+Where do the large theorems enter? Each of the following problems involves a sum over labels. What changes is the constraint on how the sum can be formed.
+\heading{A computation where reuse matters}
+Take a row $x$, then $n-2$ square matrices $A_1,\ldots,A_{n-2}$ of order $n$, then a column $y$, with a fresh variable in every entry. How many additions and multiplications does it take to write the scalar
+$$x A_1 A_2\cdots A_{n-2} y\,?$$
+Keeping each intermediate row takes $O(n^3)$ arithmetic operations. In a formula, the computation is a tree. If an intermediate result is needed twice, its whole subexpression occurs twice. The path theorem in the Euclidean series says that even the best such formula needs $n^{\Omega(\log\log n)}$ operations over any field.
+
+To see the path, expand the product. Each index shared between two neighbors becomes an edge label. Each matrix entry depends on the labels to its left and right. Multiplying the selected entries and summing over all edge labels gives the scalar.
+\heading{Why a grid is harder}
+On an $n$ by $n$ square grid, give each edge one of $n$ labels. Give each vertex a table of independent variables indexed by its incident labels. A labeling selects one variable per vertex, so its weight is an easy product of $n^2$ variables. Sum those weights over all labelings.
+
+This is the grid polynomial of the hierarchy paper. A single weight can be computed efficiently given the labels, which puts the sum in VNP. The paper's lower bound for the sum rules out polynomial-size arithmetic circuits even with reuse. This gives VP $\ne$ VNP. The geometry is applied to the coefficient table, where each edge imposes equality of its two endpoint labels.
+\heading{How arithmetic enters}
+For an integer divisible by $2^q$, an absolute value below $2^q$ forces zero. Page 2 uses this idea on a determinant. The arithmetic theory compares tensor measurements under ordinary absolute values and prime divisibility. A field trace can combine conjugate terms into an integer, with some terms controlled by size and others by the cost of their tensor descriptions.
+
+The adelic comparison theorem carries these estimates to number fields. One application bounds heights using prime divisors, as in $abc$. Another constrains polynomial relations among integrals called periods. For example, integrating $du/u$ along $u(t)=e^{tz}$ from $t=0$ to $1$ gives $z$ and records the endpoint $e^z$. This is the pair that occurs in Schanuel's conjecture.
+\bottom{See \link{\nov{Paths-trees-and-grids-separate-Valiants-hierarchy}}{Paths, trees and grids separate Valiant's hierarchy}, Theorem 1.1, \link{\dec{Adelic-comparison-for-tensors-and-Hodge-filtrations}}{Adelic comparison for tensors and Hodge filtrations}, and the \link{https://github.com/openai/math/blob/main/history.md}{release history}. The last section outlines the connections. The comparison and period theorems require further arguments.}
+\bye

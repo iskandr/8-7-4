@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight, Seven, Four · Five experiments</title>
+<style>
+:root{--ink:#122b3a;--teal:#006965;--rust:#ad3d13;--line:#c9d7d7;--paper:#faf9f5}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1050px;padding:36px 5% 52px;background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif}header,footer{color:var(--teal);font-size:13px;letter-spacing:.09em;font-weight:650}header{border-top:4px solid var(--teal);padding-top:14px;display:flex;justify-content:space-between}a{color:var(--teal);text-underline-offset:4px}
+h1,h2,.math{font-family:Georgia,serif;font-weight:400;line-height:1.16}h1{font-size:clamp(34px,5vw,55px);margin:20px 0}h2{font-size:clamp(28px,4vw,39px);margin:27px 0 12px}nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 15px}
+button,label.option{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 13px;font:600 15px/1.45 system-ui;cursor:pointer}
+button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}input{accent-color:var(--teal)}input[type=checkbox]{width:18px;height:18px}input[type=range]{width:100%;margin:8px 0 16px}
+.cols{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:4%;margin:24px 0}figure{margin:0;border:1px solid var(--line);background:white;border-radius:8px;overflow:hidden}figcaption{padding:13px 18px;font-size:14px;border-top:1px solid var(--line)}svg{width:100%;display:block}svg text{font:16px system-ui;fill:var(--ink);text-anchor:middle}.label{font-weight:650;font-size:14px;letter-spacing:.04em;color:var(--teal);display:block;margin:0 0 10px}
+.options{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}.math{font-size:24px;padding:9px 0}.result{border-left:3px solid var(--rust);padding:2px 0 2px 15px;margin:15px 0 0;font-size:16px}.read{font-size:14px;color:#55656f}summary{cursor:pointer;font-weight:650;color:var(--teal)}details{padding:17px 0;border-top:1px solid var(--line)}footer{margin-top:20px;letter-spacing:0;font-weight:400}#matrix{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:40px auto;font:34px/1.6 Georgia;text-align:center;width:72%;border-left:2px solid;border-right:2px solid;border-radius:18px}#hi,#lo{color:var(--rust)}.loud{color:var(--rust);font-weight:bold}.labels{display:flex;justify-content:space-between;font-size:14px;margin:-19px 0 12px}output{font-variant-numeric:tabular-nums}strong{font-weight:650}section p{max-width:79ch}
+@media(max-width:720px){.cols{display:block}figure{margin-bottom:20px}body{font-size:16px;padding-top:15px}header{font-size:10px}button,label.option{padding:8px;font-size:14px}nav{gap:4px}h1{margin:15px 0}h2{margin-top:20px}}
+#products{padding:10px 16px 14px;display:grid;gap:6px}#products label{display:flex;align-items:center;gap:10px;padding:5px 0;font:20px Georgia;border-bottom:1px solid var(--line)}#products label:last-child{border:none}#terms{overflow-wrap:anywhere}#products input{flex-shrink:0}#multiply .options{gap:4px}#multiply .option{font-size:14px;padding:8px}
+#historytrace table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px;text-align:center}
+#historytrace th,#historytrace td{padding:10px 4px;border-bottom:1px solid var(--line)}
+#historytrace th{font-size:13px;color:var(--teal)}
+#historytrace tbody tr:nth-child(odd){background:#f3f9f8}
+#historytrace tbody tr.bad{color:var(--rust);background:#fff0e5;font-weight:650}
+</style></head>
+<body><header><span>TENSOR GEOMETRY</span><span>FIVE EXPERIMENTS</span></header>
+<h1>Eight, Seven, Four</h1>
+<nav aria-label="Experiments"><button aria-controls="multiply">1 · Multiply</button><button aria-controls="triangles">2 · Extract</button><button aria-controls="historytrace">3 · Verify</button><button aria-controls="rulers">4 · Measure</button><button aria-controls="errors">5 · Perturb</button></nav>
+<main>
+<section id="multiply"><h2>Can seven products do eight jobs?</h2>
+<p>Let <i>X</i> have rows (a, b) and (c, d), and <i>Y</i> have rows (e, f) and (g, h). Choose an output. Switch on the terms in its recipe until the unwanted monomials cancel.</p>
+<div class="cols"><figure><div id="products"></div><figcaption>All four entries use the same seven products. The signs in the recipe are preset. Products with coefficient zero for this entry are disabled.</figcaption></figure>
+<div><span class="label">CHOOSE THE OUTPUT ENTRY</span><div class="options" id="choose">
+<label class="option"><input type="radio" name="target" checked>11</label>
+<label class="option"><input type="radio" name="target">12</label>
+<label class="option"><input type="radio" name="target">21</label>
+<label class="option"><input type="radio" name="target">22</label></div>
+<div aria-live="polite"><div class="math" id="goal"></div><div id="terms"></div><div class="result" id="feedback"></div></div>
+<p class="read">Book · pp. 3–4 &nbsp; Strassen’s algorithm</p></div></div>
+<details><summary>Which products do two jobs?</summary><p>Products 1 through 5 each occur in two output entries. For example, (a + d)(e + h) supplies ae to the first diagonal entry and dh to the last one. The other terms cancel the unwanted contributions.</p></details>
+</section>
+<section id="triangles"><h2>Can three products accidentally create a fourth?</h2>
+<p>Each term of matrix multiplication has three variables, one per edge of a triangle. Select all three triples. Which extra term survives when we keep their variables and delete all others?</p>
+<div class="cols"><figure><svg viewBox="0 0 420 302" role="img" aria-label="Three groups of vertices. Teal edges are retained variables. Dashed edges show an unintended triangle." id="trigraph"></svg><figcaption>Each segment is one variable. A closed triangle using one vertex of each group is a surviving product.</figcaption></figure>
+<div><span class="label">KEEP THE EDGES OF THESE TRIPLES</span>
+<div class="options" id="seeds"><label class="option"><input type="checkbox" checked>3, 4, 5</label><label class="option"><input type="checkbox" checked>1, 4, 7</label><label class="option"><input type="checkbox">3, 5, 7</label></div>
+<div aria-live="polite"><div class="math" id="trisum"></div><div id="trianswer" class="result"></div></div>
+<p class="read">Book · pp. 6–9 &nbsp; Rank and subrank</p></div></div>
+<details><summary>How does a midpoint cause the extra term?</summary><p>The steps in the three selected triples are 1, 3 and 2. The new triangle uses an initial step of 1, a second step of 3, and a closing edge of length 2 × 2. These fit because 1 + 3 = 2 × 2. Choosing steps from a set without three-term arithmetic progressions prevents every such accident.</p></details></section>
+<section id="historytrace" hidden><h2>Can you spot the stale read?</h2>
+<p>Both cells start at zero. The first three instructions write to memory. The last two read it. Predict which read fails, then sort the same five records to check your answer.</p>
+<div class="cols"><figure><table aria-label="Five memory accesses"><thead><tr><th>Time</th><th>Cell</th><th>Action</th><th>Before</th><th>After</th></tr></thead><tbody id="tracebody"></tbody></table>
+<figcaption id="ordertitle"></figcaption></figure>
+<div><div class="options"><label class="option"><input type="checkbox" id="sorttrace">Sort by cell, then time</label>
+<label class="option"><input type="checkbox" id="fixtrace">Read 2 at time 5</label></div>
+<div class="result" aria-live="polite" id="tracecheck"></div>
+<p class="read">Book · pp. 15–16, 41–44 &nbsp; Checking memory</p></div></div>
+<details><summary>Why does sorting help?</summary><p>Each cell now has a single history. The value after an access must equal the value before its next access. In a verifier, a fixed network of compare-and-exchange gates sorts the original records. This prevents a witness from supplying a different, more convenient list.</p></details></section>
+<section id="rulers" hidden><h2>Where does the square root come from?</h2>
+<p>Two wires join opposite compass points. Their total length is 4. Move the two inner points away from the origin. How large must the exponent of the middle wire be to keep the cost at least 4?</p>
+<div class="cols"><figure><svg viewBox="0 0 420 325" role="img" aria-label="One of the two symmetric ways to group four compass points, joined by a variable middle wire." id="wiregraph"></svg><figcaption>Four teal wires each carry <i>n</i> choices. The orange wire carries <i>n</i><sup>α</sup>. Reflecting the diagram gives the other pairing at the same cost.</figcaption></figure>
+<div><span class="label">CHOOSE A DISTANCE</span><div class="options"><label class="option"><input type="radio" name="metric" checked id="euclid">Euclidean</label><label class="option"><input type="radio" name="metric">Maximum</label></div>
+<label for="shift">Center coordinates ±(<i>t</i>, <i>t</i>) &nbsp; <strong id="t"></strong></label>
+<input type="range" id="shift" min="1" max="500" value="250"><div class="labels"><span>0.001</span><span>0.5</span></div>
+<div aria-live="polite"><div class="math" id="threshold"></div><div id="metricresult" class="result"></div></div><p class="read">Book · pp. 28–30, 47–48 &nbsp; Crossing</p></div></div>
+<details><summary>Why is it legitimate to ignore the cost of adding two tables?</summary><p>The comparison uses a fixed positive <i>t</i> first. Divide all costs by log₂ <i>n</i> and let <i>n</i> grow. The constant penalty for summing two outputs then vanishes. Finally take <i>t</i> towards zero. With arm length <i>a</i> and middle length <i>b</i>, the limiting inequality is 4 ≤ 4<i>a</i> + α<i>b</i>.</p><p>Euclidean lengths give <i>a</i> = √((1−<i>t</i>)² + <i>t</i>²) and <i>b</i> = 2√2 <i>t</i>. Under maximum distance the lengths would be 1−<i>t</i> and 2<i>t</i>. The crossing construction achieves exponent √2. This rules out simultaneous spectral prices for that maximum-distance configuration, conditional on the crossing theorem.</p></details></section>
+<section id="errors" hidden><h2>Which error makes the matrix lose rank?</h2>
+<p>Start with <i>mI</i> and try each change on its own. Predict what will happen when both changes are present. Then make the large change over a million times as big by increasing <i>m</i>.</p>
+<div class="cols"><figure><div id="matrix"><span id="m1"></span><span id="lo"></span><span id="hi"></span><span id="m2"></span></div><figcaption>One off-diagonal entry can be tiny relative to <i>m</i>. The other can be a huge multiple of <i>m</i>². The determinant sees their product.</figcaption></figure>
+<div><div class="options"><label class="option"><input id="small" type="checkbox">Add 1</label><label class="option"><input id="big" type="checkbox">Add <i>m</i>²</label></div>
+<label for="power">Diagonal entry &nbsp;<strong id="mvalue"></strong></label><input type="range" id="power" min="2" max="12" value="2"><div aria-live="polite"><div class="math" id="det"></div><div id="rank" class="result"></div></div>
+<p class="read">Book · pp. 35–38 &nbsp; Two kinds of error</p></div></div>
+<details><summary>What survives after division by m?</summary><p>The diagonal becomes 1. The small change becomes 1/<i>m</i>, and the large one becomes <i>m</i>. The product of these two errors is still 1. The exact cancellation illustrates why simultaneous divisibility and real accuracy have to be tracked together. Page 35 proves that for a general even matrix size <i>n</i> with <i>m</i> = 2<i>n</i>, repeating this block attains the minimum possible rank.</p></details></section>
+</main><footer>All five experiments run locally. <a href="eight-seven-four.pdf">Open the book</a></footer>
+<script>
+const get=id=>document.getElementById(id), put=(id,val)=>get(id).textContent=val;
+const nav=[...document.querySelectorAll("nav button")];
+function selectPage(){
+ const active=nav.find(b=>b.getAttribute("aria-controls")===location.hash.slice(1))||nav[0];
+ nav.forEach(b=>{get(b.getAttribute("aria-controls")).hidden=b!==active;b.setAttribute("aria-pressed",b===active)});
+}
+nav.forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.getAttribute('aria-controls'));selectPage()}));
+window.addEventListener('hashchange',selectPage);
+const teal='#006965',orange='#ad3d13',ink='#122b3a';
+const line=([x,y],[u,v],color,width=3,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>';
+const dot=([x,y],r=5,c=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const seeds=[[3,4,5],[1,4,7],[3,5,7]], positions={i1:[54,205],i3:[126,252],j4:[180,55],j5:[268,65],k5:[362,195],k7:[294,251]};
+function edges([i,j,k]){return ['i'+i+'j'+j,'j'+j+'k'+k,'k'+k+'i'+i]}
+function triangle(){
+ let selected=seeds.filter((_,i)=>document.querySelectorAll('#seeds input')[i].checked);
+ let enabled=new Set(selected.flatMap(edges)), triples=[];
+ for(let i of [1,3])for(let j of [4,5])for(let k of [5,7])if(edges([i,j,k]).every(e=>enabled.has(e)))triples.push([i,j,k]);
+ let unexpected=triples.filter(t=>!selected.some(v=>v.join()===t.join()));
+ let graph='',draw=(e,...style)=>line(positions[e.slice(0,2)],positions[e.slice(2)],...style);
+ for(let e of seeds.flatMap(edges)) graph+=enabled.has(e)?draw(e,teal,3):draw(e,'#d5dfdf',1.4);
+ for(let e of unexpected.flatMap(edges))graph+=draw(e,'white',7)+draw(e,orange,4,'9 4');
+ for(let [key,p] of Object.entries(positions))graph+=dot(p,6)+label(p[0],p[1]+(key[0]==='j'?-15:24),key[0]+' = '+key[1]);
+ get('trigraph').innerHTML=graph;
+ put('trisum',selected.length+' selected · '+triples.length+' survive');
+ put('trianswer',unexpected.length?'The dashed triangle (3, 4, 7) borrows one edge from each chosen triple. Remove the third triple to break the extra term.':selected.length?'Every remaining term has three variables of its own. They can be renamed to give a diagonal of size '+selected.length+'.':'No variables remain. Keep a triple to begin.');
+}
+function measure(){
+ const t=get('shift').value/1000, eu=get('euclid').checked;
+ const a=eu?Math.hypot(1-t,t):1-t, b=eu?2*Math.SQRT2*t:2*t, need=(4-4*a)/b, cost=4*a+Math.SQRT2*b;
+ let ends=[[210,35],[337,162],[210,289],[83,162]],u=[210+127*t,162-127*t],v=[210-127*t,162+127*t];
+ let graph=line(ends[0],ends[2],'#a8b5be',2,'4 4')+line(ends[1],ends[3],'#a8b5be',2,'4 4');
+ ends.forEach((p,i)=>{graph+=line(p,i<2?u:v,teal,3)+dot(p)});
+ get('wiregraph').innerHTML=graph+line(u,v,orange,5)+dot(u,5,orange)+dot(v,5,orange)+label(210,22,'N')+label(359,168,'E')+label(210,315,'S')+label(61,168,'W');
+ put('t',t.toFixed(3));put('threshold','α ≥ '+need.toFixed(5));
+ put('metricresult','At α = √2 the cost is '+cost.toFixed(6)+'. '+(eu?'Move the slider left. The lower bound approaches √2 as t tends to zero.':'This is less than 4. The proposed distance conflicts with the crossing construction.'));
+}
+function matrix(){
+ const m=2**Number(get('power').value), small=Number(get('small').checked),big=get('big').checked?m*m:0,d=m*m-big*small;
+ put('m1',m);put('m2',m);put('mvalue','m = '+m);put('lo',small);put('hi',big);
+ put('det','det = '+m+'² − '+small+' × '+big+' = '+d);
+ put('rank',d?'Rank 2. A zero in either off-diagonal position keeps the determinant at m².':'Rank 1. The second row is exactly '+m+' times the first. Neither change could do this alone.');
+}
+
+const productNames=['(a + d)(e + h)','(c + d)e','a(f − h)','d(g − e)','(a + b)h','(c − a)(e + f)','(b − d)(g + h)'];
+const factors=[['a+d','e+h'],['c+d','e'],['a','f-h'],['d','g-e'],['a+b','h'],['c-a','e+f'],['b-d','g+h']];
+const recipes=[[1,0,0,1,-1,0,1],[0,0,1,0,1,0,0],[0,1,0,1,0,0,0],[1,-1,1,0,0,1,0]];
+const goals=['ae + bg','af + bh','ce + dg','cf + dh'];
+function expression(row,enabled) {
+ const result={};
+ const symbols=s=>s.match(/[+-]?[a-h]/g);
+ factors.forEach(([x,y],i)=>{
+ if(!enabled[i] || !recipes[row][i])return;
+ for(let u of symbols(x))for(let v of symbols(y)){
+ const key=u.at(-1)+v.at(-1);
+ result[key]=(result[key]||0)+recipes[row][i]*(u.startsWith('-')?-1:1)*(v.startsWith('-')?-1:1);
+ }});
+ let answer='';
+ for(let k of Object.keys(result).sort()){
+ const c=result[k]; if(!c)continue;
+ answer+=(c<0?(answer?' − ':'−'):(answer?' + ':''))+(Math.abs(c)===1?'':Math.abs(c))+k;
+ }
+ return answer||'0';
+}
+let activeEntry=-1;
+function multiply(){
+ const row=[...document.querySelectorAll('#choose input')].findIndex(e=>e.checked);
+ if(row!==activeEntry){
+ activeEntry=row;
+ const first=recipes[row].findIndex(v=>v!==0);
+ get('products').innerHTML=productNames.map((p,i)=>'<label><input type="checkbox" '+(!recipes[row][i]?'disabled':i===first?'checked':'')+'><small>'+(i+1)+'</small> '+(recipes[row][i]===1?'+':recipes[row][i]===-1?'−':'0 ×')+' '+p+'</label>').join('');
+ }
+ const on=[...document.querySelectorAll('#products input')].map(x=>x.checked);
+ const answer=expression(row,on);
+ put('goal','Target   '+goals[row]);
+ put('terms','Current sum   '+answer);
+ put('feedback',answer===goals[row]?'Exactly right. Try a different entry and watch which products are used again.':'Toggle a product and check which terms cancel.');
+}
+function checkHistory(){
+ const sorted=get('sorttrace').checked, last=get('fixtrace').checked?2:7;
+ const rows=[[1,'A','write',0,7],[2,'B','write',0,4],[3,'A','write',7,2],[4,'B','read',4,4],[5,'A','read',last,last]];
+ if(sorted)rows.sort((a,b)=>a[1]===b[1]?a[0]-b[0]:a[1]<b[1]?-1:1);
+ let failure='';
+ get('tracebody').innerHTML=rows.map((r,i)=>{
+   const prev=rows[i-1],expected=prev&&prev[1]===r[1]?prev[4]:0;
+   const bad=sorted&&expected!==r[3];
+   if(bad)failure='Time '+r[0]+' fails. Cell '+r[1]+' holds '+expected+' but the read reports '+r[3]+'.';
+   return (bad?'<tr class="bad">':'<tr>')+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+ }).join('');
+ put('ordertitle',sorted?'Cell order. Compare each after-value to the next before-value in that cell.':'Time order. A read must leave its cell unchanged.');
+ put('tracecheck',sorted?(failure||'All five accesses agree. Cell A ends at 2 and cell B ends at 4.'):'Both reads leave the reported value unchanged. Sort to see whether they report the latest write.');
+}
+function update(){checkHistory();multiply();triangle();measure();matrix()}
+document.addEventListener('input',update);selectPage();update();
+</script></body></html>

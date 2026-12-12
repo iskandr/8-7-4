@@ -1,0 +1,180 @@
+% Build with pdftex -ini -interaction=nonstopmode -halt-on-error seminar.tex
+\input pdftexconfig.tex
+\input plain
+\pdfoutput=1
+\pdfinfo{/Title (Short proofs from tensor geometry)}
+\pdfpagewidth=595bp \pdfpageheight=842bp
+\hoffset=-12bp \voffset=-22bp \hsize=475bp \vsize=740bp
+\font\titlefont=cmssbx10 at 25pt
+\font\subtitle=cmssbx10 at 14pt
+\font\label=cmssbx10 at 10pt
+\font\caption=cmss10 at 10pt
+\font\body=cmr10 at 12pt
+\font\bodyit=cmti10 at 12pt
+\font\bodybf=cmbx10 at 12pt
+\font\mathi=cmmi10 at 12pt
+\font\maths=cmsy10 at 12pt
+\font\mathe=cmex10 at 12pt
+\font\mathb=msbm10 at 12pt
+\font\srm=cmr8 \font\smi=cmmi8 \font\ssy=cmsy8
+\textfont0=\body \textfont1=\mathi \textfont2=\maths \textfont3=\mathe
+\scriptfont0=\srm \scriptfont1=\smi \scriptfont2=\ssy
+\def\rm{\fam0\body}\def\it{\bodyit}\def\bf{\bodybf}
+\def\ink{\pdfliteral{0.075 0.154 0.23 rg 0.075 0.154 0.23 RG}}
+\def\teal{\pdfliteral{0.0 0.38 0.38 rg 0.0 0.38 0.38 RG}}
+\def\red{\pdfliteral{0.72 0.22 0.08 rg 0.72 0.22 0.08 RG}}
+\def\grey{\pdfliteral{0.28 0.36 0.42 rg 0.28 0.36 0.42 RG}}
+\def\link#1#2{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}\teal #2\ink\pdfendlink}
+\def\base{https://github.com/openai/math/blob/main/preprints/}
+\def\euclid{\base Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}
+\def\arith{\base Arithmetic-tensor-geometry-December-11-2026}
+\def\dec#1{\base #1-December-11-2026/paper.pdf}
+\def\nov#1{\base #1-November-24-2026/paper.pdf}
+\def\logg{\log_2}
+\def\real{\hbox{\mathb R}}\def\rat{\hbox{\mathb Q}}
+\def\rad{\mathop{\rm rad}}\def\rank{\mathop{\rm rank}}
+\def\Pcal{{\cal P}}
+\def\top#1#2{\vbox to\vsize\bgroup\ink
+\hbox to\hsize{\label\teal TENSOR GEOMETRY\quad /\quad SHORT PROOFS\hfil\grey #1\ink}
+\vskip 9pt\hrule height .5pt\vskip 21pt
+\hbox{\titlefont #2}\vskip 13pt}
+\def\heading#1{\par\vskip 10pt plus 1fil\hbox{\subtitle\teal #1\ink}\nobreak\vskip 1pt\nobreak}
+\def\bottom#1{\par\vskip 13pt plus 1.5fil\hrule height .5pt\vskip 7pt
+\hbox to\hsize{\vtop{\hsize=434bp\caption\baselineskip=12.4pt\parskip=0pt\raggedright #1\par}\hfil\label\teal 0\folio\ink}
+\egroup\eject}
+\long\def\call#1{\par\vskip 8pt\hbox{\red\vrule width 2.5pt\ink\hskip 12pt\vbox{\hsize=451bp\parskip=0pt\noindent #1\par}}\vskip 3pt}
+\def\fig#1#2{\par\vskip 7pt\hbox to\hsize{\vbox to #1bp{\vfil\hbox{\spaceskip=0.001pt\ignorespaces #2}}\hfil}\vskip 6pt}
+\def\draw#1{\pdfliteral{q #1 Q}}
+\def\at#1#2#3{\hbox to 0pt{\kern #1bp\raise #2bp\hbox to0pt{\hss\spaceskip=0pt #3\hss}\hss}}
+\def\legend#1#2#3{\at{#1}{#2}{\caption #3}}
+\output={\shipout\box255\advancepageno}
+\rm\baselineskip=16.2pt \parskip=5pt \parindent=0pt
+\abovedisplayskip=7pt \belowdisplayskip=6pt
+\abovedisplayshortskip=4pt \belowdisplayshortskip=5pt
+\tolerance=1500 \emergencystretch=12pt
+
+\def\one{{\bf 1}}
+\def\ind#1{{\bf 1}_{#1}}
+\def\pp#1{\pi_{#1}}
+\def\alg{\overline{\rat}}
+\def\CC{\hbox{\mathb C}}
+\def\ZZ{\hbox{\mathb Z}}
+\top{01\quad THREE CUTS}{A rank inequality in one picture}
+Take a nonzero array $T_{abcd}$ over any field. Make it a matrix in four ways. Write $r_A$ for the rank with row index $a$ and column index $(b,c,d)$. Write $r_{AB}$ for the rank with row $(a,b)$ and column $(c,d)$, and similarly for the other cuts.
+\call{{\bf The four-party rank inequality.}\quad $r_A^2\le r_{AB}\,r_{AC}\,r_{AD}$.\par
+If all three ways to split the indices into pairs have rank at most $100$, then $r_A$ is at most $1{,}000$.}
+\heading{Put each index at zero or one}
+Use one consequence of Euclidean tensor geometry. For fixed $T$, the price $p(x)$ as a function of the positions of its indices on a line is a seminorm, unchanged by translating all positions together. Moreover
+$$p(\ind S)=\log_2 r_S.$$
+Here $\ind S$ puts indices in $S$ at 1 and the others at 0. At those two sites the tensor is a matrix. Row and column operations reduce it to an identity block of size $r_S$ and zeros, so the price is the cost of a single label with $r_S$ choices.
+\fig{116}{
+\draw{.91 .96 .95 rg 149 26 42 72 re f .7 .78 .79 RG .6 w 62 24 m 400 24 l S}
+\def\lineup#1#2#3#4#5#6{\legend{102}{#1}{#2}\at{170}{#1}{#3}\at{226}{#1}{#4}\at{282}{#1}{#5}\at{338}{#1}{#6}}
+\lineup{104}{}{$A$}{$B$}{$C$}{$D$}
+\lineup{80}{$AB$}{$1$}{$1$}{$0$}{$0$}
+\lineup{58}{$AC$}{$1$}{$0$}{$1$}{$0$}
+\lineup{36}{$AD$}{$1$}{$0$}{$0$}{$1$}
+\lineup{5}{\label\teal SUM\ink}{\teal$3$\ink}{$1$}{$1$}{$1$}}
+Subtract one from every entry of the sum. What remains is two copies of the placement for $A$. The triangle inequality gives the entire proof.
+$$2\log r_A=p(3,1,1,1)\le p(\ind{AB})+p(\ind{AC})+p(\ind{AD}).$$
+\heading{What the picture buys}
+Cadney, Huber, Linden and Winter prove this for complex quantum states by first making a reduced state maximally mixed, then using two entropy inequalities. Their $r_{BC}$ equals $r_{AD}$ by transposition. The picture explains the square and works in every characteristic.
+
+The heavy input is the seminorm theorem. Page 4 gives a separate elementary proof of the rank bound. Pages 5--6 use a different input from arithmetic tensor geometry.
+\bottom{Compare \link{https://arxiv.org/pdf/1308.0539}{Cadney et al., Theorem 2} with the \link{\euclid/build/hilbert.tex}{seminorm statement in Euclidean geometry in the asymptotic spectrum of tensors}. The 2026 geometric routes here assume the cited preprint theorems. The \link{https://github.com/openai/math}{release notes} describe their verification status.}
+
+\top{02\quad ONE SUPPORTING PLANE}{A box inside the projection data}
+Let $E$ be a nonempty finite set of $d$-tuples. The projection $\pi_S E$ keeps just the coordinates in $S$. Can one box have the same volume as $|E|$ and fit under every projection count simultaneously? Its side lengths may be real. Only the sizes matter.
+\call{{\bf Discrete Bollob\'as--Thomason box theorem.}\quad There exist $b_i\ge1$ such that
+$$\prod_{i=1}^d b_i=|E|,\qquad\prod_{i\in S} b_i\le|\pi_S E|\quad\hbox{for every } S.$$}
+\heading{One extra index remembers the point}
+Make a table with one index for each coordinate and a reference index $R$ whose possible values are the points of $E$. In basis notation the tensor is
+$$T_E=\sum_{x\in E}e_{x_1}\otimes\cdots\otimes e_{x_d}\otimes e_x.$$
+Keep $R$ at zero. Across a cut $S$, the nonzero rows are precisely the different projections $x_S$. Two different rows have disjoint supports because the column contains $x$. Thus $r_S=|\pi_S E|$. Without the reference index, even a full rectangular array of ones would give rank one.
+\heading{Touch the price at a single point}
+Write $p(u)$ for the line price of this table at $(u_1,\ldots,u_d,0)$. Take a supporting linear functional $w$ for this seminorm at the all-ones vector $\one$. In other words,
+$$ w\cdot u\le p(u)\quad\hbox{for every }u,\qquad
+ w\cdot\one=p(\one)=\log_2|E|.$$
+Such a functional exists by the supporting hyperplane theorem, or by extending the linear functional $t\one\mapsto t\,p(\one)$ dominated by $p$.
+
+Evaluate at each $\ind S$. It gives $\sum_{i\in S}w_i\le\log_2|\pi_S E|$. Taking $S$ to omit just $i$ shows $w_i\ge \log_2|E|-\log_2|\pi_S E|\ge0$. Exponentiate with $b_i=2^{w_i}$. This single choice works for every projection.
+\heading{A concrete box}
+For $E=\{000,001,010,100\}$, each two-coordinate projection has three points. By symmetry one can average the six permutations of a feasible $w$. This gives the cube with side $4^{1/3}$, whose face area $4^{2/3}$ is less than three.
+\bottom{For the usual entropy route see \link{https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec17-18.pdf}{MIT 18.225, lecture notes on graph homomorphism inequalities}, section on projections and the box theorem. The reference-index construction also appears in \link{https://arxiv.org/pdf/1308.0539}{Cadney et al., equation (14)}.}
+
+
+\top{03\quad COUNTING}{Shadows, triangles and boundaries}
+Suppose $S_1,\ldots,S_m$ are subsets of the coordinate positions $[d]$ and each position is in exactly $k$ of them, with $k>0$. Add the indicator vectors and use the triangle inequality with the reference index fixed at zero.
+$$\sum_j\ind{S_j}=k\one\quad\Longrightarrow\quad
+ |E|^k\le\prod_j|\pi_{S_j} E|.$$
+This is the uniform cover inequality. For finite sets the same conclusion holds if each coordinate occurs at least $k$ times. Delete surplus occurrences, which can only decrease projection counts. For arbitrary tensor ranks the exact-cover argument still works, but this deletion step can fail.
+\heading{1. How big can a set with three small shadows be?}
+Take $S_j$ to be the three coordinate pairs. Every coordinate occurs twice, so the discrete Loomis--Whitney inequality in dimension three reads
+$$|E|^2\le|\pi_{12} E|\,|\pi_{13} E|\,|\pi_{23} E|.$$
+If all three shadows have at most 100 points, there are at most 1,000 points. The $10$ by $10$ by $10$ cube attains this. For three coordinates, page 1 with the reference playing the role of $A$ proves exactly this bound.
+\heading{2. How many triangles can $m$ edges support?}
+Let $E$ be the ordered triples that form triangles in a simple graph. Each triangle gives six triples. Every two-coordinate projection is contained in the set of $2m$ oriented edges. Thus the number $t$ of triangles satisfies
+$$ (6t)^2\le(2m)^3,\qquad t\le (2m)^{3/2}/6.$$
+Complete graphs approach equality. More generally, for any fixed simple $k$-regular graph on $v$ labeled vertices, $k>0$, cover the positions by its edges. The number of labeled embeddings is at most $(2m)^{v/2}$, since there are $kv/2$ edges in the cover.
+\heading{3. Which finite lattice sets expose the fewest edges?}
+Let $E\subset\ZZ^d$ be finite and nonempty. Count nearest-neighbor edges with just one endpoint in $E$. Every occupied line parallel to coordinate $i$ contributes at least two. Let $s_i$ count these lines, the projection size after dropping $i$. For $d\ge2$,
+$$|\partial E|\ge 2\sum_i s_i\ge 2d\big(\prod_i s_i\big)^{1/d}
+  \ge 2d|E|^{(d-1)/d}.$$
+The last inequality uses the $d$ projections, each coordinate occurring $d-1$ times. Cubes attain the bound, since every occupied line has one interval and the shadows have equal size.
+\bottom{Compare the entropy proof of the \link{https://danielnaylor.uk/notes/III/Lent/EMC/EMC.pdf}{triangle estimate} and the projection proof of \link{https://www.stat.berkeley.edu/\string~aldous/206-SNET/Papers/lyons_peres.pdf}{lattice isoperimetry}. Once the projection theorem is available, these deductions are classical.}
+ 
+\top{04\quad AN INDEPENDENT CHECK}{How little machinery do we need?}
+The geometry suggests a useful question. Can we find the same box of numbers directly for the ranks of an arbitrary array? Yes. Two elementary steps suffice, with no reliance on a tensor preprint.
+\call{{\bf Claim.} Take a nonzero tensor on $d$ coordinates and a reference $R$. There are real $b_i\ge1$ with $\prod_i b_i=r_R$ and $\prod_{i\in S}b_i\le r_S$ for every subset of the $d$ coordinates.}
+\heading{Step 1. Turn ranks into a set of pivot positions}
+Regard the array as a matrix with rows indexed by all $d$ coordinates and columns indexed by $R$. Call its column space $W$. Order the rows lexicographically. Let $E$ be all possible first nonzero positions of vectors in $W$. Echelon form gives $|E|=\dim W=r_R$.
+
+Fix $x\in E$ and a vector leading at $x$. Freeze every coordinate outside $S$ at the corresponding value of $x$. The resulting slice leads at $x_S$, because fixing the other coordinates preserves the lexicographic order on $S$.
+
+The slice belongs to the column space of the flattening with rows indexed by $S$. Indeed it is the original linear combination of the $R$ columns with the frozen coordinates fixed. Distinct leading positions give independent vectors. Thus
+$$ |\pi_S E|\le r_S\qquad\hbox{simultaneously for all }S.$$
+\heading{Step 2. Build the side lengths by revealing coordinates}
+Choose $X$ uniformly from $E$. Let $w_i$ be the conditional Shannon entropy in bits of $X_i$ given the earlier coordinates. Equivalently it is the average of the negative logarithm of the conditional probability of the observed symbol. Define $b_i=2^{w_i}$.
+
+The conditional probabilities multiply to $1/|E|$, so $\sum_i w_i=\log_2|E|$. When revealing just the coordinates in $S$, we condition on less information. Each conditional entropy can only increase, by concavity of entropy. The entropy of the resulting projection is at most the logarithm of its support size. Hence
+$$\sum_{i\in S}w_i\le H(X_S)\le\log_2|\pi_S E|\le\log_2 r_S.$$
+This proves the claim. For page 1 take $R=A$ and multiply the three pair bounds on $B,C,D$. Each side length occurs twice.
+\bottom{For a general tensor, the supporting linear functional on page 2 can have negative coordinates. The pivot construction gives nonnegative ones for the one-sided bounds in the claim. It does not construct the full placement seminorm.}
+
+
+\top{05\quad ARITHMETIC GEOMETRY}{Why the logarithm of two can move}
+Suppose a nonzero polynomial with algebraic coefficients vanished at $\log 2$. The period-orbit theorem in the arithmetic tensor series would force it to vanish at infinitely many points. To see the motion, keep taking square roots of 2.
+\heading{The black box, specialized to logarithms}
+Let $z_j$ be chosen logarithms of algebraic numbers $\alpha_j\ne0,1$. Put $\tau=2\pi i$. A path from 1 to $\alpha_j$ with integral $z_j$ of $du/u$, together with one positive loop, has comparison matrix
+$$ C_j=\pmatrix{\tau&z_j\cr 0&1\cr}.$$
+The first row records the two integrals. The second records whether the path has a boundary. On the loop and paths the arithmetic action has blocks
+$$g_j=\pmatrix{a&b_j\cr0&1\cr},\qquad
+ C_jg_j=\pmatrix{a\tau&z_j+\tau b_j\cr0&1\cr}.$$
+Here $a$ is common to the blocks. For $N=2^h$, follow the path under the cover $u\mapsto u^N$ starting at 1. Its lifted endpoint is $\rho_{j,h}=\exp(z_j/N)$. An arithmetic symmetry $\sigma$ changes this root by
+$$\sigma(\rho_{j,h})/\rho_{j,h}=\exp(\tau b_j(\sigma)/N),$$
+where the exponent uses the residue of the 2-adic integer $b_j(\sigma)$ modulo $N$.
+\call{{\bf Period-orbit input.} Choose a finite extension $K$ of the field of the endpoints so that the Zariski closure $G$ of the image of all Galois automorphisms fixing $K$ is connected. The theorem says that $G$ is defined over $\rat$ in these coordinates. Every polynomial relation over $\alg$ satisfied by $z$ also holds at $z+\tau b(g)$ for every $g\in G(\CC)$.}
+The preprint statement acts on $C^{-1}$ by left multiplication. Inverting gives $Cg^{-1}$, and inversion permutes the group. Clearing determinant denominators transfers polynomial relations. We never embed an individual 2-adic translation into the complex numbers.
+\heading{An Eisenstein polynomial finishes the proof}
+If there were such a polynomial, the coordinate $b$ would take only finitely many values on the connected group. Hence it would be constant, necessarily zero at the identity. The same equation then holds for the Galois image. Every $2^{1/2^h}$ would belong to the one field $K$. Yet $X^{2^h}-2$ is Eisenstein at 2, so these degrees are unbounded.
+\bottom{See \link{\dec{Monodromy-and-algebraic-relations-among-periods}}{Monodromy and algebraic relations among periods}, period orbit bound, and \link{\dec{Schanuels-conjecture}}{Schanuel's conjecture}, section 3 for the path and root description. We use the case of fixed algebraic endpoints, without assuming Schanuel's conclusion.}
+
+\top{06\quad THE ROOT ARGUMENT}{Baker's theorem from rationality}
+The qualitative logarithm theorem of Baker says that if $z_1,\ldots,z_s$ are logarithms of nonzero algebraic numbers, linearly independent over $\rat$, then $1,z_1,\ldots,z_s$ are linearly independent over $\alg$. If an endpoint is 1, divide its nonzero logarithm by a large power of 2 so the new endpoint is a root of unity different from 1. This preserves both independence questions.
+\heading{An algebraic relation would fix a rational direction}
+If $c_0+\sum c_j z_j=0$ with algebraic coefficients, subtract the equation at $z$ from the translated equation on page 5. Since $\tau\ne0$,
+$$ \sum c_j b_j(g)=0\qquad(g\in G(\CC)).$$
+If some $c_j$ with $j>0$ is nonzero, there must be a nonzero integer vector $m$ with $m\cdot b=0$ on $G$. Indeed $G$ and the coordinate functions $b_j$ are defined over $\rat$. Linear dependence of these regular functions survives descent to $\rat$ by ordinary row reduction in their rational span. Clear denominators.
+\heading{A fixed direction would trap infinitely many roots}
+Put $w=\sum m_j z_j\ne0$. For every $h$ the root
+$$u_h=\exp(w/2^h)=\prod_j\rho_{j,h}^{m_j}$$
+is fixed by every automorphism over $K$, since its multiplier comes from $m\cdot b=0$. Thus all $u_h$ lie in $K$. But $u_h\to1$ and $u_h\ne1$ for all sufficiently large $h$.
+
+Why is this impossible? Write $\alpha=e^w$. Choose a positive integer $D$ with $D\alpha$ integral over the integers. Then $Du_h$ is an algebraic integer because $(Du_h)^{2^h}=D^{2^h}\alpha$ is one. At every embedding $\sigma$ of $K$,
+$$|\sigma(Du_h)|\le D\max(1,|\sigma(\alpha)|).$$
+The minimal polynomials have bounded degree and bounded integer coefficients by the elementary symmetric formulas. There are only finitely many possibilities. This contradiction proves the theorem.
+\call{{\bf Gelfond--Schneider in two lines.} Take algebraic $a\ne0,1$ and irrational algebraic $\beta$. If $a^\beta$ were algebraic, $z=\log a$ and $\beta z$ would be logarithms of algebraic numbers, independent over $\rat$ but dependent over $\alg$. This includes $2^{\sqrt2}$ and $e^\pi=(-1)^{-i}$ with $\log(-1)=i\pi$.}
+\bottom{Compare \link{https://webusers.imj-prg.fr/\string~michel.waldschmidt/articles/pdf/LIL.pdf}{Waldschmidt on logarithms} and the \link{https://mathshistory.st-andrews.ac.uk/LMS/baker_alan_lms_obit.pdf}{account of Baker's auxiliary-function method}. This is a short deduction from a deep preprint theorem. It gives no effective lower bound on a nonzero linear form.}
+
+
+\bye
