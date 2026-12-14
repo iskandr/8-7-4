@@ -10,7 +10,7 @@ from math import log2, sqrt
 
 
 def xor_expansion(n):
-    """Page 34. Expand sum_s (sum_{i xor j=s} x_i y_j)^2 over the integers."""
+    """Page 47. Expand sum_s (sum_{i xor j=s} x_i y_j)^2 over the integers."""
     terms = Counter()
     for s in range(n):
         for i, k in product(range(n), repeat=2):
@@ -37,7 +37,7 @@ def square(form):
 
 
 def error_table(n, t):
-    """Sparse calculation of Z - T on page 58.
+    """Sparse calculation of Z - T on page 71.
 
     In the naive n^2-square expression for Q replace x_0 y_0 by
     x_0 y_0 + t x_1 y_1. The other n^2 - 1 squares cancel from P-Q.
@@ -74,10 +74,10 @@ def check_rounding(n, t):
 
 
 def main():
-    print("XOR squares (p. 28)    n     coefficients equal to 1     equal to 4")
+    print("XOR squares (p. 29)    n     coefficients equal to 1     equal to 4")
     for n in (2, 4, 8, 16, 32):
         print(f"{n:24} {n*n:26} {xor_expansion(n):14}")
-    print("\nOne perturbed square, n=32 (pp. 44 and 45)")
+    print("\nOne perturbed square, n=32 (pp. 70 and 71)")
     print("       t   wrong mod 8      raw norm    residual norm   theta (b=q=1)")
     for t in (1, 2, 3, 4, 8, 101, 1000001):
         wrong, raw, small, theta = check_rounding(32, t)

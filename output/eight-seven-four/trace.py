@@ -1,4 +1,4 @@
-"""Small exact checks for Eight, Seven, Four, pages 13–18 and 44.
+"""Small exact checks for Eight, Seven, Four, pages 23–29 and 57.
 
 This script illustrates the verifier and the two branches. It does not
 implement the acceleration theorem. Run with Python 3.9 or later.

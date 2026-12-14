@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eight, Seven, Four · Five experiments</title>
+<title>Eight, Seven, Four · Six experiments</title>
 <style>
 :root{--ink:#122b3a;--teal:#006965;--rust:#ad3d13;--line:#c9d7d7;--paper:#faf9f5}
 *{box-sizing:border-box}body{margin:0 auto;max-width:1050px;padding:36px 5% 52px;background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif}header,footer{color:var(--teal);font-size:13px;letter-spacing:.09em;font-weight:650}header{border-top:4px solid var(--teal);padding-top:14px;display:flex;justify-content:space-between}a{color:var(--teal);text-underline-offset:4px}
@@ -17,10 +17,38 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 #historytrace th{font-size:13px;color:var(--teal)}
 #historytrace tbody tr:nth-child(odd){background:#f3f9f8}
 #historytrace tbody tr.bad{color:var(--rust);background:#fff0e5;font-weight:650}
+.layerbar,.tensorviews{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}
+.layerbar label{flex:1 1 auto;font-size:14px;font-weight:650;color:var(--teal)}
+.layerbar select{display:block;margin-top:5px;max-width:100%;width:100%;font:400 15px system-ui;color:var(--ink);background:white;padding:9px 6px;border:1px solid var(--line);border-radius:6px}
+.tensorviews figure{flex:1 1 360px;min-width:0;margin:0;overflow:auto}
+.tensorviews figcaption{font-weight:650;background:#eef5f4;border:0}
+#slices,#flat{padding:14px 8px;display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:center;align-items:start}
+#flat{display:block;overflow:auto}
+.tensorviews table{border-collapse:collapse;text-align:center;font:16px Georgia;margin:0 auto;font-variant-numeric:tabular-nums}
+.tensorviews caption{font:600 14px system-ui;color:var(--teal);padding-bottom:5px}
+.tensorviews th{font-weight:400;white-space:nowrap;padding:3px 5px}
+.tensorviews td{padding:0;border:1px solid #98b8b8}
+.tensorviews button{display:block;border:0;border-radius:0;min-width:36px;width:100%;padding:0;line-height:35px;color:#546778;font-weight:400}
+.tensorviews button[data-on="1"]{background:#d9eeec;color:var(--teal);font-weight:700}
+.tensorviews button[aria-pressed=true]{background:#ffe5cd;outline:2px solid var(--rust);outline-offset:-2px;color:#8b3008}
+.tensorviews button:focus-visible,.tensorviews button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+#layers .wide button{min-width:30px;font-size:14px}
+#layers .wide th{font-size:14px;padding:3px}
+@media(max-width:500px){.tensorviews button{min-width:32px}.layerbar select{font-size:14px}.layerbar label{min-width:0}#layers .wide button{min-width:26px}#slices{gap:12px 6px}}
+#pairview{margin:14px 0;padding:10px 16px;background:white}
+#pairview[hidden]{display:none}
+#pairview svg{max-width:420px;margin:auto}
+#pairview text{font-size:15px}
+#pairview .pairname{font-weight:650;font-size:16px}
+#pairview .pairdigit{font:600 18px Georgia}
+#pairview .match{fill:var(--teal)}
+#pairview .miss{fill:var(--rust)}
+#pairresult{text-align:center;margin:4px auto 8px;font:19px Georgia}
+@media(min-width:810px){#pairview{display:flex;align-items:center;justify-content:space-evenly;gap:22px}#pairview svg{margin:0;width:52%}#pairresult{margin:0}}
 </style></head>
-<body><header><span>TENSOR GEOMETRY</span><span>FIVE EXPERIMENTS</span></header>
+<body><header><span>TENSOR GEOMETRY</span><span>SIX EXPERIMENTS</span></header>
 <h1>Eight, Seven, Four</h1>
-<nav aria-label="Experiments"><button aria-controls="multiply">1 · Multiply</button><button aria-controls="triangles">2 · Extract</button><button aria-controls="historytrace">3 · Verify</button><button aria-controls="rulers">4 · Measure</button><button aria-controls="errors">5 · Perturb</button></nav>
+<nav aria-label="Experiments"><button aria-controls="multiply">1 · Multiply</button><button aria-controls="layers">2 · Layers</button><button aria-controls="triangles">3 · Extract</button><button aria-controls="historytrace">4 · Verify</button><button aria-controls="rulers">5 · Measure</button><button aria-controls="errors">6 · Perturb</button></nav>
 <main>
 <section id="multiply"><h2>Can seven products do eight jobs?</h2>
 <p>Let <i>X</i> have rows (a, b) and (c, d), and <i>Y</i> have rows (e, f) and (g, h). Choose an output. Switch on the terms in its recipe until the unwanted monomials cancel.</p>
@@ -31,8 +59,34 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 <label class="option"><input type="radio" name="target">21</label>
 <label class="option"><input type="radio" name="target">22</label></div>
 <div aria-live="polite"><div class="math" id="goal"></div><div id="terms"></div><div class="result" id="feedback"></div></div>
-<p class="read">Book · pp. 3–4 &nbsp; Strassen’s algorithm</p></div></div>
+<p class="read">Book · pp. 3–5 &nbsp; Strassen’s algorithm</p></div></div>
 <details><summary>Which products do two jobs?</summary><p>Products 1 through 5 each occur in two output entries. For example, (a + d)(e + h) supplies ae to the first diagonal entry and dh to the last one. The other terms cancel the unwanted contributions.</p></details>
+</section>
+<section id="layers" hidden>
+<h2>Where did that entry go?</h2>
+<p>Choose a tensor. Select any square in either view, including a zero. The orange outline follows the same entry in both views. Teal marks the other nonzero entries.</p>
+<div class="layerbar">
+<label>Tensor<select id="model">
+<option value="dot">Two answers · 3 indices · p. 7</option>
+<option value="five">Add a 5 · 3 indices · p. 8</option>
+<option value="parallel" selected>Parallel wires · 4 indices · p. 9</option>
+<option value="poly">Polynomial product · 3 indices · p. 14</option>
+<option value="mult">Matrix product · 3 indices · pp. 12–15</option>
+<option value="wires">Two wires · 4 indices · p. 20</option>
+<option value="and">AND gate · 3 indices · p. 23</option>
+<option value="err">Four error terms · 4 indices · p. 59</option>
+<option value="switch">Switch the wires · 5 indices</option>
+</select></label>
+<label>Matrix rows and columns<select id="grouping"></select></label>
+</div>
+<p id="rule"></p>
+<figure id="pairview" hidden><svg id="pairpic" role="img" viewBox="0 0 380 136" aria-label="Two parallel wires"></svg><div id="pairresult"></div></figure>
+<div class="tensorviews">
+<figure><figcaption id="layercaption"></figcaption><div id="slices"></div></figure>
+<figure><figcaption id="matcaption"></figcaption><div id="flat"></div></figure>
+</div>
+<div id="where" class="result" aria-live="polite"></div>
+<p id="challenge" class="read"></p>
 </section>
 <section id="triangles"><h2>Can three products accidentally create a fourth?</h2>
 <p>Each term of matrix multiplication has three variables, one per edge of a triangle. Select all three triples. Which extra term survives when we keep their variables and delete all others?</p>
@@ -40,7 +94,7 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 <div><span class="label">KEEP THE EDGES OF THESE TRIPLES</span>
 <div class="options" id="seeds"><label class="option"><input type="checkbox" checked>3, 4, 5</label><label class="option"><input type="checkbox" checked>1, 4, 7</label><label class="option"><input type="checkbox">3, 5, 7</label></div>
 <div aria-live="polite"><div class="math" id="trisum"></div><div id="trianswer" class="result"></div></div>
-<p class="read">Book · pp. 6–9 &nbsp; Rank and subrank</p></div></div>
+<p class="read">Book · pp. 13–18 &nbsp; Rank and subrank</p></div></div>
 <details><summary>How does a midpoint cause the extra term?</summary><p>The steps in the three selected triples are 1, 3 and 2. The new triangle uses an initial step of 1, a second step of 3, and a closing edge of length 2 × 2. These fit because 1 + 3 = 2 × 2. Choosing steps from a set without three-term arithmetic progressions prevents every such accident.</p></details></section>
 <section id="historytrace" hidden><h2>Can you spot the stale read?</h2>
 <p>Both cells start at zero. The first three instructions write to memory. The last two read it. Predict which read fails, then sort the same five records to check your answer.</p>
@@ -49,7 +103,7 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 <div><div class="options"><label class="option"><input type="checkbox" id="sorttrace">Sort by cell, then time</label>
 <label class="option"><input type="checkbox" id="fixtrace">Read 2 at time 5</label></div>
 <div class="result" aria-live="polite" id="tracecheck"></div>
-<p class="read">Book · pp. 15–16, 41–44 &nbsp; Checking memory</p></div></div>
+<p class="read">Book · pp. 25–27, 54–57 &nbsp; Checking memory</p></div></div>
 <details><summary>Why does sorting help?</summary><p>Each cell now has a single history. The value after an access must equal the value before its next access. In a verifier, a fixed network of compare-and-exchange gates sorts the original records. This prevents a witness from supplying a different, more convenient list.</p></details></section>
 <section id="rulers" hidden><h2>Where does the square root come from?</h2>
 <p>Two wires join opposite compass points. Their total length is 4. Move the two inner points away from the origin. How large must the exponent of the middle wire be to keep the cost at least 4?</p>
@@ -57,16 +111,16 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 <div><span class="label">CHOOSE A DISTANCE</span><div class="options"><label class="option"><input type="radio" name="metric" checked id="euclid">Euclidean</label><label class="option"><input type="radio" name="metric">Maximum</label></div>
 <label for="shift">Center coordinates ±(<i>t</i>, <i>t</i>) &nbsp; <strong id="t"></strong></label>
 <input type="range" id="shift" min="1" max="500" value="250"><div class="labels"><span>0.001</span><span>0.5</span></div>
-<div aria-live="polite"><div class="math" id="threshold"></div><div id="metricresult" class="result"></div></div><p class="read">Book · pp. 28–30, 47–48 &nbsp; Crossing</p></div></div>
+<div aria-live="polite"><div class="math" id="threshold"></div><div id="metricresult" class="result"></div></div><p class="read">Book · pp. 41–43, 60–61 &nbsp; Crossing</p></div></div>
 <details><summary>Why is it legitimate to ignore the cost of adding two tables?</summary><p>The comparison uses a fixed positive <i>t</i> first. Divide all costs by log₂ <i>n</i> and let <i>n</i> grow. The constant penalty for summing two outputs then vanishes. Finally take <i>t</i> towards zero. With arm length <i>a</i> and middle length <i>b</i>, the limiting inequality is 4 ≤ 4<i>a</i> + α<i>b</i>.</p><p>Euclidean lengths give <i>a</i> = √((1−<i>t</i>)² + <i>t</i>²) and <i>b</i> = 2√2 <i>t</i>. Under maximum distance the lengths would be 1−<i>t</i> and 2<i>t</i>. The crossing construction achieves exponent √2. This rules out simultaneous spectral prices for that maximum-distance configuration, conditional on the crossing theorem.</p></details></section>
 <section id="errors" hidden><h2>Which error makes the matrix lose rank?</h2>
 <p>Start with <i>mI</i> and try each change on its own. Predict what will happen when both changes are present. Then make the large change over a million times as big by increasing <i>m</i>.</p>
 <div class="cols"><figure><div id="matrix"><span id="m1"></span><span id="lo"></span><span id="hi"></span><span id="m2"></span></div><figcaption>One off-diagonal entry can be tiny relative to <i>m</i>. The other can be a huge multiple of <i>m</i>². The determinant sees their product.</figcaption></figure>
 <div><div class="options"><label class="option"><input id="small" type="checkbox">Add 1</label><label class="option"><input id="big" type="checkbox">Add <i>m</i>²</label></div>
 <label for="power">Diagonal entry &nbsp;<strong id="mvalue"></strong></label><input type="range" id="power" min="2" max="12" value="2"><div aria-live="polite"><div class="math" id="det"></div><div id="rank" class="result"></div></div>
-<p class="read">Book · pp. 35–38 &nbsp; Two kinds of error</p></div></div>
-<details><summary>What survives after division by m?</summary><p>The diagonal becomes 1. The small change becomes 1/<i>m</i>, and the large one becomes <i>m</i>. The product of these two errors is still 1. The exact cancellation illustrates why simultaneous divisibility and real accuracy have to be tracked together. Page 35 proves that for a general even matrix size <i>n</i> with <i>m</i> = 2<i>n</i>, repeating this block attains the minimum possible rank.</p></details></section>
-</main><footer>All five experiments run locally. <a href="eight-seven-four.pdf">Open the book</a></footer>
+<p class="read">Book · pp. 48–51 &nbsp; Two kinds of error</p></div></div>
+<details><summary>What survives after division by m?</summary><p>The diagonal becomes 1. The small change becomes 1/<i>m</i>, and the large one becomes <i>m</i>. The product of these two errors is still 1. The exact cancellation illustrates why simultaneous divisibility and real accuracy have to be tracked together. Page 48 proves that for a general even matrix size <i>n</i> with <i>m</i> = 2<i>n</i>, repeating this block attains the minimum possible rank.</p></details></section>
+</main><footer>All six experiments run locally. <a href="eight-seven-four.pdf">Open the book</a></footer>
 <script>
 const get=id=>document.getElementById(id), put=(id,val)=>get(id).textContent=val;
 const nav=[...document.querySelectorAll("nav button")];
@@ -162,4 +216,139 @@ function checkHistory(){
 }
 function update(){checkHistory();multiply();triangle();measure();matrix()}
 document.addEventListener('input',update);selectPage();update();
+// Each entry is keyed by the indices in their original order. Views only permute them.
+const models = {
+ dot:['xyz',['12','12','12'],'111',([i,j,k])=>+(i===j&&j===k),
+ 'The two 1s keep the products x₁y₁ and x₂y₂ in separate layers.',
+ 'Find row 1, column 1 in both layers. Which layer keeps this product?'],
+ five:['xyz',['12','12','12'],'212',([i,j,k])=>i===j&&j===k?1:i===2&&j===1&&k===2?5:0,
+ 'Starting with the two answers, we add 5 to row 2, column 1 of layer 2.',
+ 'Try the other arrangements. Where does the 5 land when x chooses the row?'],
+ parallel:[['i','i′','j','j′'],['12','12','12','12'],'1212',([i,ip,j,jp])=>+(i===j&&ip===jp),
+ 'Alice picks the two digits in the row. Ben picks the two digits in the column. Read the top wire first. Click a square to test both wires.',
+ 'Try row 12 with columns 12, 11 and 21. How many wires match each time? Then pick another row and predict which column gives a 1.'],
+ poly:['XYZ',['ab','cd','uvw'],'122',([i,j,k])=>+(i+j-1===k),
+ 'Read the row and column as factors. The layer is the coefficient of 1, t or t² in (a + bt)(c + dt).',
+ 'Find the two entries that produce the middle coefficient ad + bc.'],
+ mult:['XYZ',['abcd','efgh','uvwz'],'122',([i,j,k])=>+(Math.floor((i-1)/2)===Math.floor((k-1)/2)&&(j-1)%2===(k-1)%2&&(i-1)%2===Math.floor((j-1)/2)),
+ 'M₂ records the four answers of a 2 × 2 matrix product. The layers u, v, w and z label the upper left, upper right, lower left and lower right answers in that order.',
+ 'On page 12, v = Z₂₁ labels the upper right answer. Find af and bh in this layer. Why is the entry for ah zero? On a small screen scroll across the matrix to see all columns.'],
+ wires:['ijkl',['01','01','01','01'],'1212',([i,j,k,l])=>+(i===k&&j===l),
+ 'Each wire requires the same bit at both ends. The entry is 1 exactly when i = k and j = l.',
+ 'Start with 0101. Change the matrix rows from ij to ik. The entry is still 1. Why does the rank fall from four to one?'],
+ and:['xyz',['01','01','01'],'222',([i,j,k])=>+(Math.min(i,j)===k),
+ 'The table checks an AND gate. For each pair of inputs x and y, only the layer with the correct answer z contains a 1 at that position.',
+ 'Compare both layers at x = 1 and y = 1. Which proposed output is rejected?'],
+ err:['ijkl',['12','12','12','12'],'1122',([i,j,k,l])=>+(i!==k&&j!==l),
+ 'Each 1 contributes a copy of abcd. Read i and k as choices from (a,b), and j and l as choices from (c,d).',
+ 'Find all four copies. The coefficient is 4 although each occupied square contains only 1.'],
+ switch:['ijkls',['01','01','01','01','01'],'12121',([i,j,k,l,s])=>+(s===1?i===k&&j===l:i===l&&j===k),
+ 'The fifth index s chooses the wiring. When s = 0, match i with k and j with l. When s = 1, match i with l and j with k. Each group of four tables shows one setting of s.',
+ 'Compare 01010 and 01011. Only the final bit changes. Why does switching the two wires change the entry?']
+};
+function tuples(dims){
+ return dims.reduce((rows,d)=>rows.flatMap(row=>Array.from({length:d},(_,i)=>row+(i+1))),['']);
+}
+function matrixRank(grid){
+ const m=grid.map(row=>row.slice());let r=0;
+ for(let j=0;j<m[0].length;j++){
+  const i=m.findIndex((row,k)=>k>=r&&Math.abs(row[j])>1e-9);
+  if(i<0)continue;
+  [m[i],m[r]]=[m[r],m[i]];
+  for(let a=r+1;a<m.length;a++){
+   const ratio=m[a][j]/m[r][j];
+   for(let b=j;b<m[a].length;b++)m[a][b]-=ratio*m[r][b];
+  }
+  r++;
+ }
+ return r;
+}
+function layout(which,group){
+ const [names,values,start,fn,rule,challenge]=models[which];
+ const axes=[...names].map((_,i)=>i);
+ const order=names.length===3?[[2],[0],[1]]:[[0,1],[0,2],[0,3]];
+ const rows=order[group], cols=axes.filter(i=>!rows.includes(i));
+ const title=indices=>indices.map(i=>names[i]).join('');
+ const label=(idx,t)=>idx.map(i=>values[i][+t[i]-1]).join('');
+ const key=(idx,t)=>idx.map(i=>t[i]).join('');
+ const fixes=axes.slice(2).reverse();
+ const data=tuples(values.map(x=>x.length));
+ const matrix=(list,r,c,caption)=>{
+  const groups=[...new Set(list.map(t=>key(r,t)))].sort();
+  const entries=groups.map(g=>list.filter(t=>key(r,t)===g).sort((a,b)=>key(c,a).localeCompare(key(c,b))));
+  const colLabels=entries[0].map(t=>label(c,t));
+  const cells=entries.map(row=>row.map(t=>fn([...t].map(Number))));
+  return {entries,caption,colLabels,rowLabels:entries.map(row=>label(r,row[0])),cells};
+ };
+ const layers=tuples(fixes.map(i=>values[i].length)).map(fixed=>{
+  const list=data.filter(t=>key(fixes,t)===fixed);
+  return matrix(list,[0],[1],axes.slice(2).map(i=>names[i]+' = '+label([i],list[0])).join(', '));
+ });
+ const flat=matrix(data,rows,cols,'');
+ const options=order.map(r=>title(r)+' | '+title(axes.filter(i=>!r.includes(i))));
+ return {flat,layers,options,rows,cols,start,names,rule,challenge,title,
+ describe(t){
+  const value=fn([...t].map(Number)),layer=layers.find(m=>m.entries.flat().includes(t));
+  const location='row '+label([0],t)+', column '+label([1],t)+' in '+layer.caption;
+  return 'Entry '+label(axes,t)+' has value '+value+'. In the small tables, find '+location+'. In the matrix, find row '+label(rows,t)+', column '+label(cols,t)+'.';
+ }};
+}
+function tableHTML(m){
+ return '<table class="'+(m.colLabels.length>6?'wide':'')+'"><caption>'+m.caption+'</caption><thead><tr><td></td>'+
+ m.colLabels.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+
+ m.entries.map((row,i)=>'<tr><th scope="row">'+m.rowLabels[i]+'</th>'+row.map((t,j)=>{
+ const v=m.cells[i][j];
+ return '<td><button type="button" data-entry="'+t+'" data-on="'+Number(v!==0)+'" aria-label="'+m.caption+' row '+m.rowLabels[i]+', column '+m.colLabels[j]+', value '+v+'">'+v+'</button></td>';
+ }).join('')+'</tr>').join('')+'</tbody></table>';
+}
+function drawPair(t){
+ const tests=[Number(t[0]===t[2]),Number(t[1]===t[3])];
+ const alice=t.slice(0,2),ben=t.slice(2);
+ let drawing='<text x="48" y="20" class="pairname">Alice · '+alice+'</text><text x="332" y="20" class="pairname">Ben · '+ben+'</text>';
+ const descriptions=[];
+ tests.forEach((ok,k)=>{
+  const y=54+54*k, status=ok?'match':'miss', name=k===0?'Top':'Bottom';
+  const caption=name+(ok?' matches':' differs');
+  descriptions.push(caption);
+  drawing+=line([66,y],[314,y],ok?teal:orange,2,ok?'':'6 4')+
+   '<rect x="106" y="'+(y-14)+'" width="168" height="28" fill="white"/>'+
+   '<text x="190" y="'+(y+5)+'" class="'+status+'">'+caption+' → '+ok+'</text>';
+  [48,332].forEach((x,end)=>{
+   drawing+='<rect x="'+(x-18)+'" y="'+(y-18)+'" width="36" height="36" rx="5" fill="'+(ok?'#d9eeec':'#ffe5cd')+'"/>'+
+    '<text x="'+x+'" y="'+(y+6)+'" class="pairdigit '+status+'">'+t[k+end*2]+'</text>';
+  });
+ });
+ get('pairpic').innerHTML=drawing;
+ get('pairpic').setAttribute('aria-label','Alice '+alice+', Ben '+ben+'. '+descriptions.join('. ')+'.');
+ put('pairresult','Wire checks give '+tests[0]+' × '+tests[1]+' = '+(tests[0]*tests[1]));
+}
+let currentLayout,selectedEntry;
+function pickEntry(t){
+ selectedEntry=t;
+ if(get('model').value==='parallel')drawPair(t);
+ get('layers').querySelectorAll('button[data-entry]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.entry===t)));
+ put('where',currentLayout.describe(t));
+}
+function showLayers(reset){
+ const mode=get('model').value;
+ const m=layout(mode,reset?0:Number(get('grouping').value));
+ currentLayout=m;
+ get('pairview').hidden=mode!=='parallel';
+ if(reset)get('grouping').innerHTML=m.options.map((o,i)=>'<option value="'+i+'">'+o+'</option>').join('');
+ put('rule',mode==='parallel'&&!reset&&Number(get('grouping').value)!==0?'Alice holds i and i′. Ben holds j and j′. The diagram keeps their original pairs while the matrix groups the indices differently.':m.rule);
+ put('layercaption','Layers · rows '+m.names[0]+', columns '+m.names[1]);
+ put('matcaption',mode==='parallel'&&m.rows[1]===1?'Matrix · Alice’s rows, Ben’s columns':'Matrix · rows '+m.title(m.rows)+', columns '+m.title(m.cols));
+ m.flat.caption='Rank '+matrixRank(m.flat.cells)+' over the real numbers';
+ get('slices').innerHTML=m.layers.map(tableHTML).join('');
+ get('flat').innerHTML=tableHTML(m.flat);
+ put('challenge',mode==='parallel'&&!reset&&Number(get('grouping').value)!==0?'Return to ii′ | jj′ to use Alice’s pair as the row and Ben’s as the column.':m.challenge);
+ pickEntry(reset?m.start:selectedEntry);
+}
+get('model').addEventListener('change',()=>showLayers(true));
+get('grouping').addEventListener('change',()=>showLayers(false));
+get('layers').addEventListener('click',event=>{
+ const cell=event.target.closest('button[data-entry]');
+ if(cell)pickEntry(cell.dataset.entry);
+});
+showLayers(true);
 </script></body></html>
