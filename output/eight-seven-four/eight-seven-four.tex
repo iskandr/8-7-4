@@ -775,7 +775,7 @@ Passing from two sites to three restores a rich spectrum of invariants beyond ra
 
 It is tempting to say that Strassen's asymptotic spectrum and big Witt ring theory are the same theory in different notation, but that claim goes too far. Evaluating sequences of spectral points on a tensor does send $\Tcal_k$ into big Witt vectors while preserving $(\oplus, \otimes)$~\cite{LeB26}. What Strassen adds is monotonicity under local linear maps. In fact,~\cite[Theorem 4.2]{LeB26} identifies a clear limitation: if one packages spectral measurements into formal power series in the big Witt ring and requires them to stay rational functions on two-site wires carrying two or three possible labels, the construction collapses to the rank of one fixed matrix flattening.
 
-A 2016 combinatorial breakthrough sits at the same boundary. To streamline the Croot--Lev--Pach and Ellenberg--Gijswijt bound on cap sets (subsets of $\F_3^n$ with no three-term arithmetic progression)~\cite{EG17}, Terence Tao and Will Sawin introduced the \textbf{slice rank} of a three-site tensor: the smallest number of terms needed to write it as a sum of pieces that each factor as a vector on one site times a matrix on the other two. Slice rank never increases under local linear maps and equals~$r$ on $D_r$, so it bounds extraction $Q(T)$ from above and helped spark Christandl, Vrana, and Zuiddam's 2017 revival of Strassen's spectrum~\cite{CVZ17}. On $M_2$, however, expanding the four rows of one flattening already yields four slices (giving slice rank~$4$, matching $D_4$), so slice rank alone still cannot separate $M_2$ from $D_4$.
+A 2016 combinatorial breakthrough sits at the same boundary. To streamline the Croot--Lev--Pach~\cite{CLP17} and Ellenberg--Gijswijt~\cite{EG17} bound on cap sets (subsets of $\F_3^n$ with no three-term arithmetic progression), Terence Tao and Will Sawin~\cite{TS16} introduced the \textbf{slice rank} of a three-site tensor: the smallest number of terms needed to write it as a sum of pieces that each factor as a vector on one site times a matrix on the other two. Slice rank never increases under local linear maps and equals~$r$ on $D_r$, so it bounds extraction $Q(T)$ from above and helped spark Christandl, Vrana, and Zuiddam's 2017 revival of Strassen's spectrum~\cite{CVZ17}. On $M_2$, however, expanding the four rows of one flattening already yields four slices (giving slice rank~$4$, matching $D_4$), so slice rank alone still cannot separate $M_2$ from $D_4$.
 
 Every one-site matrix cut, slice rank, and every rational Witt-series construction ruled out in~\cite[Theorem 4.2]{LeB26} assigns $M_2$ only the value~$4$, matching $D_4$ and leaving $\omega \ge 2$ untouched. In Chapter~2 we build spectral points beyond matrix cuts by using logarithms to read wire prices as geometric distances between sites.
 
@@ -1225,7 +1225,7 @@ An \textbf{arithmetic circuit} computes a polynomial from input variables $x_1, 
 
 In 1979, Leslie Valiant~\cite{Val79} introduced the classes $\VP$ and $\VNP$ as an algebraic counterpart to $\mathrm{P}$ versus $\mathrm{NP}$. Roughly speaking, $\VP$ consists of families of polynomials (of polynomially bounded degree) computable by polynomial-size arithmetic circuits, while $\VNP$ consists of families expressible as an exponential sum of a polynomial-size circuit over $0$--$1$ assignments to extra variables (an algebraic analogue of counting problems in $\#\mathrm{P}$). Every family in $\VP$ belongs to $\VNP$; Valiant's conjecture asserts that $\VP \neq \VNP$.
 
-Two $n\times n$ matrix polynomials illustrate the divide side by side (often called non-identical twins in Avi Wigderson's expositions): the \textbf{determinant} and its ``bad cousin'' the \textbf{permanent},
+Two $n\times n$ matrix polynomials illustrate the divide side by side (often called non-identical twins in Avi Wigderson's expositions~\cite{Wig19}): the \textbf{determinant} and its ``bad cousin''~\cite{Tao08} the \textbf{permanent},
 \[
   \det(A) \;=\; \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \prod_{i=1}^n a_{i,\sigma(i)},
   \qquad
@@ -1245,7 +1245,7 @@ where $\ell|_{E(v)}$ records the labels on the edges incident to vertex~$v$. Its
 On an $n\times n$ grid with $q = n$, every balanced cut crosses at least $n$ edges, and general arithmetic circuits with unlimited gate reuse require $n^{\Omega((\log n)^{1/12})}$ gates over every field~\cite[Theorem 1.1]{Grid}. The proof decomposes any small circuit into a sum of low-price tensors bounded via~\eqref{eq:sum-triangle}. Because each fixed edge labeling is evaluated in polynomial time, summing over labelings puts $Z_{G,n}$ in $\VNP$, while the superpolynomial lower bound excludes it from $\VP$. The companion preprint~\cite{Perm} extends this Euclidean tensor-price method from grid partition polynomials directly to the Hamiltonian cycle polynomial and (in characteristic $\neq 2$) to the matrix permanent itself. (Because arithmetic circuits manipulate formal polynomials over a field rather than Boolean functions on bits, separating $\VP$ from $\VNP$ resolves Valiant's algebraic problem without settling Boolean $\mathrm{P}$ versus $\mathrm{NP}$.)
 
 \subsection*{Sunflowers}
-A collection of $r$ sets forms a \emph{sunflower} if every pair of sets has the same intersection (the core). In 1960 Erd\H{o}s and Rado proved that any family of more than $k!(r-1)^k$ sets of size~$k$ must contain an $r$-sunflower, and they conjectured that $k!$ could be replaced by a pure exponential bound $C_r^k$. In 2020, Alweiss, Lovett, Wu, and Zhang~\cite{ALWZ21} (followed by streamlined coding and Shannon-entropy proofs by Rao and Tao) split the search into two steps: greedily select a core until the remaining sets are sufficiently \emph{spread} (no subset occurs too frequently), then locate $r$ disjoint petals. That brought the threshold down to $O(r\log(rk))^k$, leaving the logarithmic factor in~$k$ open before 2026.
+A collection of $r$ sets forms a \emph{sunflower} if every pair of sets has the same intersection (the core). In 1960 Erd\H{o}s and Rado proved that any family of more than $k!(r-1)^k$ sets of size~$k$ must contain an $r$-sunflower, and they conjectured that $k!$ could be replaced by a pure exponential bound $C_r^k$. In 2020, Alweiss, Lovett, Wu, and Zhang~\cite{ALWZ21} (followed by streamlined coding and Shannon-entropy proofs by Rao~\cite{Rao20} and Tao~\cite{Tao20}) split the search into two steps: greedily select a core until the remaining sets are sufficiently \emph{spread} (no subset occurs too frequently), then locate $r$ disjoint petals. That brought the threshold down to $O(r\log(rk))^k$, leaving the logarithmic factor in~$k$ open before 2026.
 
 To remove the logarithmic factor with tensors, color the ground set uniformly at random with $k$ colors. Any fixed $k$-set receives $k$ distinct colors with probability $k!/k^k \ge e^{-k}$, so some coloring keeps at least an $e^{-k}$ fraction of the family, writing each surviving set as a length-$k$ word ordered by color.
 
@@ -2798,6 +2798,9 @@ M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Barriers for fast matrix multipli
 \bibitem{CT65}
 J.~W.~Cooley and J.~W.~Tukey, \emph{An algorithm for the machine calculation of complex Fourier series}, \href{https://doi.org/10.1090/S0025-5718-1965-0178586-1}{Math.\ Comp.\ \textbf{19} (1965), 297--301}.
 
+\bibitem{CLP17}
+E.~Croot, V.~F.~Lev, and P.~P.~Pach, \emph{Progression-free sets in $\Z_4^n$ are exponentially small}, \href{https://doi.org/10.4007/annals.2017.185.1.7}{Ann.\ of Math.\ \textbf{185} (2017), no.~1, 331--337}.
+
 \bibitem{Dem11}
 J.-P.~Demailly, \emph{Holomorphic Morse inequalities and the Green--Griffiths--Lang conjecture}, \href{https://doi.org/10.4310/PAMQ.2011.v7.n4.a6}{Pure Appl.\ Math.\ Q.\ \textbf{7} (2011), 1165--1208}.
 
@@ -2903,6 +2906,9 @@ R.~P\'erez-Marco, \emph{The e\~ne product over a commutative ring}, \href{https:
 \bibitem{Ram15}
 N.~Ramachandran, \emph{Zeta functions, Grothendieck groups, and the Witt ring}, \href{https://doi.org/10.1016/j.bulsci.2014.11.004}{Bull.\ Sci.\ Math.\ \textbf{139} (2015), no.~6, 599--627} (\href{https://arxiv.org/abs/1407.1813}{\texttt{arXiv:1407.1813}}).
 
+\bibitem{Rao20}
+A.~Rao, \emph{Coding for sunflowers}, \href{https://doi.org/10.19086/da.11887}{Discrete Anal.\ \textbf{2020}:2, 8~pp}.
+
 \bibitem{RVW02}
 O.~Reingold, S.~Vadhan, and A.~Wigderson, \emph{Entropy waves, the zig-zag graph product, and new constant-degree expanders}, \href{https://doi.org/10.2307/3062153}{Ann.\ of Math.\ \textbf{155} (2002), 157--187}.
 
@@ -2930,11 +2936,23 @@ V.~Strassen, \emph{The asymptotic spectrum of tensors}, \href{https://doi.org/10
 \bibitem{Str91}
 V.~Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, \href{https://doi.org/10.1515/crll.1991.413.127}{J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180}.
 
+\bibitem{Tao08}
+T.~Tao, \emph{Distinguished Lecture Series III: Avi Wigderson, ``Algebraic computation''}, \href{https://terrytao.wordpress.com/2008/01/13/distinguished-lecture-series-iii-avi-wigderson-algebraic-computation/}{What's new} (Jan.~13, 2008).
+
+\bibitem{Tao20}
+T.~Tao, \emph{The sunflower lemma via Shannon entropy}, \href{https://terrytao.wordpress.com/2020/07/20/the-sunflower-lemma-via-shannon-entropy/}{What's new} (July~20, 2020).
+
+\bibitem{TS16}
+T.~Tao and W.~Sawin, \emph{Notes on the ``slice rank'' of tensors}, \href{https://terrytao.wordpress.com/2016/08/24/notes-on-the-slice-rank-of-tensors/}{What's new} (Aug.~24, 2016).
+
 \bibitem{Val79}
 L.~G.~Valiant, \emph{Completeness classes in algebra}, \href{https://doi.org/10.1145/800135.804419}{11th Annual ACM Symposium on Theory of Computing (STOC 1979), 249--261}.
 
 \bibitem{VC16}
 P.~Vrana and M.~Christandl, \emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares}, \href{https://doi.org/10.1007/s00220-017-2861-6}{Commun.\ Math.\ Phys.\ \textbf{352} (2017), 621--627} (\href{https://arxiv.org/abs/1603.03964}{\texttt{arXiv:1603.03964}}).
+
+\bibitem{Wig19}
+A.~Wigderson, \emph{Mathematics and Computation: A Theory Revolutionizing Technology and Science}, \href{https://doi.org/10.2307/j.ctvckq7xb}{Princeton Univ.\ Press,~2019}.
 
 \bibitem{WZ25}
 A.~Wigderson and J.~Zuiddam, \emph{Asymptotic Spectra: Theory, Applications and Extensions}, \href{https://doi.org/10.1090/bull/1880}{Bull.\ Amer.\ Math.\ Soc.\ \textbf{63} (2026), no.~2, 199--331} (\href{https://staff.fnwi.uva.nl/j.zuiddam/papers/convexity.pdf}{preprint}).
