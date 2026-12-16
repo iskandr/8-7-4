@@ -66,9 +66,9 @@ The [reader’s guide](output/eight-seven-four/READ-ME.md) gives entry points by
 
 The [reader’s report](BOOK-REVIEW.md) records issues in the previous 97-page version. Its page and line numbers refer to that draft. The revision proceeded in four sweeps.
 
-1. **Mathematics.** Separate one-copy restriction, degeneration and limiting rates. Restore the hypotheses on places, prime powers and heights. Add Strassen’s 1988 asymptotic spectrum, the eñe product, and §4.7 on Bose’s law, logarithmic circles and prime derivatives; identify where proofs depend on 2026 preprints versus pre-2026 results.
-2. **Organization.** Add a historical overview, a Preliminaries chapter, and chapter-level roadmaps and recaps. Soften Chapters 5–7 into introductory impressions explaining each famous conjecture from scratch.
-3. **Prose and figures.** Rewrite the exposition in connected, unhurried *Princeton Companion*-style prose with playful domain lenses and worked digressions, and design all 19 numbered TikZ figures as single clean diagrams with zero multi-panel sub-figures.
+1. **Mathematics.** Separate one-copy restriction, degeneration and limiting rates. Restore full quantifiers, hypotheses and proof steps across all eight chapters (including Strassen’s 1988 asymptotic spectrum, the eñe product, §4.7 on Bose’s law, logarithmic circles and prime derivatives, simultaneous adelic weights, Riemann’s explicit formula, Witt coordinates, Baker’s theorem, and Problem 10); identify where proofs depend on 2026 preprints versus pre-2026 results.
+2. **Organization.** Lead with the historical story of how separate pre-2026 specialties converged in 2026, add a Preliminaries chapter and a first-reading guide, and introduce each arithmetic conjecture in Chapters 5–7 from scratch.
+3. **Prose and figures.** Rewrite the exposition in calm, unhurried *Princeton Companion*-style prose with concrete warm-ups before formal definitions and concise domain notes where they clarify the mathematics, and design all 19 numbered TikZ figures as single clean diagrams with zero multi-panel sub-figures.
 4. **Verification.** Check the typeset pages and links, run all five Python scripts and exercise all six lab activities. The book now has 101 PDF pages including front matter and Preliminaries, eight chapters, 19 single-diagram numbered figures, 15 problems with solutions, and 63 linked references.
 
 ## 5. Files and build
