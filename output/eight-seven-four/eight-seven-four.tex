@@ -376,9 +376,9 @@ Expanding the top-left entry, for example, gives $(ae+ah+de+dh)+(dg-de)-(ah+bh)+
 
 One algebraic feature of these formulas makes them recursive: every $p_i$ keeps the factor from $X$ on the left and the factor from $Y$ on the right, so we never assume that entries commute. Consequently, each letter $a,\dots,h$ may itself be replaced by a square block of size $n/2$. Applying the identity recursively to matrices of side $n = 2^m$ uses $7^m$ scalar multiplications rather than $8^m$. Counting additions alongside multiplications gives the recurrence $T(n) \le 7\,T(n/2) + C n^2$, whose solution satisfies
 \[
- T(n)=O(n^{\log_2 7}), \qquad \log_2 7 \approx 2.80735.
+ T(n)=O(n^{\log_2 7}), \qquad \log_2 7 \approx 2.80735,
 \]
-Indeed, at recursion level $j$ there are $7^j$ subproblems of side $n/2^j$, so the additions at level~$j$ cost at most $7^j \cdot C(n/2^j)^2 = C n^2 (7/4)^j$; because $7/4 > 1$, the geometric sum is dominated by its final term at the leaves ($j = \log_2 n$), giving $O(7^{\log_2 n}) = O(n^{\log_2 7})$. Arbitrary matrix sizes can be handled by padding with zeros up to the next power of two.
+where $O(n^\tau)$ denotes a quantity bounded by a fixed constant multiple of $n^\tau$ for large~$n$. Indeed, at recursion level $j$ there are $7^j$ subproblems of side $n/2^j$, so the additions at level~$j$ cost at most $7^j \cdot C(n/2^j)^2 = C n^2 (7/4)^j$; because $7/4 > 1$, the geometric sum is dominated by its final term at the leaves ($j = \log_2 n$), giving $O(7^{\log_2 n}) = O(n^{\log_2 7})$. Arbitrary matrix sizes can be handled by padding with zeros up to the next power of two.
 
 \lens{Algorithms}{At each level of recursion we halve the row, column, and summation indices. The ordinary algorithm branches on three binary choices and therefore makes $2^3 = 8$ recursive calls, whereas Strassen replaces the computation inside each node by $7$ calls. Saving even a single call at the top level prunes an entire subtree at every lower level.}
 
@@ -406,7 +406,7 @@ Each of $p_1$ through $p_5$ contributes to two outputs. If we alter the single e
 \end{worked}
 \lab{\textbf{Multiply} (\texttt{lab.html})\quad Select output $11$ and switch on $p_1, p_4, p_5$ to see which unwanted cross terms $p_7$ is forced to cancel.}
 
-To measure $n\times n$ multiplication over an arbitrary field $\F$ (Preliminaries, Section~1), consider arithmetic circuits (using $+, -, \times$, and field constants from~$\F$) whose outputs compute the $n^2$ entries of $XY$ as formal polynomial identities. The \textbf{matrix multiplication exponent} is defined as the infimum of all achievable exponents:
+To measure $n\times n$ multiplication over an arbitrary field $\F$ (a number system supporting $+, -, \times$, and division by nonzero elements, such as $\Q$, $\R$, $\C$, or a finite field $\F_q$), consider arithmetic circuits (acyclic networks of $+, -, \times$ gates and constants from~$\F$) whose outputs compute the $n^2$ entries of $XY$ as formal polynomial identities. The \textbf{matrix multiplication exponent} is defined as the infimum of all achievable exponents:
 \[
   \omega := \inf\bigl\{\tau \in \R : n\times n \text{ matrices can be multiplied by arithmetic circuits of size } O(n^\tau)\bigr\}.
 \]
@@ -415,9 +415,9 @@ Because the product has $n^2$ distinct output entries, we trivially have $2 \le 
 \Needspace{12\baselineskip}\section{Bilinear maps as tensors}
 A map $B\colon U \times V \to W$ between vector spaces is called \emph{bilinear} if it is linear in each argument separately when the other is held fixed. Matrix multiplication is our prototype, yet as written it appears asymmetric: two matrices go in, and one comes out. We can restore symmetry by introducing a third matrix $Z$ of ``output reader'' variables, pairing each output entry $(XY)_{ik}$ with $Z_{ki}$ and summing over all pairs:
 \begin{equation}\label{eq:Mn-poly}
-  M_n(X,Y,Z) := \tr(XYZ) = \sum_{i,k=1}^n (XY)_{ik} Z_{ki} = \sum_{i,j,k=1}^n X_{ij} Y_{jk} Z_{ki}.
+  M_n(X,Y,Z) := \tr(XYZ) = \sum_{i,k=1}^n (XY)_{ik} Z_{ki} = \sum_{i,j,k=1}^n X_{ij} Y_{jk} Z_{ki},
 \end{equation}
-Nothing has been lost, since the coefficient of $Z_{ki}$ in $M_n(X,Y,Z)$ recovers $(XY)_{ik}$. What we have gained is cyclic symmetry: the indices now form a closed loop $i \to j \to k \to i$, so $X$, $Y$, and $Z$ play interchangeable roles.
+where the trace $\tr(A) = \sum_i A_{ii}$ sums the diagonal entries of a square matrix. Nothing has been lost, since the coefficient of $Z_{ki}$ in $M_n(X,Y,Z)$ recovers $(XY)_{ik}$. What we have gained is cyclic symmetry: the indices now form a closed loop $i \to j \to k \to i$, so $X$, $Y$, and $Z$ play interchangeable roles.
 
 \lens{Array programming}{In idiomatic NumPy, multiplying $X$ and $Y$ broadcasts their outer products into a three-dimensional array \texttt{X[:, :, None] * Y[None, :, :]} and sums along the shared middle axis~$j$ (in APL or Q, the inner product \texttt{+.$\times$}). Attaching the reader matrix $Z$ collapses that cube into a single scalar in which all three axes play identical roles; setting $Z_{12}=1$ and all other entries of $Z$ to zero reads out $(XY)_{21}$ (note the transposed indices).}
 
@@ -458,7 +458,7 @@ When $k = 2$, $D_q$ is just the $q\times q$ identity matrix, which we think of a
 \label{fig:shared-bit}
 \end{figure}
 
-\Needspace{10\baselineskip}Just as matrices combine by block-diagonal stacking ($\oplus$) and the Kronecker product ($\otimes$) from the Preliminaries, any two tensors $T$ and $S$ on the same $k$ sites combine in two natural ways:
+\Needspace{10\baselineskip}Just as matrices combine by block-diagonal stacking ($A \oplus B$) and entrywise block multiplication ($A \otimes B$, replacing each entry $A_{ij}$ by the block $A_{ij} B$), any two tensors $T$ and $S$ on the same $k$ sites combine in two natural ways:
 \begin{itemize}
 \item In a \textbf{direct sum} $T \oplus S$, each site uses the direct-sum space $V_\alpha \oplus W_\alpha$, so a label chooses either a position in $T$ or a position in $S$; in particular, $D_2 \oplus D_3 \cong D_5$.
 \item In a \textbf{Kronecker (grouped tensor) product} $T \otimes S$, each site uses the tensor-product space $V_\alpha \otimes W_\alpha$, so a label is an ordered pair consisting of one position from $T$ and one from $S$; in particular, $D_2 \otimes D_3 \cong D_6$.
@@ -563,9 +563,9 @@ Both limits exist because rank is submultiplicative ($R(T \otimes S) \le R(T)R(S
   \quad\Longrightarrow\quad
   Q(T^{\otimes s})^{1/s} \;\ge\; Q(T^{\otimes a})^{m/(ma+b)}
 \]
-(using the leftover $b$ copies merely to produce a nonzero scalar). Letting $m \to \infty$ sends $m/(ma+b) \to 1/a$, so $\liminf_{s\to\infty} Q(T^{\otimes s})^{1/s} \ge Q(T^{\otimes a})^{1/a}$ for every~$a$. For rank, the corresponding bound $R(T^{\otimes s}) \le R(T^{\otimes a})^m R(T)^b$ gives $R(T^{\otimes s})^{1/s} \le R(T^{\otimes a})^{m/(ma+b)} R(T)^{b/s}$; holding $a$ fixed and letting $s \to \infty$ sends $R(T)^{b/s} \to 1$, yielding $\limsup_{s\to\infty} R(T^{\otimes s})^{1/s} \le R(T^{\otimes a})^{1/a}$.
+(using the leftover $b$ copies merely to produce a nonzero scalar). Letting $m \to \infty$ sends $m/(ma+b) \to 1/a$, so the smallest limit point $\liminf_{s\to\infty} Q(T^{\otimes s})^{1/s}$ is at least $Q(T^{\otimes a})^{1/a}$ for every~$a$---forcing it to match the supremum and proving that the ordinary limit exists. For rank, the corresponding bound $R(T^{\otimes s}) \le R(T^{\otimes a})^m R(T)^b$ gives $R(T^{\otimes s})^{1/s} \le R(T^{\otimes a})^{m/(ma+b)} R(T)^{b/s}$; holding $a$ fixed and letting $s \to \infty$ sends $R(T)^{b/s} \to 1$, so the largest limit point $\limsup_{s\to\infty} R(T^{\otimes s})^{1/s}$ is at most $R(T^{\otimes a})^{1/a}$ for every~$a$, matching the infimum.
 
-Why does tensor rank govern general arithmetic circuits for matrix multiplication, even though an arbitrary circuit is free to multiply two entries of $X$ together (like $X_{11} X_{12}$) or form higher powers? A 1973 reduction of Strassen tracks the homogeneous parts of each circuit gate of bidegree $(0,0)$, $(1,0)$, $(0,1)$, and $(1,1)$ in the variables $(X, Y)$ separately. Any product $(a_x + a_y)(b_x + b_y)$ contributes $a_x b_y + a_y b_x$ to the bilinear part (at most two bilinear multiplications, valid in every characteristic including~$\F_2$), so eliminating non-bilinear operations increases the multiplication count by at most a constant factor; consequently, $\Rtilde(M_2) = 2^\omega$~\cite{Str87,WZ25}.
+Why does tensor rank govern general arithmetic circuits for matrix multiplication, even though an arbitrary circuit is free to multiply two entries of $X$ together (like $X_{11} X_{12}$) or form higher powers? A 1973 reduction of Strassen tracks the homogeneous parts of each circuit gate of bidegree $(0,0)$, $(1,0)$, $(0,1)$, and $(1,1)$ in the variables $(X, Y)$ separately. Any product $(a_x + a_y)(b_x + b_y)$ contributes $a_x b_y + a_y b_x$ to the bilinear part (at most two bilinear multiplications, valid in every characteristic, including the binary field $\F_2$ where $1 + 1 = 0$), so eliminating non-bilinear operations increases the multiplication count by at most a constant factor; consequently, $\Rtilde(M_2) = 2^\omega$~\cite{Str87,WZ25}.
 
 In the reverse direction, flattening $M_n$ across one site gives rank $n^2$, so $Q(M_n) \le n^2$ and hence $\Qtilde(M_2) \le 4$. Even though a single copy of $M_2$ yields only $2$ independent products, Strassen~\cite{Str87} proved in 1987 that repeated doubling recovers the full ceiling of $4$, using a 1946 geometric construction of Felix Behrend~\cite{Beh46}.
 \begin{theorem}[Asymptotic subrank of matrix multiplication~\cite{Str87}]\label{thm:subrank-Mn}
@@ -619,7 +619,7 @@ For a small check at $d = 2$ and $b = 3$ (base $2b = 6$), the circle $v_0^2 + v_
 \[
   |A| \;\ge\; \frac{b^d}{1 + d(b-1)^2} \;\ge\; \frac{m}{4^d (1 + d b^2)} \;=\; m\, 2^{-O(\sqrt{\log m})},
 \]
-because $b \ge m^{1/d}/4$ gives $b^d \ge m / 4^d$, while $4^d \le 2^{2\sqrt{\log_2 m}}$ and $b \le m^{1/d} \approx 2^{\sqrt{\log_2 m}}$ keep $1 + d b^2 = 2^{O(\sqrt{\log m})}$. Thus $Q(M_n) \ge m|A| \ge n^{2 - O(1/\sqrt{\log n})}$. Setting $n = 2^s$ and taking $s$-th roots washes out the subexponential loss (Preliminaries, Section~4) and establishes $\Qtilde(M_2) = 4$, completing the proof of Theorem~\ref{thm:subrank-Mn}.
+because $b \ge m^{1/d}/4$ gives $b^d \ge m / 4^d$, while $4^d \le 2^{2\sqrt{\log_2 m}}$ and $b \le m^{1/d} \approx 2^{\sqrt{\log_2 m}}$ keep $1 + d b^2 = 2^{O(\sqrt{\log m})}$. Thus $Q(M_n) \ge m|A| \ge n^{2 - O(1/\sqrt{\log n})}$. Setting $n = 2^s$ and taking $s$-th roots sends the subexponential factor $(2^{-O(\sqrt{s})})^{1/s} = 2^{-O(1/\sqrt{s})} \to 1$, establishing $\Qtilde(M_2) = 4$ and completing the proof of Theorem~\ref{thm:subrank-Mn}.
 
 \subsection*{Approximate conversions and border subrank}
 In 1979, Dario Bini found that allowing the entries of local linear maps to depend on a small parameter $\eps$, and computing the target tensor to arbitrary accuracy as $\eps \to 0$, can strictly reduce the number of multiplications needed for a fixed matrix size (even though the asymptotic exponent $\omega$ stays the same). Strassen's theory of \emph{degeneration}~\cite{Str87} formalizes this idea algebraically, provides a second route to $\Qtilde(M_2) = 4$, and explains why the number three sometimes appears alongside $M_2$ even though single-copy restriction stops at $Q(M_2) = 2$.
@@ -683,7 +683,7 @@ In his 1988 paper \emph{The asymptotic spectrum of tensors}~\cite{Str88}, Volker
 
 Fix a field $\F$ and an integer $k \ge 2$ of sites. We can run two $k$-site tensors side by side ($T \oplus S$), compose them in nested blocks ($T \otimes S$), and convert one into another via local linear maps ($A \ge B$). In algebraic terms, the collection $\Tcal_k$ of $k$-site tensors over $\F$ (identifying tensors that differ only by a change of basis or unused zero coordinates) forms a \textbf{preordered semiring} with addition $\oplus$, multiplication $\otimes$, unit $D_1$, and preorder $\ge$.
 
-Rather than asking whether a single copy of $A$ restricts to a single copy of $B$, Strassen asked when $A$ can build $B$ \emph{in bulk}, meaning that $s$ copies of $A$ restrict to $s$ copies of $B$ up to a subexponential parallel overhead $c_s$ whose per-copy cost $c_s^{1/s}$ tends to~$1$ as $s$ grows (Preliminaries, Section~4). Formally, we write $A \gtrsim B$ if there exists a sequence of positive integers $c_s$ with $\log_2 c_s = o(s)$ (for instance $c_s = s^5$ or $c_s = \lceil 2^{\sqrt{s}}\rceil$) such that
+Rather than asking whether a single copy of $A$ restricts to a single copy of $B$, Strassen asked when $A$ can build $B$ \emph{in bulk}, meaning that $s$ copies of $A$ restrict to $s$ copies of $B$ up to a subexponential parallel overhead $c_s$ whose per-copy cost $c_s^{1/s}$ tends to~$1$ as $s$ grows. Formally, we write $A \gtrsim B$ if there exists a sequence of positive integers $c_s$ with $\log_2 c_s = o(s)$---meaning $(\log_2 c_s)/s \to 0$ as $s \to \infty$ (for instance $c_s = s^5$ or $c_s = \lceil 2^{\sqrt{s}}\rceil$)---such that
 \[
   D_{c_s} \otimes A^{\otimes s} \;=\; \bigoplus_{j=1}^{c_s} A^{\otimes s} \;\ge\; B^{\otimes s} \qquad\text{for all } s \ge 1.
 \]
@@ -704,7 +704,7 @@ Any spectral point acts as a witness against impossible conversions: if $A \gtrs
 \[
   \Qtilde(T) \;\le\; F(T) \;\le\; \Rtilde(T).
 \]
-The collection of all spectral points is called Strassen's \textbf{asymptotic spectrum}, denoted $\Delta(\Tcal_k)$. Because each value $F(T)$ lies in the closed interval $[0, R(T)]$ and the four axioms cut out a closed subset of the product box $\prod_T [0, R(T)]$, endowing $\Delta(\Tcal_k)$ with the topology of pointwise convergence makes it a compact space, guaranteeing that continuous functions on it attain their maxima and minima.
+The collection of all spectral points is called Strassen's \textbf{asymptotic spectrum}, denoted $\Delta(\Tcal_k)$. Because each value $F(T)$ lies in the closed interval $[0, R(T)]$ and the four axioms cut out a closed subset of the product box $\prod_T [0, R(T)]$, endowing $\Delta(\Tcal_k)$ with the topology of pointwise convergence makes it a compact space (the infinite-dimensional counterpart of a closed bounded interval), guaranteeing that continuous functions on it attain their maxima and minima.
 
 Let us test these axioms on matrix rank first. For two-index matrices ($k = 2$), ordinary matrix rank satisfies all four axioms (direct sums add rank, Kronecker products multiply rank, local maps never increase rank, and $\rank(I_1) = 1$), and Gaussian elimination implies that matrix rank is the \emph{unique} point of $\Delta(\Tcal_2)$. For $k \ge 3$ sites, choosing any nontrivial bipartition $I \mid I^c$ of the sites and taking the matrix rank $r_I(T)$ of the resulting flattening again satisfies all four axioms---direct sums stack the flattened matrices block-diagonally ($r_I(T\oplus S) = r_I(T) + r_I(S)$), Kronecker products form the matrix Kronecker product ($r_I(T\otimes S) = r_I(T)\,r_I(S)$), local maps cannot raise matrix rank, and $r_I(D_1) = 1$---so every cut produces a spectral point.
 
@@ -758,7 +758,7 @@ On polynomials and formal power series with constant term~$1$, this pairwise-roo
 \[
   (f \star g)(z) \;:=\; \prod_{i, j} (1 - \alpha_i \beta_j z), \qquad\text{so that}\qquad P_{A \otimes B} \;=\; P_A \star P_B,
 \]
-distributing over polynomial multiplication via $f \star (g \cdot h) = (f \star g)\cdot(f \star h)$. Equipped with ordinary multiplication as its addition and the e\~ne product as its multiplication, the formal power series $1 + z\F[[z]]$ form a commutative ring; as Barsky, P\'erez-Marco, and Ramis showed in June 2026~\cite{BPR26}, this gives a direct, self-contained presentation of the classical \textbf{big Witt ring} (linked earlier to endomorphism rings by Almkvist~\cite{Alm73} and Grayson~\cite{Gra78}, and to finite-field zeta functions by Ramachandran~\cite{Ram15}; its prime-$p$ counterparts will reappear as Witt coordinates in Chapter~6).
+distributing over polynomial multiplication via $f \star (g \cdot h) = (f \star g)\cdot(f \star h)$. Equipped with ordinary multiplication as its addition and the e\~ne product as its multiplication, the ring $1 + z\F[[z]]$ of formal power series (infinite series $1 + a_1 z + a_2 z^2 + \cdots$ manipulated algebraically without requiring convergence) forms a commutative ring; as Barsky, P\'erez-Marco, and Ramis showed in June 2026~\cite{BPR26}, this gives a direct, self-contained presentation of the classical \textbf{big Witt ring} (linked earlier to endomorphism rings by Almkvist~\cite{Alm73} and Grayson~\cite{Gra78}, and to finite-field zeta functions by Ramachandran~\cite{Ram15}; its prime-$p$ counterparts will reappear as Witt coordinates in Chapter~6).
 
 Changing the allowed transformations changes which invariants survive. Two $2\times 2$ comparisons make this concrete:
 \begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=3pt]
@@ -780,14 +780,14 @@ Every one-site matrix cut---and every rational Witt-series construction of the k
 % Chapter 2
 \chapter{What does a wire cost?}
 \label{ch:euclidean}
-Every one-site matrix cut gives $M_2$ only the minimum value~$4$, matching $D_4$ and leaving $\omega \ge 2$ untouched. To move past matrix cuts, we need spectral points that detect finer multi-site structure. This chapter develops a geometric interpretation: taking the logarithm of a spectral point turns the price of a binary wire between two sites into a distance.
+Every one-site matrix cut assigns $2\times 2$ matrix multiplication $M_2$ only the minimum value~$4$, matching four independent scalar products $D_4$ and leaving the trivial exponent bound $\omega \ge 2$ untouched. To move past matrix cuts, we need spectral points that detect finer multi-site structure. This chapter develops a geometric interpretation: taking the logarithm of a spectral point turns the price of a binary wire between two sites into a distance.
 
 We begin with three sites, where distances on any triangle are realized over $\C$ by the quantum functionals of Christandl, Vrana, and Zuiddam. At four sites on a unit square, vertex weights and naive averages of cuts both fail, leading to Cauchy's mean width and the Euclidean tensor prices of~\cite{Euclid}. We then use those prices to reprove classical projection inequalities and to outline the 2026 bounds for matrix multiplication ($\omega = 9/4$), arithmetic circuits, sunflowers, and Fourier transforms.
 
 \section{From a wire to a distance}
 Under an ordinary matrix cut, a binary wire $E_{AB}(2)$ behaves in an all-or-nothing way: if both endpoints lie on the same side of the partition, the flattening has rank~$1$; as soon as the wire crosses the cut, its rank jumps to~$2$. We want instead a spectral measure whose cost varies smoothly with the geometry of the endpoints.
 
-Fix a finite set $S$ of at least two sites ($|S| \ge 2$), a spectral point $F \in \Delta(\Tcal_{|S|})$, and a positive scaling constant $c > 0$ (which chooses the unit of length; later we set $c$ so that a unit wire costs $1$~bit). For distinct sites $A, B \in S$, write $E_{AB}(q)$ for the tensor carrying a $q$-valued wire between $A$ and $B$ with trivial one-dimensional factors on all other sites in $S$, and measure prices in bits by setting
+Fix a finite set $S$ of at least two sites ($|S| \ge 2$), a spectral point $F \in \Delta(\Tcal_{|S|})$---recall from Section~1.5 that $F$ is a nonnegative rule turning $\oplus$ into $+$, $\otimes$ into $\times$, mapping $D_1$ to~$1$, and never increasing under local linear maps---and a positive scaling constant $c > 0$ (which chooses the unit of length; later we set $c$ so that a unit wire costs $1$~bit). For distinct sites $A, B \in S$, write $E_{AB}(q)$ for the tensor carrying a $q$-valued wire between $A$ and $B$ with trivial one-dimensional factors on all other sites in $S$, and measure prices in bits by setting
 \[
    H(T) \;=\; c\log_2 F(T), \qquad d(A,B) \;=\; H\bigl(E_{AB}(2)\bigr),
 \]
@@ -863,7 +863,7 @@ Up to normalization, these are simply our two-site wire $E_{AB}(2)$ and three-si
 In 1996, Bennett, Bernstein, Popescu, and Schumacher proved that two distant parties using local operations and classical communication can convert many copies of any bipartite pure state into Bell pairs (and back) at an asymptotic rate equal to its entanglement entropy, turning the Bell pair into a universal currency. Vrana and Christandl~\cite{VC16} extended this asymptotic conversion model to three or more parties who succeed with some positive probability; on any successful branch, each site applies a linear map to its own factor. We track only the asymptotic rate of attainable outputs, ignoring how small the success probability becomes, so no quantum gates or time evolution enter the algebra.
 \end{background}
 
-Over $\C$, Christandl, Vrana, and Zuiddam~\cite{CVZ17} extended the endpoint-weight rule to arbitrary tensors by replacing the rank of a flattening with the Shannon entropy of its singular values (Preliminaries, Section~2). Given a nonzero complex tensor $T$, first rescale it so that $\|T\|_F^2 = 1$. When we flatten $T$ across site~$j$, the squared singular values $p_i$ of the resulting matrix are nonnegative and sum to~$1$, so they form a probability distribution whose Shannon entropy (in bits) is
+Over $\C$, Christandl, Vrana, and Zuiddam~\cite{CVZ17} extended the endpoint-weight rule to arbitrary tensors by replacing the rank of a flattening with the Shannon entropy of its singular values. Given a nonzero complex tensor $T$, first rescale it so that its Frobenius (entrywise Euclidean) norm satisfies $\|T\|_F^2 = \sum |T_i|^2 = 1$. When we flatten $T$ across site~$j$ into a matrix $M$, the squared singular values $p_i$ of $M$ (the eigenvalues of $M^* M$) are nonnegative and sum to $\|M\|_F^2 = 1$, so they form a probability distribution whose Shannon entropy (in bits) is
 \[
   h_j \;=\; -\sum_{p_i > 0} p_i \log_2 p_i.
 \]
@@ -998,7 +998,7 @@ Over any field $\F$, one can assign prices to tensors whose factors are placed a
 every shared diagonal on a nonempty subset $I \subseteq S$ has price $H(D_I(q)) = W(I)\log_2 q$. Factors placed at the same point are grouped together, and trivial factors are added at unused sites; enlarging the ambient set $S$ leaves all prices unchanged. For every nonzero tensor $T$, the price $H(T; x)$ is invariant under Euclidean isometries, convex in the placement~$x$, and positively homogeneous of degree~$1$.
 \end{theorem}
 
-The compatibility clause (enlarging $S$ does not alter existing prices) is what makes Theorem~\ref{thm:euclid-price} flexible in practice. Whenever we construct a tensor, we are free to introduce temporary helper sites, pay for wires or shared diagonals connecting them, and discard the helper sites once they have been contracted away. Moving a $q$-valued index between two sites costs their distance times $\log_2 q$, while broadcasting a $q$-valued label to a whole subset $I$ of sites costs $W(I)\log_2 q$.
+The compatibility clause (enlarging $S$ does not alter existing prices) is what makes Theorem~\ref{thm:euclid-price} flexible in practice: scaling all coordinates by $t > 0$ scales the price by~$t$ (positive homogeneity), and averaging two placements cannot increase the price (convexity). Whenever we construct a tensor, we are free to introduce temporary helper sites, pay for wires or shared diagonals connecting them, and discard the helper sites once they have been contracted away. Moving a $q$-valued index between two sites costs their distance times $\log_2 q$, while broadcasting a $q$-valued label to a whole subset $I$ of sites costs $W(I)\log_2 q$.
 
 \subsection*{Subadditivity in positions and in tensors}
 Every nonzero tensor $T$ satisfies two distinct triangle inequalities under Theorem~\ref{thm:euclid-price}, corresponding to adding \emph{positions} or adding \emph{tensors}.
@@ -1017,7 +1017,7 @@ In one dimension, placing the sites of a subset $I$ at $1$ and all remaining sit
 For example, on three sites, adding the two indicator placements $x = (1,1,0)$ and $y = (1,0,1)$ gives $x + y = (2,1,1) = (1,0,0) + (1,1,1)$; since translating all sites by $(1,1,1)$ leaves $p_T$ unchanged,~\eqref{eq:pos-triangle} gives $\log_2 r_1(T) \le \log_2 r_{12}(T) + \log_2 r_{13}(T)$.
 
 \aside{Adding tensors while keeping the sites fixed.}
-Conversely, keep the site set $S$ fixed with $W = W(S) > 0$. Since the direct sum $\bigoplus_{j=1}^m T_j$ restricts to the ordinary sum $\sum_{j=1}^m T_j$ (by summing all branches at each site), additivity of $F_S$ gives $F_S(\sum_j T_j) \le \sum_j F_S(T_j)$. Taking logarithms yields the familiar log-sum-exp bound:
+Conversely, keep the site set $S$ fixed with $W = W(S) > 0$. Recalling from Chapter~1 that the direct sum $\bigoplus_{j=1}^m T_j$ restricts to the ordinary sum $\sum_{j=1}^m T_j$ (by summing all branches at each site) and that spectral points satisfy $F_S(T \oplus S) = F_S(T) + F_S(S)$, we get $F_S(\sum_j T_j) \le \sum_j F_S(T_j)$. Taking logarithms yields the familiar log-sum-exp bound:
 \begin{equation}\label{eq:sum-triangle}
   H\!\left(\sum_{j=1}^m T_j\right) \;\le\; W \log_2\!\left(\sum_{j=1}^m 2^{H(T_j)/W}\right) \;\le\; \max_{1\le j\le m} H(T_j) + W \log_2 m.
 \end{equation}
@@ -1042,7 +1042,7 @@ At $d = 64$, the price of $D_{64}$ is $9$, whereas the price of $U$ is at most $
 \section{Testing a distance with crossed wires}
 Why does Theorem~\ref{thm:euclid-price} single out Euclidean distance rather than some other norm on the plane? To test whether another metric could work, try the maximum norm $\|(a,b)\|_\infty = \max(|a|, |b|)$ on four terminals placed at the diamond vertices $V = \{N, E, S, W\}$, where $N = (0,1)$, $S = (0,-1)$, $E = (1,0)$, and $W = (-1,0)$. Run an $n$-valued wire from north to south and an independent $n$-valued wire from east to west. In the maximum norm each wire has length~$2$, so if compatible spectral prices $H_\infty$ existed for $\|\cdot\|_\infty$, the pair of crossed wires would have price $(2 + 2)\log_2 n = 4\log_2 n$. (The crossing at the origin is only on the drawing: the two wires share no labels and do not interact.)
 
-In 2026, a structural theorem called the \textbf{crossing decomposition}~\cite[Appendix B]{Anth26} (and its extensions~\cite{Kho26,Euclid}) showed that this crossed pair splits with much smaller diagonal-cut rank than $n^2$. As a single tensor, the pair of crossed $n$-valued wires has flattening rank $n^2$ across the diagonal cut $EN \mid WS$, because both wires cross that cut. Yet it can be written as a sum $T_+ + T_-$ of two four-site tensors whose diagonal-cut ranks are much smaller: $T_+$ has matrix rank at most $n^{\sqrt{2} + o(1)}$ across $EN \mid WS$, while $T_-$ satisfies the same rank bound across the mirror cut $WN \mid ES$. Taking that rank estimate as given, we can route $T_+$ through two auxiliary hub sites placed at the midpoints of segments $EN$ and $WS$ (Figure~\ref{fig:crossing}).
+In 2026, a structural theorem called the \textbf{crossing decomposition}~\cite[Appendix B]{Anth26} (and its extensions~\cite{Kho26,Euclid}) showed that this crossed pair splits with much smaller diagonal-cut rank than $n^2$. As a single tensor, the pair of crossed $n$-valued wires has flattening rank $n^2$ across the diagonal cut $EN \mid WS$, because both wires cross that cut. Yet it can be written as a sum $T_+ + T_-$ of two four-site tensors whose diagonal-cut ranks are much smaller: $T_+$ has matrix rank at most $n^{\sqrt{2} + o(1)}$ across $EN \mid WS$ (meaning the exponent approaches $\sqrt{2}$ as $n \to \infty$), while $T_-$ satisfies the same rank bound across the mirror cut $WN \mid ES$. Taking that rank estimate as given, we can route $T_+$ through two auxiliary hub sites placed at the midpoints of segments $EN$ and $WS$ (Figure~\ref{fig:crossing}).
 
 \begin{figure}[!htb]
 \centering
@@ -1089,7 +1089,7 @@ Now compare the total price in the two norms. In the maximum norm, each of the f
 \]
 Because $2 + \sqrt{2} \approx 3.414 < 4$, the right-hand side falls strictly behind as $n$ grows---a contradiction. In the Euclidean norm, by contrast, each outer arm has length $1/\sqrt{2}$ and the central wire has length $\sqrt{2}$, so the upper bound becomes $\bigl(4/\sqrt{2} + \sqrt{2}(\sqrt{2}+o(1))\bigr)\log_2 n + W(V)\log_2 2 = (2\sqrt{2} + 2 + o(1))\log_2 n + W(V)\log_2 2$ (with leading coefficient $2\sqrt{2}+2 \approx 4.828 > 4$). In fact,~\cite{Euclid} strengthens this test by varying the two wire capacities independently and shows that under its compatibility axioms, \emph{only} a norm induced by an inner product can survive.
 
-\Needspace{14\baselineskip}\section{Counting pixels with matrix rank}
+\Needspace{6\baselineskip}\section{Counting pixels with matrix rank}
 The placement triangle inequality~\eqref{eq:pos-triangle} also yields short proofs of three classical pre-2026 results in quantum information and combinatorics: a four-party rank inequality of Cadney, Huber, Linden, and Winter (2014), the Loomis--Whitney volume inequality (1949), and the Bollob\'as--Thomason Box Theorem (1995).
 
 Let $T \in V_A \otimes V_B \otimes V_C \otimes V_D$ be any nonzero four-site tensor over any field $\F$. Write $r_A$ for the matrix rank obtained by grouping $A$ as rows against $(B,C,D)$ as columns, and write $r_{AB}, r_{AC}, r_{AD}$ for the ranks of the three balanced two-versus-two flattenings.
@@ -1178,8 +1178,8 @@ Here $p(\mathbf{1}) = \log_2 |E|$ because placing all $d$ coordinates at~$1$ and
 
 On our four-voxel sculpture ($|E| = 4$, each $2$D shadow of size~$3$, and each $1$D shadow of size~$2$), the symmetric cube with side lengths $b_1 = b_2 = b_3 = 4^{1/3} \approx 1.587$ already fits inside every view: its edges satisfy $1.587 \le 2$ and its faces satisfy $4^{2/3} \approx 2.52 \le 3$. As a general corollary, whenever a collection of coordinate subsets $S$ covers each coordinate $i \in [d]$ exactly $k$ times, multiplying the box inequalities over the collection recovers the uniform-cover inequality $|E|^k \le \prod_S |\pi_S E|$.
 
-\Needspace{9\baselineskip}\section{Returning to matrix multiplication}
-On any Euclidean triangle of perimeter $P > 0$, the three pairwise wires of $M_n$ cost $P\log_2 n$ while a three-way shared diagonal $D_r$ costs $(P/2)\log_2 r$, so $D_r \ge M_n$ still gives only $r \ge n^2$ regardless of the triangle's shape. What, then, did constructing Euclidean prices in Theorem~\ref{thm:euclid-price} accomplish?
+\Needspace{6\baselineskip}\section{Returning to matrix multiplication}
+Recall from Chapter~1 that $M_n$ is the product of three $n$-valued wires on the edges of a triangle, while $D_r$ is an $r$-valued label shared by all three corners. On any Euclidean triangle of perimeter $P > 0$, the three pairwise wires of $M_n$ cost $P\log_2 n$ while $D_r$ costs half the perimeter, $(P/2)\log_2 r$, so $D_r \ge M_n$ still gives only $r \ge n^2$ regardless of the triangle's shape. What, then, did constructing Euclidean prices in Theorem~\ref{thm:euclid-price} accomplish?
 
 Three things. First, on four or more sites, Euclidean mean width already surpasses matrix cuts, driving all four applications in Section~2.8 (arithmetic circuits, $\VP \neq \VNP$, sunflowers, and Fourier transforms). Second, the crossed-wire test of Section~2.5 pinned down why Euclidean norms survive where non-Euclidean norms fail. Third, Chapter~3's self-referential proof of existence for Euclidean space supplies the exact method that~\cite{MM94} adapts to a non-Euclidean metric to move past $\omega = 2$.
 
@@ -1217,13 +1217,13 @@ Under this bound, the limiting build cost of $M_2$ is $\Rtilde(M_2) = 2^{9/4} \a
 Once Theorem~\ref{thm:euclid-price} is in hand, the same Euclidean pricing mechanism reaches four other problems in algorithms and combinatorics. In each case, we record the pre-2026 state of the art before summarizing the new geometric step.
 
 \aside{Paths, grids, and $\VP$ versus $\VNP$.}
-In 1979 Leslie Valiant introduced the algebraic complexity classes $\VP$ (polynomial families computable by polynomial-size arithmetic circuits, of which the matrix determinant is the standard example) and $\VNP$ (sums of such polynomials over exponentially many labelings, exemplified by the matrix permanent) as an algebraic counterpart to $\mathrm{P}$ versus $\mathrm{NP}$; separating $\VP$ from $\VNP$ remained open before 2026.
+In 1979 Leslie Valiant introduced the algebraic complexity classes $\VP$ (polynomial families computable by polynomial-size arithmetic circuits---acyclic networks of $+, -, \times$ gates---of which the matrix determinant is the standard example) and $\VNP$ (sums of such polynomials over exponentially many labelings, exemplified by the matrix permanent) as an algebraic counterpart to $\mathrm{P}$ versus $\mathrm{NP}$; separating $\VP$ from $\VNP$ remained open before 2026.
 
 A family of graph polynomials connects matrix multiplication to general circuits. On a triangle with $q$-valued labels on the three edges, multiplying three vertex arrays and summing over the shared edge labels gives $\tr(XYZ)$, the matrix-multiplication polynomial $M_q$. On a three-vertex path $1$--$2$--$3$, the same construction gives the bilinear form $\sum_{j,k=1}^q x_j A_{jk} y_k$, and on an $n$-vertex path it gives the iterated matrix-vector product $x A_1 \cdots A_{n-2} y$. In general, for any graph $G = (V, E)$ and alphabet size $q$, attach a variable array $X_v$ to each vertex $v$, indexed by the labels of the edges incident to $v$, and form the partition polynomial
 \[
   Z_{G, q} \;:=\; \sum_{\ell\colon E(G)\to [q]} \prod_{v \in V} X_v\bigl(\ell|_{E(v)}\bigr),
 \]
-where $\ell|_{E(v)}$ records the labels on the edges incident to vertex~$v$. Its coefficient tensor is a product of $q$-valued wires along the edges of $G$. On a path, any cut breaks only a single edge, so an ordinary arithmetic circuit evaluates $Z_{G,n}$ in $O(n^3)$ operations by sweeping a vector from left to right, whereas an arithmetic \emph{formula} (a tree with no gate reuse) must recompute shared subexpressions; the path lower bound in~\cite{Grid} shows that formulas require $n^{\Omega(\log\log n)}$ gates.
+where $\ell|_{E(v)}$ records the labels on the edges incident to vertex~$v$. Its coefficient tensor is a product of $q$-valued wires along the edges of $G$. On a path, any cut breaks only a single edge, so an ordinary arithmetic circuit evaluates $Z_{G,n}$ in $O(n^3)$ operations by sweeping a vector from left to right, whereas an arithmetic \emph{formula} (a tree with no gate reuse) must recompute shared subexpressions; the path lower bound in~\cite{Grid} shows that formulas require $n^{\Omega(\log\log n)}$ gates (where $\Omega(\cdot)$ denotes a lower bound up to a positive constant factor).
 
 On an $n\times n$ grid with $q = n$, by contrast, every balanced cut crosses at least $n$ edges, and even general arithmetic circuits with unlimited gate reuse require $n^{\Omega((\log n)^{1/12})}$ gates over every field~\cite[Theorem 1.1]{Grid}. The step from the grid drawing to the circuit lower bound is a structural lemma decomposing any small circuit into a sum of low-price tensors bounded via~\eqref{eq:sum-triangle}. Because each fixed edge labeling is evaluated in polynomial time, summing over labelings places $Z_{G,n}$ in $\VNP$, whereas the superpolynomial lower bound excludes it from $\VP$.
 
@@ -1257,7 +1257,7 @@ Consider a linear circuit (one in which each gate forms a linear combination of 
 \]
 where $T$ denotes the batch of $J$ transforms. A companion bound holds for polynomial multiplication in arithmetic circuits, since convolution is bilinear.
 
-\Needspace{9\baselineskip}\aside{What distinguishes the Fourier matrix from a permutation?}
+\Needspace{6\baselineskip}\aside{What distinguishes the Fourier matrix from a permutation?}
 To see the geometry behind the square root of $\log N$, place any $N\times N$ matrix $M$ on the four corners of a rectangle of width~$1$ and height~$L$ by copying the row index~$i$ to both left corners and the column index~$j$ to both right corners (Figure~\ref{fig:rectangle}), forming the four-site tensor
 \[
   T_M \;=\; \sum_{i,j} M_{ij}\, e_i^{\mathrm{TL}} \otimes e_i^{\mathrm{BL}} \otimes e_j^{\mathrm{TR}} \otimes e_j^{\mathrm{BR}}.
@@ -1265,7 +1265,7 @@ To see the geometry behind the square root of $\log N$, place any $N\times N$ ma
 For a permutation matrix, $i$ and $j$ determine each other, so all four corners share a single $N$-valued label at price $(1 + L)\log_2 N$. For any matrix $M$, we can instead place an auxiliary hub at the center~$O$ and take the product of two three-site shared labels $D_{\{\mathrm{TL},\mathrm{BL},O\}}(N) \otimes D_{\{\mathrm{TR},\mathrm{BR},O\}}(N)$---paying the sum of the two shaded triangle half-perimeters, $(L + \sqrt{1+L^2})\log_2 N$---then apply the free local functional $e_i \otimes e_j \mapsto M_{ij}$ at~$O$ to recover $T_M$. Theorem~2.2 of~\cite{FFT} proves that for the Fourier matrix, this two-triangle upper bound is tight.
 
 \begin{figure}[!htb]\centering
-\begin{tikzpicture}[font=\small,line width=1.05pt]
+\begin{tikzpicture}[font=\small,line width=1.05pt,scale=0.88]
 \draw[slate,thin] (0,0) rectangle (5,2);
 \draw[tealink,fill=tealink!10] (0,0)--(2.5,1)--(0,2)--cycle;
 \draw[rust,fill=rust!10] (5,0)--(2.5,1)--(5,2)--cycle;
@@ -1280,28 +1280,28 @@ For a permutation matrix, $i$ and $j$ determine each other, so all four corners 
 \label{fig:rectangle}
 \end{figure}
 
-\lens{Signal processing}{If you inject a unit impulse into channel~$j$, a permutation sends it to a single output, whereas a Fourier matrix spreads it across every frequency with a predictable phase. Fan-out alone is not what makes the Fourier transform expensive, since broadcasting the sum of all inputs to every output is cheap. Any true lower bound must detect how the phase varies jointly with \emph{both} indices.}
+\lens{Signal processing}{A permutation sends a unit impulse in channel~$j$ to one output, whereas a Fourier matrix spreads it across every frequency with varying phase. Fan-out alone is cheap (broadcasting the sum of all inputs takes linear size); any lower bound must detect how phase varies jointly with \emph{both} indices.}
 
-For small $L$, the price gap between the Fourier matrix and a permutation is $(\sqrt{1+L^2}-1)\log_2 N \approx \frac{1}{2}L^2\log_2 N$, which reaches constant order precisely when $L$ is of order $1/\sqrt{\log_2 N}$. To convert that geometric gap into a gate count,~\cite{FFT} pairs two copies of the circuit's inputs and outputs to expose the four-corner Fourier tensor $T_M$, showing that the lower bound survives a small rank loss.
+For small $L$, the gap $(\sqrt{1+L^2}-1)\log_2 N \approx \frac{1}{2}L^2\log_2 N$ reaches constant order when $L$ is of order $1/\sqrt{\log_2 N}$. Pairing two copies of the circuit's inputs and outputs exposes the four-corner Fourier tensor $T_M$, showing that this lower bound survives a small rank loss~\cite{FFT}.
 
-Every internal wire carries a single scalar linear form in the inputs, so cutting one gate removes a rank-one contribution from the circuit's matrix. Tracking signals through $d$ consecutive steps of a small linear circuit, subtracting one rank-one correction per internal gate severs every information path of length~$d$, leaving a residual transform in which each output depends on at most $2^{d-1}$ inputs. Once $d$ is chosen around $\sqrt{\log_2 N}$, a transform with such sparse dependencies cannot match the Fourier tensor's price gap, forcing the stated gate count even in circuits that allow feedback~\cite[Theorem 1.2]{FFT}.
+Each internal wire carries one scalar linear form in the inputs, so cutting a gate removes a rank-one piece from the circuit's matrix. Over $d$ consecutive steps, subtracting one rank-one correction per internal gate severs every length-$d$ path, leaving each output dependent on at most $2^{d-1}$ inputs. At $d \approx \sqrt{\log_2 N}$, such sparse transforms cannot match $T_M$'s price gap, forcing the stated gate count even with feedback~\cite[Theorem 1.2]{FFT}.
 
-\lens{Circuit depth}{Tracing a single output backward through $d$ levels of two-input gates shows that at most $2^d$ inputs can reach it, giving a depth bound for a dense Fourier row. Because many outputs may share the same intermediate gates, however, multiplying that depth by $N$ would be invalid; the paired-list argument is what properly accounts for gate reuse.}
+\lens{Circuit depth}{Tracing one output backward through $d$ levels of two-input gates shows that at most $2^d$ inputs can reach it, giving a depth bound. Because outputs share intermediate gates, multiplying by $N$ fails; the paired-list argument accounts for gate reuse.}
 
-On the algorithmic side, the matching $N(\log N)^{1/2+\eps}$ upper bound begins with Walsh--Hadamard transforms, approximating the transform on almost all frequencies by a low-degree polynomial and repairing the few exceptional frequencies directly.
+For the matching $N(\log N)^{1/2+\eps}$ upper bound,~\cite{FFT} starts from Walsh--Hadamard transforms, approximates almost all frequencies by a low-degree polynomial, and repairs the few exceptional frequencies directly.
 
 \aside{What if moving data takes time?}
-Anyone who has tuned array code in Python or C knows the frustration: two loop nests doing the same floating-point arithmetic can run at wildly different speeds depending on tiling and memory layout, because transposing a large matrix changes no numbers yet scatters neighboring entries across distant cache lines. A simple theoretical model places the data on a Turing tape partitioned into $N$-cell blocks: in $N$ steps, a tape head can visit only its starting block and its immediate neighbors, so the geometry of block visits limits how quickly digits can be rearranged~\cite{IntMult}.
+In array code, two loop nests doing the same arithmetic can run at very different speeds depending on tiling and memory layout, because transposing a large matrix changes no numbers yet scatters neighboring entries across distant cache lines. A theoretical model places the data on a Turing tape partitioned into $N$-cell blocks: in $N$ steps, a tape head can visit only its starting block and its immediate neighbors, so the geometry of block visits limits how quickly digits can be rearranged~\cite{IntMult}.
 
-Before 2026, Sch\"onhage and Strassen (1971) showed how to multiply two $n$-bit integers in $O(n\log n\log\log n)$ bit operations, and Harvey and van der Hoeven~\cite{HvH21} achieved the long-conjectured $O(n\log n)$ bound. On a multitape Turing machine,~\cite{IntMult} breaks below $\log n$, achieving $n(1+\log n)^{1/2+o(1)}$ time and linear space. Its matching $\Omega(n\sqrt{\log n})$ lower bound is conditional on the variable-count Weak Exponential Time Hypothesis, which states that 3-SAT (testing whether a Boolean formula of three-literal OR clauses on $v$ variables has a satisfying assignment) admits no deterministic algorithm running in time $2^{O(v^{1-\delta})}\poly(\text{input size})$ for any fixed $\delta > 0$.
+Before 2026, Sch\"onhage and Strassen (1971) showed how to multiply two $n$-bit integers in $O(n\log n\log\log n)$ bit operations, and Harvey and van der Hoeven~\cite{HvH21} achieved the long-conjectured $O(n\log n)$ bound. On a multitape Turing machine,~\cite{IntMult} breaks below $\log n$, achieving $n(1+\log n)^{1/2+o(1)}$ time and linear space. Its matching $\Omega(n\sqrt{\log n})$ lower bound assumes the variable-count Weak Exponential Time Hypothesis: 3-SAT (testing whether a Boolean formula of three-literal OR clauses on $v$ variables has a satisfying assignment) admits no deterministic algorithm in time $2^{O(v^{1-\delta})}\poly(\text{input size})$ for any fixed $\delta > 0$.
 
-Throughout this chapter we treated Theorem~\ref{thm:euclid-price} as a given. In Chapter~3 we see how~\cite{Euclid} proves that Euclidean spectral prices actually exist in arbitrarily high dimensions.
+Throughout this chapter we assumed Theorem~\ref{thm:euclid-price}; Chapter~3 proves that these Euclidean spectral prices exist in arbitrarily high dimensions.
 \FloatBarrier
 
 % Chapter 3
 \chapter{Checking a computation against itself}
 \label{ch:diagonal}
-The existence proof for Theorem~\ref{thm:euclid-price} in~\cite{Euclid} does not construct Euclidean spectral prices directly by algebra or convex geometry; instead, it borrows a diagonalization argument from theoretical computer science. Suppose, for contradiction, that there is a finite ceiling~$k$ on the dimension of any Euclidean space of tensor prices. The proof shows that such a ceiling would let us compress every programmable tensor network into a shorter executable plan, and then builds one self-referential program that checks a record of its own compressed version, forcing a contradiction.
+The existence proof for Chapter~2's Euclidean spectral prices $H(T; x) = W(S)\log_2 F_S(T)$ (Theorem~\ref{thm:euclid-price}) in~\cite{Euclid} does not construct them directly by algebra or convex geometry; instead, it borrows a diagonalization argument from theoretical computer science. Suppose, for contradiction, that there is a finite ceiling~$k$ on the dimension of any Euclidean space of tensor prices. The proof shows that such a ceiling would let us compress every programmable tensor network into a shorter executable plan, and then builds one self-referential program that checks a record of its own compressed version, forcing a contradiction.
 
 Four classical tools from logic and algorithms supply the framework:
 \begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=3pt]
@@ -1315,7 +1315,7 @@ In~\cite{Euclid}, these four pre-2026 ingredients are combined with Strassen's d
 \section{Start with the contradiction}
 It is easiest to understand the proof by looking at its final line first. To avoid circularity,~\cite{Euclid} builds orthogonal spectral directions by \emph{induction on the dimension~$k$}: at $k = 1$, a single matrix cut realizes a two-point ($1$-dimensional) segment $\{0, 1\}$, and each step of the induction adds one more orthogonal coordinate direction to a $k$-dimensional cube of wires (a full Euclidean price on arbitrary finite point sets is extracted at the end by random Gaussian projections). Suppose $k$-dimensional cube prices $H$ already exist, and suppose for contradiction that no $(k+1)$-st orthogonal direction exists.
 
-Now consider a programmable tensor network controlled by a program string~$u$, producing an output tensor $Z(u)$, together with an acceleration procedure (derived from the absence of a $(k+1)$-st direction) that converts any permitted controller~$u$ into a shorter executable plan producing a tensor $F(u)$. (Throughout this chapter, $F$ denotes the accelerated computation, while we write $\phi$ for spectral points.) Let $I$ be the tensor consisting of $E$ parallel binary wires of length~$2$ between opposite terminals, so that its price is $H(I) = 2E$; here $E$ grows exponentially with a log-scale parameter~$h$ (concretely $E = 2^{h + o(h)}$).
+Now consider a programmable tensor network controlled by a program string~$u$, producing an output tensor $Z(u)$, together with an acceleration procedure (derived from the absence of a $(k+1)$-st direction) that converts any permitted controller~$u$ into a shorter executable plan producing a tensor $F(u)$. (Throughout this chapter, $F$ denotes the accelerated computation, while we write $\phi$ for spectral points.) Let $I$ be the tensor consisting of $E$ parallel binary wires of length~$2$ between opposite terminals; because tensor products add logarithmic prices and each binary wire of length~$2$ costs $2$~bits, its price is $H(I) = 2E$, where $E$ grows exponentially with a log-scale parameter~$h$ (concretely $E = 2^{h + o(h)}$).
 
 Suppose we establish two statements at the same time:
 \begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=3pt]
@@ -1329,7 +1329,7 @@ Putting the two statements together yields an impossibility:
 Assuming no $(k+1)$-st direction exists supplies the uniform saving $H(Z(u) - F(u)) < 2E$. To build the special controller with $Z(u) = I + F(u)$, we need a verification circuit that checks an execution transcript of $F(u)$, fits inside the saved budget, and counts every valid execution \emph{exactly once}.
 
 \section{Why witness counts must be unique}
-To turn a Boolean computation into a tensor, represent each gate as a small array of $0$s and $1$s. For example, an AND gate is the three-index tensor $A_{xyz}$ that equals~$1$ when $z = x \land y$ and~$0$ otherwise, while copying a bit to two destinations uses the three-index diagonal $D_2$. Joining two gates along a shared wire means multiplying their arrays and summing over the value of the shared bit, an operation called a \textbf{contraction}. For instance, feeding the output wire $w$ of an AND gate $A_{xyw}$ into a NOT gate $N_{wz}$ (equal to~$1$ when $z = 1 - w$) contracts to $\sum_{w \in \{0,1\}} A_{xyw} N_{wz}$, which equals~$1$ precisely when $z = \neg(x \land y)$ (a NAND gate).
+To turn a Boolean computation into a tensor, represent each gate as a small array of $0$s and $1$s. For example, an AND gate is the three-index tensor $A_{xyz}$ that equals~$1$ when $z = x \land y$ and~$0$ otherwise, while copying a bit to two destinations uses the three-index diagonal $D_2 = e_0^{\otimes 3} + e_1^{\otimes 3}$ (equal to~$1$ only when all three incident wires carry the same bit). Joining two gates along a shared wire means multiplying their arrays and summing over the value of the shared bit, an operation called a \textbf{contraction}. For instance, feeding the output wire $w$ of an AND gate $A_{xyw}$ into a NOT gate $N_{wz}$ (equal to~$1$ when $z = 1 - w$) contracts to $\sum_{w \in \{0,1\}} A_{xyw} N_{wz}$, which equals~$1$ precisely when $z = \neg(x \land y)$ (a NAND gate).
 
 In a general programmable network, let $x$ denote the public boundary variables (the open indices of the tensor), $g$ the guessed nondeterministic bits, and $w$ the internal helper wires. Summing over guessed bits $g$ allows a compact network to represent exponentially large sums of tensors, while attaching a sign $\sigma(x, g, w) \in \{+1, -1\}$ to each computation branch allows subtractions and cancellations. If each local constraint $C_j(x, g, w) \in \{0,1\}$ checks a single gate or acceptance condition, then contracting all internal wires evaluates the signed sum
 \begin{equation}\label{eq:program-tensor}
@@ -1466,7 +1466,7 @@ uniformly over all permitted controllers~$u$, and the plan---including the check
 \end{lemma}
 
 \aside{How a geometric exclusion becomes an algebraic substitution.}
-The algebraic step relies directly on Strassen's duality from Chapter~1. Suppose every spectral point $\phi \in \Delta$ satisfies
+The algebraic step relies directly on Strassen's spectral duality (Theorem~\ref{thm:strassen-duality} in Chapter~1): an asymptotic restriction $A \gtrsim B$ (subexponentially many copies of $A^{\otimes s}$ restricting to $B^{\otimes s}$) holds if and only if $\phi(A) \ge \phi(B)$ for every spectral point $\phi \in \Delta$. Suppose every spectral point $\phi \in \Delta$ satisfies
 \[
   \phi(X) \;\le\; \max_{1 \le j \le t} \phi(Y_j),
 \]
@@ -1482,7 +1482,7 @@ Replacing long wires by shorter routed pieces can still increase the number of w
 A second issue is routing data by address between clusters: much as GPS locates a receiver in three dimensions from its distances to known satellites, distances to the endpoints of $k$ auxiliary wire pairs assign coordinates in $\R^k$, and the assumed absence of a $(k+1)$-st direction prevents any hidden transverse cluster from escaping those coordinate tests. Assembling these local substitutions into a single uniform saving whose plan is short enough to verify is the main geometric argument of~\cite{Euclid}.
 
 \section{The controller reads its own description}
-We can now close the loop. Fix the acceleration procedure \emph{before} choosing the controller~$u$, and place a copy of the controller's own instructions on a read-only track. Two stages turn $Z(u)$ into an executable witness: the acceleration step produces a compressed tensor $\widehat{Z}(u)$ with $H(Z(u) - \widehat{Z}(u)) < 2E$, and a \emph{repacking} step encodes $\widehat{Z}(u)$ into a concrete executable plan $F(u)$. Over a finite field $F(u) = \widehat{Z}(u)$ exactly, so separating these two arrows looks redundant here; we draw both because in Chapter~4 repacking over the integers introduces rounding and modular errors.
+We can now close the loop. Fix the acceleration procedure \emph{before} choosing the controller~$u$, and place a copy of the controller's own instructions on a read-only track. Two stages turn $Z(u)$ into an executable witness: the acceleration step produces a compressed tensor $\widehat{Z}(u)$ with $H(Z(u) - \widehat{Z}(u)) < 2E$, and a \emph{repacking} step encodes $\widehat{Z}(u)$ into a concrete executable plan $F(u)$. Over a finite field $\F_q$ (where arithmetic is exact with no rounding), $F(u) = \widehat{Z}(u)$ holds exactly, so separating these two arrows looks redundant here; we draw both because in Chapter~4 repacking over the integers introduces rounding and modular errors.
 
 Without ever invoking itself recursively, the controller reads its own description from the track, computes the description of $F(u)$, and runs the parsimonious verifier of Section~3.3 on a proposed transcript of $F(u)$. This self-application is the diagonal mechanism of Figure~\ref{fig:diagonal-loop}, a finitary cousin of Kleene's recursion theorem in which the nearly linear size of the verifier matters just as much as self-reference.
 
@@ -1524,7 +1524,7 @@ Begin with the diagonal matrix $4I_2$. If we change the upper-right entry from $
 \[
   \begin{pmatrix} m & 1 \\ m^2 & m \end{pmatrix} \;=\; \begin{pmatrix} 1 \\ m \end{pmatrix} \begin{pmatrix} m & 1 \end{pmatrix},
 \]
-where the right-hand side is a rank-one outer product.
+where the right-hand side is a rank-one outer product $uv^\top$ (whose $(i,j)$ entry is $u_i v_j$).
 
 Now take $n$ coordinates and set $m = 2n$. How far can the rank of $m I_n$ fall if we are allowed to add both an arbitrary integer multiple of $m^2$ and a small integer error of magnitude at most~$1$ to every entry? Either perturbation on its own is harmless: adding only a multiple of $m^2$ leaves $A/m$ congruent to $I_n$ modulo~$m$ (so its determinant is congruent to $1 \pmod m$ and cannot vanish), while adding only entries of size at most~$1$ preserves strict diagonal dominance. Either condition alone certifies full rank~$n$. Together, however, they can halve the rank, and---as the next proposition shows---they can do no worse than halve it.
 
@@ -1550,7 +1550,7 @@ When $n \ge 2$ we have $m = 2n \ge 4 > e$, so $e\,m^n < m^{n+1}$. Comparing the 
 \lab{\textbf{Perturb}\quad In \texttt{lab.html}, toggle the $+1$ error and the $+m^2$ error separately, then switch both on together to see the determinant drop to zero.}
 
 \subsection*{Keeping track of denominators}
-If we divide the relation $A = m I_n + m^2 K + E$ by $m$ and rearrange, it becomes $I_n = Z + G + L$, where $Z = A/m$ has denominator~$m$, $G = -mK$ is divisible by~$m$, and $L = -E/m$ is small. In general, the denominator precision and the divisibility modulus need not match. Suppose $I_n = Z + G + L$, where $Z$ has entries in $2^{-b}\Z$, $G$ has entries in $2^q\Z$, and $\|L\|_F \le \eps\sqrt{n}$, for integers $b \ge 0$, $q \ge 1$, and $0 \le \eps < 1$.
+If we divide the relation $A = m I_n + m^2 K + E$ by $m$ and rearrange, it becomes $I_n = Z + G + L$, where $Z = A/m$ has denominator~$m$, $G = -mK$ is divisible by~$m$, and $L = -E/m$ is small. In general, the denominator precision and the divisibility modulus need not match. Suppose $I_n = Z + G + L$, where $Z$ has entries in $2^{-b}\Z$, $G$ has entries in $2^q\Z$, and the entrywise Euclidean (Frobenius) norm satisfies $\|L\|_F = (\sum_{i,j} L_{ij}^2)^{1/2} \le \eps\sqrt{n}$ (relative error $\eps$, since $\|I_n\|_F = \sqrt{n}$), for integers $b \ge 0$, $q \ge 1$, and $0 \le \eps < 1$.
 
 Let $r = \rank Z$ and $s = \rank(I_n - L)$. On the kernel of $I_n - L$, the matrix $L$ acts as the identity, so every orthonormal basis vector $u_j$ of that kernel satisfies $\|L u_j\|_2 = 1$; since $\|L\|_F^2 = \sum_j \|L u_j\|_2^2$ in any orthonormal basis,
 \[
@@ -1562,7 +1562,7 @@ so $s \ge (1 - \eps^2)n > 0$. We want to prove~\cite[Theorem 2.1]{ATG}:
 \end{equation}
 If $r \ge s$, then~\eqref{eq:two-error-rank} holds automatically because the fraction on the right is at most~$1$; assume therefore that $r < s$. Choose a nonsingular $s\times s$ submatrix $M$ of $I_n - L = Z + G$ and let $D = |\det M|$. Expanding $\det M$ across its $s$ rows as before, each nonzero term picks at most $r$ rows from $Z$ (contributing a denominator of at most $2^{br}$) and at least $s - r > 0$ rows from $G$ (each divisible by $2^q$). Multiplying $D$ by $2^{br}$ therefore clears every denominator and leaves a positive integer divisible by $2^{q(s-r)}$, so $D \ge 2^{q(s-r) - br}$.
 
-On the other hand, writing $I_M - L_M$ for the corresponding submatrices of $I_n$ and $L$, the triangle inequality gives $\|M\|_F \le \sqrt{s} + \eps\sqrt{n}$. Letting $\sigma_1, \dots, \sigma_s$ denote the singular values of $M$ (so $\sum_{i=1}^s \sigma_i^2 = \|M\|_F^2$), the arithmetic--geometric mean inequality yields
+On the other hand, writing $I_M - L_M$ for the corresponding submatrices of $I_n$ and $L$, the triangle inequality gives $\|M\|_F \le \sqrt{s} + \eps\sqrt{n}$. Letting $\sigma_1, \dots, \sigma_s$ denote the singular values of $M$ (which satisfy $\prod_{i=1}^s \sigma_i = |\det M|$ and $\sum_{i=1}^s \sigma_i^2 = \|M\|_F^2$), the arithmetic--geometric mean inequality $(\prod x_i)^{1/s} \le \frac{1}{s}\sum x_i$ applied to $x_i = \sigma_i^2$ yields
 \[
   D \;=\; \prod_{i=1}^s \sigma_i
   \;\le\; \left(\frac{1}{s}\sum_{i=1}^s \sigma_i^2\right)^{\!s/2}
@@ -1588,7 +1588,7 @@ For dyadic rational tensors $A$ and $B$ placed on the same finite set of at leas
 \end{definition}
 Quantifying $C$ \emph{before} $c$ is essential: we may choose the error decay rate $c$ arbitrarily large relative to the fixed denominator growth rate~$C$, driving the ratio $\beta = C/(C+c)$ in Theorem~\ref{thm:two-error} as close to~$0$ as we please.
 
-Consider a product of shared labels $Y = \bigotimes_\nu D_{P_\nu}(q_\nu)$ supported on subsets $P_\nu$ of a finite set $S \subset \R^k$ (for instance, two crossed wires on a square or the three wires of $M_n$), and write $w(Y) = \sum_\nu W(P_\nu)\log_2 q_\nu$ for its geometric target price. Because Theorem~\ref{thm:euclid-price} does not claim Euclidean prices are unique, we remove dependence on any single choice of functional by writing $\Pcal_k(Z)$ for the supremum of $H(Z)$ over all compatible real or complex spectral prices realizing Euclidean distances on $\R^k$; any uniform routing upper bound (such as routing through hubs) still bounds $\Pcal_k$ from above. The main point of~\cite{ATG} is that modular comparison enforces Euclidean lower bounds: matching $Y$ up to decaying $2$-adic and real errors forces $\Pcal_k(Z) \ge w(Y)$. Its simplest special case is a pure entrywise congruence test.
+Consider a product of shared labels $Y = \bigotimes_\nu D_{P_\nu}(q_\nu)$ supported on subsets $P_\nu$ of a finite set $S \subset \R^k$ (recalling from Chapter~2 that $D_{P_\nu}(q_\nu)$ shares a $q_\nu$-valued label across $P_\nu$ at Euclidean price $W(P_\nu)\log_2 q_\nu$ determined by its mean width $W(P_\nu)$, as for two crossed wires on a square or the three wires of $M_n$), and write $w(Y) = \sum_\nu W(P_\nu)\log_2 q_\nu$ for its geometric target price. Because Theorem~\ref{thm:euclid-price} does not claim Euclidean prices are unique, we remove dependence on any single choice of functional by writing $\Pcal_k(Z)$ for the supremum of $H(Z)$ over all compatible real or complex spectral prices realizing Euclidean distances on $\R^k$; any uniform routing upper bound (such as routing through hubs) still bounds $\Pcal_k$ from above. The main point of~\cite{ATG} is that modular comparison enforces Euclidean lower bounds: matching $Y$ up to decaying $2$-adic and real errors forces $\Pcal_k(Z) \ge w(Y)$. Its simplest special case is a pure entrywise congruence test.
 
 \begin{corollary}[Integral congruence~\cite{ATG}]\label{cor:congruence}
 If $Z$ is an \emph{integral} tensor agreeing entrywise modulo~$2$ with a shared-label product $Y$, then $\Pcal_k(Z) \ge w(Y)$.
@@ -1630,9 +1630,9 @@ Let us ask the same question modulo a power of~$2$. For any integer $n \ge 1$ an
 \end{equation}
 \emph{coefficientwise}. Modulo~$2$, the problem is trivial: a single square suffices because $(\sum_{i,j} x_i y_j)^2 \equiv \sum_{i,j} x_i^2 y_j^2 \pmod 2$. Modulo~$4$, a simple bitwise XOR coloring gives $r_4(n) = n$ whenever $n$ is a power of two. Yet raising the modulus by a single bit---from $4$ to~$8$---jumps the exponent from $1$ to $\sqrt{2}$. Combining Corollary~\ref{cor:congruence}~\cite{ATG} with the integral crossing decomposition~\cite{Kho26} (see also~\cite{Sra26} for sums of squares over fields) gives the 2026 estimate
 \[
-  r_8(n) \;=\; n^{\sqrt{2} + o(1)}.
+  r_8(n) \;=\; n^{\sqrt{2} + o(1)},
 \]
-The reason for this jump shows up once we unfold the identity onto the four corners of a square.
+meaning the exponent approaches $\sqrt{2}$ as $n \to \infty$. The reason for this jump shows up once we unfold the identity onto the four corners of a square.
 
 \aside{Why modulo~$4$ still needs only $n$ squares.}
 When $n = 2^d$, color each entry $(i, j)$ of the $n\times n$ grid by the bitwise XOR $c = \operatorname{xor}(i, j)$ of its $d$-bit indices, and assign one bilinear square to each color:
@@ -1651,7 +1651,7 @@ Now let $Q$ and $P$ denote the left- and right-hand sides of~\eqref{eq:sos-mod} 
 \]
 and set $T_{ijkl} := \delta_{ik}\delta_{jl}$ (for $Q$) and $Z_{ijkl} := \frac{1}{2}(U_{ijkl} + V_{ijkl})$ (for $P$). Because $x_i x_k y_j y_l$ is unchanged when we swap $i \leftrightarrow k$ or $j \leftrightarrow l$, four distinct index tuples---$(0,0,1,1)$, $(0,1,1,0)$, $(1,0,0,1)$, and $(1,1,0,0)$---all contribute to the mixed monomial $x_0 x_1 y_0 y_1$. In general, when $i \neq k$ and $j \neq l$, the coefficient of $x_i x_k y_j y_l$ in $P$ is $4Z_{ijkl}$; when exactly one pair coincides, the coefficient is $2Z_{ijkl}$; and when both coincide, it is $Z_{ijkl}$ (with the same rule for $Q$ and $T$). This explains why modulo~$4$ gave away nothing on the mixed terms: dividing $4Z_{ijkl} \equiv 4T_{ijkl} \pmod 4$ by~$4$ collapses to a vacuous congruence modulo~$1$. Modulo~$8$, by contrast, dividing the difference by $4$, $2$, or~$1$ always leaves an even integer (for $i \neq k, j \neq l$, $2(U_{ijkl}+V_{ijkl}) = 4Z_{ijkl} \equiv 0 \pmod 8$ forces $U_{ijkl}+V_{ijkl}$ to be divisible by~$4$). Hence $Z$ is an \emph{integral} tensor satisfying $Z \equiv T \pmod 2$.
 
-Now place the four indices $i, j, k, l$ in cyclic order at the corners $(\pm 1, \pm 1)$ of a square of side~$2$, whose half-perimeter is $W = 4$ (Figure~\ref{fig:sos-square}). The target tensor $T = E_{ik}(n) \otimes E_{jl}(n)$ consists of the two diagonals of the square, each of Euclidean length $2\sqrt{2}$. Writing $L = \log_2 n$, Corollary~\ref{cor:congruence} gives the lower bound
+Now place the four indices $i, j, k, l$ in cyclic order at the corners $(\pm 1, \pm 1)$ of a square of side~$2$; by Cauchy's formula from Section~2.4, its perimeter is~$8$ and its mean width is the half-perimeter $W = 4$ (Figure~\ref{fig:sos-square}). The target tensor $T = E_{ik}(n) \otimes E_{jl}(n)$ consists of the two diagonals of the square, each of Euclidean length $2\sqrt{2}$. Writing $L = \log_2 n$, Corollary~\ref{cor:congruence} gives the lower bound
 \[
   \Pcal_2(Z) \;\ge\; w(T) \;=\; 4\sqrt{2}\, L.
 \]
@@ -1730,7 +1730,7 @@ Two nineteenth-century theorems---H.\,J.\,S.~Smith's normal form (1861) and Hada
 
 Recall that integer Gaussian elimination without division---using only integer row and column swaps, sign flips, and adding integer multiples of one row or column to another (unimodular operations)---preserves rank modulo every prime~$p$. Any nonzero integer matrix $T \in \Z^{a\times b}$ of rank~$q$ can be brought by unimodular operations into \textbf{Smith normal form}: a diagonal of positive integers $d_1 \mid d_2 \mid \cdots \mid d_q$, followed by zeros. The diagonal entries $d_j$ are uniquely determined by $T$, and at any prime~$p$, the rank of $T$ modulo~$p$ is simply the number of entries $d_j$ not divisible by~$p$.
 
-To measure rank loss smoothly rather than abruptly, fix a positive scale (or inverse temperature) $\lambda > 0$ and define the ``soft rank'' at prime~$p$ by
+To measure rank loss smoothly rather than abruptly, fix a positive scale (or inverse temperature) $\lambda > 0$ and define the ``soft rank'' at prime~$p$ (recalling from Section~4.2 that $v_p(m)$ counts the exact power of~$p$ dividing~$m$ and $|m|_p = p^{-v_p(m)}$) by
 \[
   Z_p(\lambda) \;=\; \sum_{j=1}^q |d_j|_p^\lambda \;=\; \sum_{j=1}^q p^{-\lambda v_p(d_j)}.
 \]
@@ -1878,7 +1878,7 @@ The December~2026 preprints~\cite{SimAdelic,SpecHeight} pair Theorem~\ref{thm:ad
 \aside{Bose--Einstein and Fermi--Dirac statistics on prime powers.}
 In 1924, Satyendra Nath Bose derived Planck's law of black-body radiation by counting indistinguishable photons that can pile arbitrarily many copies into the same energy state, while Enrico Fermi and Paul Dirac soon showed that imposing the exclusion principle (at most one particle per state) changes a single sign in the denominator. Both laws reappear directly on powers of an integer.
 
-Imagine placing an integer variable~$x$ at the origin and reading its damped powers $(ux)^0, (ux)^1, (ux)^2, \dots$ at a second site at distance $h > 0$, where the damping scalar $u$ has logarithmic $p$-adic valuation $s = -\ln|u|_p = v_p(u)\ln p > 0$. At $\lambda = 1$, each factor $u^i$ lowers the $p$-adic price of the $i$-th block by $i\ln|u|_p = -is$, feeding the sequence $(0, -s, -2s, \dots)$ into the direct-sum softmax rule $\soft_h$ of Section~4.6 and yielding the limiting capacity~\cite[\S\S1.2 and~7.6]{SimAdelic}
+Imagine placing an integer variable~$x$ at the origin and reading its damped powers $(ux)^0, (ux)^1, (ux)^2, \dots$ at a second site at distance $h > 0$, where the damping scalar $u$ has logarithmic $p$-adic valuation $s = -\ln|u|_p = v_p(u)\ln p > 0$. At $\lambda = 1$, each factor $u^i$ lowers the $p$-adic price of the $i$-th block by $i\ln|u|_p = -is$, feeding the sequence $(0, -s, -2s, \dots)$ into Section~4.6's direct-sum softmax rule $\soft_h(a_0, a_1, \dots) = h\ln\sum_i e^{a_i/h}$ and yielding the limiting capacity~\cite[\S\S1.2 and~7.6]{SimAdelic}
 \[
   h \ln \sum_{i=0}^\infty e^{-is/h}
   \;=\; -h \ln\bigl(1 - e^{-s/h}\bigr)
@@ -1938,7 +1938,7 @@ The hint reveals nothing at all. Because each value of $v$ pairs with a unique m
 
 \lens{Information theory}{Subtracting a uniform random mask modulo~$5$ is a one-time pad on a single base-$5$ digit: the masked residue $w \bmod 25$ carries zero mutual information about the hidden digit~$v$.}
 
-The argument in~\cite{ERH} uses this masking observation as a test for zeros of zeta functions. It compares the cost of recording masked residues with the cost of recording exact outputs inside Chapter~4's adelic budget. If a zeta function had a zero off the critical line, certain primes would occur densely enough that their combined divisibility would leave too little room to pay for those hidden digits.
+The argument in~\cite{ERH} uses this masking observation as a test for zeros of zeta functions. It compares the cost of recording masked residues with the cost of recording exact outputs inside Chapter~4's adelic budget (which forces the total price lost across all finite primes to stay below $\ln\|T\|_F$). If a zeta function had a zero off the critical line, certain primes would occur densely enough that their combined divisibility would leave too little room to pay for those hidden digits.
 
 \section{How zeros enter a prime count}
 \aside{Prime counts and the Riemann hypothesis.}
@@ -2053,7 +2053,7 @@ Can we imitate this high-multiplicity trick over the integers? As a first experi
 \]
 Each of the $d = \binom{M+1}{2}$ differences satisfies $|y_j - y_i| \le H$, so $|n| \le H^d$. Now pick any prime $p \le M$. Writing each column exponent as $j = kp + s$ with $0 \le s < p$ and replacing the column polynomial $Y^j$ by the monic polynomial $Y^s(Y^p - Y)^k$ performs a triangular column operation that leaves the determinant unchanged; yet by Fermat's little theorem ($y^p \equiv y \pmod p$), every entry in column~$j$ becomes divisible by $p^k$. For example, at $p = 2$ and $M = 3$, replacing the columns $(1, y, y^2, y^3)$ by $(1, y, y^2 - y, y(y^2 - y))$ subtracts earlier columns without changing the determinant, while columns $j = 2$ and $j = 3$ become even because $y(y - 1)$ is always even.
 
-A single integer~$n$ thus acquires divisibility $v_p(n) \ge \sum_{j=1}^M \lfloor j/p \rfloor$ at \emph{every} small prime $p \le M$ simultaneously. Applying the product formula $\sum_p v_p(n)\ln p = \ln|n| \le d\ln H$ and dividing by~$d$ yields
+A single integer~$n$ thus acquires divisibility $v_p(n) \ge \sum_{j=1}^M \lfloor j/p \rfloor$ at \emph{every} small prime $p \le M$ simultaneously. Applying Section~4.4's product formula $\sum_p v_p(n)\ln p = \ln|n| \le d\ln H$ (where $v_p(n)$ counts the factors of~$p$ dividing~$n$) and dividing by~$d$ yields
 \[
   \sum_{p \le M} \left(\frac{1}{d}\sum_{j=1}^M \left\lfloor\frac{j}{p}\right\rfloor\right)\ln p \;\le\; \frac{\ln|n|}{d} \;\le\; \ln H.
 \]
@@ -2103,7 +2103,7 @@ If the Riemann hypothesis failed, however, the functional equation gives a zero 
 \begin{equation}\label{eq:persistent-excess}
   m\, S(X, s; E) \;\ge\; m \ln q + m^\xi \qquad\text{simultaneously for every } s \in I,
 \end{equation}
-with $m = q^h = \Theta(X^{1/2-\delta})$ and a fixed exponent $\xi > 0$.
+with $m = q^h = \Theta(X^{1/2-\delta})$ (within constant multiples of $X^{1/2-\delta}$) and a fixed exponent $\xi > 0$.
 
 Why does the threshold fall at $\beta = 1/2$? The masking construction below must cap the digit count~$m$ just below $\sqrt{X}$ (so that the height budget does not drown out the signal), making the total prime surplus scale as
 \[
@@ -2144,7 +2144,7 @@ Write $H(T)$ for the characteristic-zero geometric price of $T$, $J(\overline{T^
 \end{equation}
 Two opposing estimates bound this same quantity $e(T)$:
 \begin{itemize}
-  \item \textbf{Upper bound (from an off-line zero).} Under the size and splitting hypotheses of~\cite[Part~III]{ERH}, combining Dwork's valuation slope across the surplus primes of~\eqref{eq:room-for-A} with Chapter~4's adelic height budget forces $\limsup e(T) \le 0$: the excess primes consume all available height and leave no room for hidden digits.
+  \item \textbf{Upper bound (from an off-line zero).} Under the size and splitting hypotheses of~\cite[Part~III]{ERH}, combining Dwork's valuation slope across the surplus primes of~\eqref{eq:room-for-A} with Chapter~4's adelic height budget forces $\limsup e(T) \le 0$ (meaning $e(T)$ cannot stay above any positive threshold infinitely often): the excess primes consume all available height and leave no room for hidden digits.
   \item \textbf{Lower bound (from the masking game).} On the other hand, building $T$ from masked outputs of the form above (with $A$ hidden digits rather than one, factored as $(qb)^m$ so the masks stay cheap across sites) produces $e(T) \ge c_0 A - o(A)$ for a fixed constant $c_0 > 0$.
 \end{itemize}
 As the scale~$X$ grows, $A = \lfloor\sqrt{\ln m}\rfloor \to \infty$, so $e(T) \ge c_0 A - o(A) \to \infty$ contradicts $\limsup e(T) \le 0$. The full proof in~\cite{ERH} carries out these two estimates over an arbitrary number field~$K$, tracking how rational primes split into prime ideals; our base-$5$ puzzle, Vandermonde determinant, and two-variable tagging example illustrate the underlying mechanism over~$\Q$. Next we turn from counting primes to adding prime powers.
@@ -2197,7 +2197,7 @@ Consider pairs $[a : c]$ of numbers, not both zero, identified whenever one pair
 \end{background}
 
 \aside{Reading an $abc$ triple as a point on the line.}
-Given a coprime triple $a + b = c$, view $t = a/c$ as a point $[a : c]$ on $\PP^1$ (Figure~\ref{fig:p1-marks}). Reducing modulo a prime dividing~$a$ sends $t$ to~$0$; reducing modulo a prime dividing $b = c - a$ sends $t$ to~$1$ (since $a \equiv c \pmod p$, so $[a : c] \equiv [1 : 1]$ modulo~$p$); and reducing modulo a prime dividing~$c$ sends $t$ to~$\infty$. For instance, $3 + 125 = 128$ gives $t = 3/128$, which lands on~$0$ modulo~$3$, on~$1$ modulo~$5$, and on~$\infty$ modulo~$2$. The radical $\rad(abc)$ records each prime visit at most once, ignoring repeated multiplicities whose combined logarithmic weight is
+Given a coprime triple $a + b = c$, view $t = a/c$ as a point $[a : c]$ on $\PP^1$ (Figure~\ref{fig:p1-marks}). Reducing modulo a prime dividing~$a$ sends $t$ to~$0$; reducing modulo a prime dividing $b = c - a$ sends $t$ to~$1$ (since $a \equiv c \pmod p$, so $[a : c] \equiv [1 : 1]$ modulo~$p$); and reducing modulo a prime dividing~$c$ sends $t$ to~$\infty$. For instance, $3 + 125 = 128$ gives $t = 3/128$, which lands on~$0$ modulo~$3$, on~$1$ modulo~$5$, and on~$\infty$ modulo~$2$. The radical $\rad(abc)$ records each prime visit at most once, ignoring repeated multiplicities whose combined logarithmic weight (recalling that $v_p(m)$ counts the exponent of~$p$ in the factorization of~$m$) is
 \[
   \sum_{p \mid abc} \bigl(v_p(abc) - 1\bigr)\ln p \;=\; \ln(abc) - \ln\rad(abc).
 \]
@@ -2249,7 +2249,7 @@ To see what that saving means, imagine for a moment that we possessed an integer
 \[
   \frac{h + \ln a}{2} - \frac{\ln a + \ln b + \ln c - R}{2} \;=\; \frac{R - h}{2} + O(1) \;\le\; -\frac{\eta h}{2} + O(1) \;<\; 0,
 \]
-contradicting $|M| \ge 1$. Over the integers, no single scalar $M$ wears all three disguises of $W$ at once. Instead, for each violating triple~$i$,~\cite{ABC} builds three integer probe matrices $S_{i,1}, S_{i,2}, S_{i,3}$---matrices stacking values alongside higher-order differences (a $p$-adic \emph{jet}, playing the role of a Taylor expansion modulo powers of~$p$), tuned to $a$, $b$, and~$c$ so that at primes dividing $a$ probe~$1$ is $p$-adically small, at primes dividing $b$ probe~$2$ is small, and at primes dividing $c$ probe~$3$ is small. Measured by Chapter~4's local norm $F_v$, \emph{at least one} of the three probes is small at every place~$v$:
+contradicting $|M| \ge 1$. Over the integers, no single scalar $M$ wears all three disguises of $W$ at once. Instead, for each violating triple~$i$,~\cite{ABC} builds three integer probe matrices $S_{i,1}, S_{i,2}, S_{i,3}$---matrices stacking values alongside higher-order differences (a $p$-adic \emph{jet}, playing the role of a Taylor expansion modulo powers of~$p$), tuned to $a$, $b$, and~$c$ so that at primes dividing $a$ probe~$1$ is $p$-adically small, at primes dividing $b$ probe~$2$ is small, and at primes dividing $c$ probe~$3$ is small. Measured by Chapter~4's local norm $F_v$ (the Euclidean norm at the infinite place and the largest $p$-adic entry magnitude $\max_j |S_j|_p$ at each prime~$p$), \emph{at least one} of the three probes is small at every place~$v$:
 \[
   \frac{1}{T} \sum_v \min_{\ell \in \{1,2,3\}} \ln F_v(S_{i,\ell}) \;\le\; -\frac{\eta h_i}{4}.
 \]
@@ -2280,7 +2280,7 @@ $k = 3$ & $U\;\; U\;\; \mathbf{C}$ & $0$ & $0$ & $\mathbf{1}$ \\
 \subsection*{What a Witt coordinate remembers}
 How can an arithmetic calculation mimic a Taylor expansion (a \textbf{jet}) modulo powers of a prime~$p$? Ordinary base-$p$ addition computes carries using floor division $\lfloor (z_0 + \Delta_0)/p \rfloor$, a piecewise step function rather than an algebraic polynomial, so it does not interact smoothly with polynomial decoders. To stay purely polynomial,~\cite{ABC} works in \textbf{Witt coordinates}, a classic 1936 number system built from multiplicative (Teichm\"uller) representatives modulo $p^2, p^3, \dots$ (the prime-$p$ counterpart of the big Witt ring we met via the e\~ne product in Chapter~1).
 
-Consider the smallest nontrivial case: length-two Witt vectors over $\F_p$, which encode residues modulo~$p^2$. Each digit $a \in \F_p$ has a unique multiplicative lift $\tilde{a}$ modulo~$p^2$ satisfying $\tilde{a}^p \equiv \tilde{a} \pmod{p^2}$---for example, modulo~$9$ the three lifts are $0^3 = 0$, $1^3 = 1$, and $(-1)^3 = -1 \equiv 8 \pmod 9$, so the multiplicative digits are $\{0, 1, -1\}$ rather than $\{0, 1, 2\}$. A pair $(z_0, z_1)$ represents $\tilde{z}_0 + p\tilde{z}_1 \pmod{p^2}$.
+Consider the smallest nontrivial case: length-two Witt vectors over the finite field $\F_p = \Z/p\Z$ of residues modulo~$p$, which encode residues modulo~$p^2$. Each digit $a \in \F_p$ has a unique multiplicative lift $\tilde{a}$ modulo~$p^2$ satisfying $\tilde{a}^p \equiv \tilde{a} \pmod{p^2}$---for example, modulo~$9$ the three lifts are $0^3 = 0$, $1^3 = 1$, and $(-1)^3 = -1 \equiv 8 \pmod 9$, so the multiplicative digits are $\{0, 1, -1\}$ rather than $\{0, 1, 2\}$. A pair $(z_0, z_1)$ represents $\tilde{z}_0 + p\tilde{z}_1 \pmod{p^2}$.
 
 When we add $z = (z_0, z_1)$ and $\Delta = (\Delta_0, \Delta_1)$, put $s_0 = z_0 + \Delta_0 \in \F_p$. Since $\tilde{z}_0 + \tilde{\Delta}_0 \equiv \tilde{s}_0 \pmod p$, we may write $\tilde{z}_0 + \tilde{\Delta}_0 = \tilde{s}_0 + pk$ for some integer~$k$. Raising both sides to the $p$-th power makes every term involving $pk$ divisible by $p^2$ (since $p \mid \binom{p}{a}$ for $1 \le a < p$ and $p \ge 2$), giving
 \[
@@ -2297,7 +2297,7 @@ Because the carry sum is multiplied by~$p$, its value modulo~$p^2$ depends only 
 At $p = 3$, adding $(1, 0)$ to itself gives $(2, 1)$ because the carry correction is $-2 \equiv 1 \pmod 3$. To anyone raised on base-$3$ arithmetic (low digit first), $(1, 0) + (1, 0) = (2, 1)$ looks unfamiliar, yet it represents the same integer~$2$: modulo~$9$, the multiplicative representative of~$2$ is $-1$ (since $-1 \equiv 2 \pmod 3$ and $(-1)^3 = -1$), so $(2, 1)$ decodes as $-1 + 3 \cdot 1 = 2$. Because Witt addition uses polynomials rather than floor-division carries, congruence relations modulo $p^k$ become polynomial equations, letting~\cite{ABC} assemble a low-degree tensor decoder that annihilates all probe differences $S_{i,1} - S_{i,\ell}$ while preserving $S_{i_*,1}$ at a chosen triple~$i_*$.
 
 \subsection*{How the hidden slot forces a contradiction}
-Along a long chain of $L$ violating triples, each step adjoins the new probe differences to the accumulated tensor $U_i$ to form $U_{i+1}$. Because the global price $H(U_i)$ starts nonnegative and stays bounded above by a constant independent of $L$, the telescoping sum $\sum_{i=1}^L \bigl(H(U_{i+1}) - H(U_i)\bigr) = H(U_{L+1}) - H(U_1)$ is bounded; by the pigeonhole principle, choosing $L$ large relative to $m$ guarantees an index $i_*$ where $U := U_{i_*}$ and $U' := U_{i_*+1}$ satisfy $H(U') - H(U) \le 1/m$. Setting $C = S_{i_*,1}$ and writing $X_m := X_m(C)$ in~\eqref{eq:abc-stack}, we obtain two opposing bounds:
+Along a long chain of $L$ violating triples, each step adjoins the new probe differences to the accumulated tensor $U_i$ to form $U_{i+1}$. Because Chapter~4's global geometric price $H(U_i)$ starts nonnegative and stays bounded above by a constant independent of $L$, the telescoping sum $\sum_{i=1}^L \bigl(H(U_{i+1}) - H(U_i)\bigr) = H(U_{L+1}) - H(U_1)$ is bounded; by the pigeonhole principle, choosing $L$ large relative to $m$ guarantees an index $i_*$ where $U := U_{i_*}$ and $U' := U_{i_*+1}$ satisfy $H(U') - H(U) \le 1/m$. Setting $C = S_{i_*,1}$ and writing $X_m := X_m(C)$ in~\eqref{eq:abc-stack}, we obtain two opposing bounds:
 \begin{itemize}
   \item \textbf{Upper bound (via Chapter~4's adelic comparison).} At each place~$v$, pick the smallest available probe $E_v \in \{S_{i_*,1}, S_{i_*,2}, S_{i_*,3}\}$ and split $C = E_v + (C - E_v)$, which decomposes the stack linearly as
   \[
@@ -2366,7 +2366,7 @@ An ordinary additive derivation on the integers would vanish identically, since 
 \lens{Dual-number algebra}{Forward-mode automatic differentiation evaluates ordinary polynomials on pairs $(a, b)$ using the same rule $(a, b)\cdot(c, d) = (ac, ad + bc)$. Here the algebraic rule for $\xi^2 = 0$ is identical; the arithmetic work goes into building a ring where the prime~$p$ itself has two distinct lifts whose difference plays the role of $\xi$.}
 
 \subsection*{A first-order test for divisibility}
-To replace the tower~\eqref{eq:abc-tower} with explicit, checkable thresholds, the preprints~\cite{SpecHeight,Beal,EMW} construct a $p$-dependent arithmetic derivative $\partial$ modeled on the dual numbers $a + b\xi$ ($\xi^2 = 0$). At each prime~$p$, comparing an algebraic lift of a number with its multiplicative lift (inside Fontaine's infinitesimal ring, the $p$-adic thickening sketched in the background note) produces a first-order difference $\partial t$ obeying the product rule $\partial(xy) = x\,\partial y + y\,\partial x$ and preserving $p$-integrality (so $v_p(\partial u) \ge 0$ whenever $v_p(u) \ge 0$). Expanding $\partial(p^m u) = m p^{m-1} u + p^m \partial u$ for any $p$-adic unit~$u$ ($v_p(u) = 0$) and integer $m > 0$, we have $v_p(p^m \partial u) \ge m$, and hence
+To replace the tower~\eqref{eq:abc-tower} with explicit, checkable thresholds, the preprints~\cite{SpecHeight,Beal,EMW} construct a $p$-dependent arithmetic derivative $\partial$ modeled on the dual numbers $a + b\xi$ ($\xi^2 = 0$) introduced in Section~4.7. At each prime~$p$, comparing an algebraic lift of a number with its multiplicative lift (inside Fontaine's infinitesimal ring, the $p$-adic thickening sketched in the background note) produces a first-order difference $\partial t$ obeying the product rule $\partial(xy) = x\,\partial y + y\,\partial x$ and preserving $p$-integrality (so $v_p(\partial u) \ge 0$ whenever $v_p(u) \ge 0$). Expanding $\partial(p^m u) = m p^{m-1} u + p^m \partial u$ for any $p$-adic unit~$u$ ($v_p(u) = 0$) and integer $m > 0$, we have $v_p(p^m \partial u) \ge m$, and hence
 \[
   v_p\bigl(\partial(p^m u)\bigr) \;=\; m - 1 \quad (p \nmid m), \qquad
   v_p\bigl(\partial(p^m u)\bigr) \;\ge\; m \quad (p \mid m).
@@ -2429,7 +2429,7 @@ Recording the integrals of the two basic differential forms $du/u$ (top row) and
 \]
 Suppose every polynomial equation over $\Qbar$ satisfied by $z = \ln 2$ were forced to remain valid at $z + b\tau$ for infinitely many integers~$b$. Because a nonzero polynomial in one variable has only finitely many roots, $z$ could satisfy no nonzero algebraic polynomial at all, proving that $\ln 2$ is transcendental.
 
-The central question is \emph{why} a polynomial relation should survive changing the path. Topology alone cannot guarantee it: if we replace the path from $1$ to~$2$ by the constant path staying at~$1$, the integral is $z = 0$, and the polynomial relation $P(X) = X$ breaks after a single lap around~$0$. Tensors enter the picture because the entries of $(1, z)^{\otimes d}$ contain every power $1, z, \dots, z^d$---for instance, at $d = 2$ the entries of $(1, z)^{\otimes 2} = (1, z, z, z^2)$ express any quadratic equation $a_0 + a_1 z + a_2 z^2 = 0$ as a linear relation---turning a degree-$d$ polynomial test into a linear test on a tensor.
+The central question is \emph{why} a polynomial relation should survive changing the path. Topology alone cannot guarantee it: if we replace the path from $1$ to~$2$ by the constant path staying at~$1$, the integral is $z = 0$, and the polynomial relation $P(X) = X$ breaks after a single lap around~$0$. Tensors enter the picture because the $d$-fold tensor power $(1, z)^{\otimes d}$ lists all $2^d$ products of $d$ choices from $\{1, z\}$, containing every power $1, z, \dots, z^d$---for instance, at $d = 2$ the entries of $(1, z)^{\otimes 2} = (1, z, z, z^2)$ express any quadratic equation $a_0 + a_1 z + a_2 z^2 = 0$ as a linear relation---turning a degree-$d$ polynomial test into a linear test on a tensor.
 
 \section{Which changes preserve a relation?}
 \label{sec:periods-orbits}
@@ -2455,7 +2455,7 @@ Here $a$ rescales the loop period $\tau = 2\pi i$, while $b$ acts by the same sh
 \aside{From Galois symmetries to Grothendieck's period conjecture.}
 In the 1960s, Alexander Grothendieck conjectured that \emph{every} polynomial relation among periods has a geometric explanation, with no accidental numerical coincidences. More concretely, a period matrix $c_U$ compares two descriptions of the same geometric object: topological paths and loops on one side, and algebraic differential forms on the other (organized by a nested chain of subspaces called a \emph{filtration}, analogous to polynomials vanishing to order at least~$j$ at~$0$). Writing the symmetry action on the inverse matrix $c_U^{-1}$ turns right multiplication $c_U g^{-1}$ into left multiplication $(c_U g^{-1})^{-1} = g\, c_U^{-1}$.
 
-Viewing a degree-$d$ polynomial $P$ on the entries of $c_U^{-1}$ as a linear functional on tensor powers,~\cite{Adelic,Monodromy} adapt Chapter~4's adelic comparison to respect this filtration. Arithmetic symmetries tell us which matrix changes $g \in G(\C)$ to try on $c_U^{-1}$, and the theorem below asserts that every algebraic equation satisfied by $c_U^{-1}$ must survive all of those changes: if one failed at some $g$, the proof would produce a quantity that one estimate keeps bounded while another forces to grow without limit as the tensor power increases.
+Viewing a degree-$d$ polynomial $P$ on the entries of $c_U^{-1}$ as a linear functional on tensor powers,~\cite{Adelic,Monodromy} adapt Chapter~4's adelic comparison (balancing ordinary complex size against $p$-adic divisibility across all primes) to respect this filtration. Arithmetic symmetries tell us which matrix changes $g \in G(\C)$ to try on $c_U^{-1}$, and the theorem below asserts that every algebraic equation satisfied by $c_U^{-1}$ must survive all of those changes: if one failed at some $g$, the proof would produce a quantity that one estimate keeps bounded while another forces to grow without limit as the tensor power increases.
 
 Tracking how $2$-adic Galois symmetries act on the period matrix and taking their \textbf{Zariski closure}~$G$---the smallest matrix group cut out by polynomial equations containing all those symmetries (for example, the Zariski closure of the discrete integer shears $\bigl\{\bigl(\begin{smallmatrix}1 & b\\ 0 & 1\end{smallmatrix}\bigr) : b \in \Z\bigr\}$ is the full complex line $\bigl\{\bigl(\begin{smallmatrix}1 & t\\ 0 & 1\end{smallmatrix}\bigr) : t \in \C\bigr\}$, because any polynomial vanishing at every integer vanishes identically)---this adelic comparison forces every polynomial relation over $\Qbar$ satisfied by $c_U^{-1}$ to hold throughout the complex symmetry orbit $G(\C)$. Precisely,~\cite{Monodromy} works with a \emph{compatibly presented cohomological system} (a geometric space whose paths, differential forms, and filtration are given by explicit rational data) and passes to the \emph{connected component} of the Zariski closure (discarding finitely many isolated reflections or permutations so that $G(\C)$ forms a single continuous family of matrices containing the identity).
 
@@ -2470,7 +2470,7 @@ Equivalently, after clearing powers of $\det c_U$, any polynomial vanishing on $
 \aside{Examples: logarithms and elliptic curves.}
 \begin{itemize}
   \item \emph{One logarithm ($\ln 2$):} Because the degrees of $2^{1/2^h}$ grow without bound, the shift coordinate $b$ in $\bigl(\begin{smallmatrix}a & b\\ 0 & 1\end{smallmatrix}\bigr)$ takes infinitely many values on $G(\C)$. Any polynomial vanishing at $\ln 2$ therefore vanishes at $\ln 2 + b\tau$ for infinitely many~$b$, proving that $\ln 2$ is transcendental.
-  \item \emph{Several logarithms (Baker's theorem):} Suppose $z_1, \dots, z_k$ are rationally independent logarithms of algebraic numbers $\alpha_j = e^{z_j}$ satisfying a nontrivial linear relation $c_0 + \sum_{j=1}^k c_j z_j = 0$ over $\Qbar$ (with some $c_j \neq 0$ for $j \ge 1$). Theorem~\ref{thm:period-orbit} forces the same relation to hold at every translate $z_j + b_j(g)\tau$, so subtracting the original equation leaves $\sum_{j=1}^k c_j b_j(g) = 0$ on $G(\C)$. Because $G$ is defined over~$\Q$, expanding the algebraic coefficients $c_j$ in a $\Q$-basis of the number field they generate and clearing denominators produces a nontrivial \emph{integer} relation $\sum_{j=1}^k m_j b_j = 0$ on~$G$. Setting $w = \sum_{j=1}^k m_j z_j \neq 0$, every $2^h$-th root $e^{w/2^h}$ is then fixed by~$G$ and lies in one fixed number field; yet as $h \to \infty$, the numbers $e^{w/2^h} \to 1$ take infinitely many distinct values of bounded height, contradicting the fact that a fixed number field contains only finitely many algebraic numbers of bounded height.
+  \item \emph{Several logarithms (Baker's theorem):} Suppose $z_1, \dots, z_k$ are rationally independent logarithms of algebraic numbers $\alpha_j = e^{z_j}$ satisfying a nontrivial linear relation $c_0 + \sum_{j=1}^k c_j z_j = 0$ over $\Qbar$ (with some $c_j \neq 0$ for $j \ge 1$). Theorem~\ref{thm:period-orbit} forces the same relation to hold at every translate $z_j + b_j(g)\tau$, so subtracting the original equation leaves $\sum_{j=1}^k c_j b_j(g) = 0$ on $G(\C)$. Because $G$ is defined over~$\Q$, expanding the algebraic coefficients $c_j$ in a $\Q$-basis of the number field they generate and clearing denominators produces a nontrivial \emph{integer} relation $\sum_{j=1}^k m_j b_j = 0$ on~$G$. Setting $w = \sum_{j=1}^k m_j z_j \neq 0$, every $2^h$-th root $e^{w/2^h}$ is then fixed by~$G$ and lies in one fixed number field; yet as $h \to \infty$, the numbers $e^{w/2^h} \to 1$ take infinitely many distinct values of bounded height (bounded numerator and denominator size, in the logarithmic height sense of Section~4.6), contradicting the fact that a fixed number field contains only finitely many algebraic numbers of bounded height.
   \item \emph{An elliptic curve:} Geometrically, a complex elliptic curve is a torus $\C/(\Z\omega_1 + \Z\omega_2)$ formed by gluing opposite sides of a parallelogram, with two independent loops around the handle and the tube; integrating the two basic differential forms $dx/y$ and $x\,dx/y$ over those two loops produces a $2\times 2$ period matrix of periods and quasiperiods. For a typical elliptic curve (one without extra complex-multiplication symmetries beyond the $180^\circ$ lattice reflection), a 1972 theorem of Jean-Pierre Serre shows that its Galois group is the full group $\GL_2$ of invertible $2\times 2$ matrices, which has dimension~$4$. Theorem~\ref{thm:period-orbit} then implies that all four periods and quasiperiods of the curve are algebraically independent.
 \end{itemize}
 
@@ -2509,7 +2509,7 @@ Just as the tangent space to a $k$-dimensional geometric surface has $k$ indepen
   \operatorname{Der}_\Q(K) \;\longrightarrow\; K^m, \qquad
   \delta \;\longmapsto\; \left(\delta z_1 - \frac{\delta y_1}{y_1},\;\dots,\;\delta z_m - \frac{\delta y_m}{y_m}\right).
 \]
-By ordinary rank--nullity, proving that the image of this map has dimension at least~$m$ forces $\trdeg_\Q K = \dim_K \operatorname{Der}_\Q(K) \ge m$. To establish that discrepancy bound,~\cite{Schanuel} argues from a minimal counterexample and pits two counts of vanishing orders---measuring how fast degree-$d$ polynomials $P(z_1, \dots, z_m, e^{z_1}, \dots, e^{z_m})$ vanish along an auxiliary analytic curve---against each other. Problem~10 illustrates this order-of-limits mechanism: the adelic and monodromy orbit bound caps the average vanishing order at $Cd$, whereas a missing symmetry forces at least $Ld - O_L(1)$ for every fixed~$L$, yielding a contradiction once $L > C$ and $d$ grows.
+By rank--nullity (since $\dim(\text{domain}) = \dim(\text{image}) + \dim(\text{kernel}) \ge \dim(\text{image})$), proving that the image of this map has dimension at least~$m$ forces $\trdeg_\Q K = \dim_K \operatorname{Der}_\Q(K) \ge m$. To establish that discrepancy bound,~\cite{Schanuel} argues from a minimal counterexample and pits two counts of vanishing orders---measuring how fast degree-$d$ polynomials $P(z_1, \dots, z_m, e^{z_1}, \dots, e^{z_m})$ vanish along an auxiliary analytic curve---against each other. Problem~10 illustrates this order-of-limits mechanism: the adelic and monodromy orbit bound caps the average vanishing order at $Cd$, whereas a missing symmetry forces at least $Ld - O_L(1)$ for every fixed~$L$, yielding a contradiction once $L > C$ and $d$ grows.
 
 \Needspace{8\baselineskip}\section{Odd zeta values and shuffles}
 \aside{Euler's even values and the odd-zeta problem.}
@@ -2565,7 +2565,7 @@ Theorems~1.1 and~1.2 of~\cite{OddZeta} thus deduce the algebraic independence of
 
 \Needspace{13\baselineskip}
 \begin{worked}[How often are random integers coprime?]
-Draw $s \ge 2$ integers independently and uniformly from $\{1, \dots, M\}$. A given prime~$p$ divides all $s$ integers with probability $(\lfloor M/p \rfloor / M)^s$, which approaches $p^{-s}$ as $M \to \infty$. By the Chinese remainder theorem, divisibility tests at any finite set of primes become asymptotically independent, while primes above a cutoff~$B$ contribute at most $\sum_{n > B} n^{-s}$. Letting $M \to \infty$ first and then $B \to \infty$, the probability that $s$ random integers have greatest common divisor~$1$ converges to
+Draw $s \ge 2$ integers independently and uniformly from $\{1, \dots, M\}$. A given prime~$p$ divides all $s$ integers with probability $(\lfloor M/p \rfloor / M)^s$, which approaches $p^{-s}$ as $M \to \infty$. By the Chinese remainder theorem (residues modulo distinct primes vary independently), divisibility tests at any finite set of primes become asymptotically independent, while primes above a cutoff~$B$ contribute at most $\sum_{n > B} n^{-s}$. Letting $M \to \infty$ first and then $B \to \infty$, the probability that $s$ random integers have greatest common divisor~$1$ converges to
 \[
   P_s \;=\; \prod_{p\text{ prime}} \left(1 - \frac{1}{p^s}\right) \;=\; \frac{1}{\zeta(s)}.
 \]
@@ -2590,7 +2590,7 @@ The fifteen problems below track the chapters in order of topic: Problems~1 and~
 
 \item \textbf{Moving the hubs (Chapter~2).} In Figure~\ref{fig:crossing}, move the hubs of $T_+$ to $\pm(t, t)$ and reflect them for $T_-$, with $0 < t \le 1/2$. Assuming compatible spectral prices existed for the maximum norm or the Euclidean norm, and given a middle wire of dimension at most $n^{\alpha + o(1)}$, what lower bound on $\alpha$ would follow in each norm? Take $n$ large first, and then let $t \to 0$.
 
-\item \textbf{Fractional covers (Chapter~2).} Let $E \subset [n]^d$ be nonempty. Given nonnegative weights $c_S$ (indexed by subsets $S \subseteq [d]$) satisfying $\sum_{S \ni i} c_S \ge 1$ for every coordinate~$i$, prove that $|E| \le \prod_S |\pi_S E|^{c_S}$. Use this to bound the number of labeled copies of $K_4$ in a simple graph with $m$ edges.
+\item \textbf{Fractional covers (Chapter~2).} Let $E \subset [n]^d$ be nonempty (where $[n] = \{1, \dots, n\}$ and $\pi_S E$ is the coordinate projection onto the indices in $S$). Given nonnegative weights $c_S$ (indexed by subsets $S \subseteq [d]$) satisfying $\sum_{S \ni i} c_S \ge 1$ for every coordinate~$i$, prove that $|E| \le \prod_S |\pi_S E|^{c_S}$. Use this to bound the number of labeled copies of $K_4$ in a simple graph with $m$ edges.
 
 \item \textbf{A free bit (Chapter~3).} Three accepting histories carry signs $+1, +1, -1$, and the third has $r$ unconstrained helper bits. What signed sum does the verifier compute? What remains after subtraction in Section~3.5 if the second branch returns $F + R$ instead of $F$?
 
