@@ -59,7 +59,7 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 <label class="option"><input type="radio" name="target">21</label>
 <label class="option"><input type="radio" name="target">22</label></div>
 <div aria-live="polite"><div class="math" id="goal"></div><div id="terms"></div><div class="result" id="feedback"></div></div>
-<p class="read"><a href="eight-seven-four.pdf#page=9">§1.1 · Sharing a multiplication</a></p></div></div>
+<p class="read"><a href="eight-seven-four.pdf#page=8">§1.1 · Sharing a multiplication</a></p></div></div>
 <details><summary>Which products do two jobs?</summary><p>Products 1 through 5 each occur in two output entries. For example, (a + d)(e + h) supplies ae to the first diagonal entry and dh to the last one. The other terms cancel the unwanted contributions.</p></details>
 </section>
 <section id="layers" hidden>
@@ -86,7 +86,7 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 </div>
 <div id="where" class="result" aria-live="polite"></div>
 <p id="challenge" class="read"></p>
-<p class="read"><a href="eight-seven-four.pdf#page=14">§1.3 · Flattening a polynomial product</a></p>
+<p class="read"><a href="eight-seven-four.pdf#page=13">§1.3 · Flattening a polynomial product</a></p>
 </section>
 <section id="triangles"><h2>Three words in, four words out?</h2>
 <p>The spellchecker looks up three pairs of letters. For CAR it checks CA, AR and C_R. Each pair can come from a different word. Choose all three words. Which extra word slips through?</p>
@@ -94,7 +94,7 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 <div><span class="label">ADD WORDS TO THE DICTIONARY</span>
 <div class="options" id="seeds"><label class="option"><input type="checkbox" checked>CAR</label><label class="option"><input type="checkbox" checked>BAT</label><label class="option"><input type="checkbox">COT</label></div>
 <div aria-live="polite"><div class="math" id="trisum"></div><div id="trianswer" class="result"></div></div>
-<p class="read"><a href="eight-seven-four.pdf#page=15">§1.4 · Extracting products without ghost triangles</a></p></div></div>
+<p class="read"><a href="eight-seven-four.pdf#page=14">§1.4 · Extracting products without ghost triangles</a></p></div></div>
 <details><summary>How does a midpoint cause the extra term?</summary><p>CAR (3, 4, 5), BAT (1, 4, 7) and COT (3, 5, 7) have steps 1, 3 and 2. The new triangle uses an initial step of 1, a second step of 3, and a closing edge of length 2 × 2. These fit because 1 + 3 = 2 × 2. Choosing steps from a set without three-term arithmetic progressions prevents every such accident.</p></details></section>
 <section id="historytrace" hidden><h2>Can you spot the stale read?</h2>
 <p>Both cells start at zero. The first three instructions write to memory. The last two read it. Predict which read fails, then sort the same five records to check your answer.</p>
@@ -103,7 +103,7 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 <div><div class="options"><label class="option"><input type="checkbox" id="sorttrace">Sort by cell, then time</label>
 <label class="option"><input type="checkbox" id="fixtrace">Read 2 at time 5</label></div>
 <div class="result" aria-live="polite" id="tracecheck"></div>
-<p class="read"><a href="eight-seven-four.pdf#page=42">§3.3 · Checking memory in two orders</a></p></div></div>
+<p class="read"><a href="eight-seven-four.pdf#page=43">§3.3 · Checking memory in two orders</a></p></div></div>
 <details><summary>Why does sorting help?</summary><p>Each cell now has a single history. The value after an access must equal the value before its next access. In a verifier, a fixed network of compare-and-exchange gates sorts the original records. This prevents a witness from supplying a different, more convenient list.</p></details></section>
 <section id="rulers" hidden><h2>Where does the square root come from?</h2>
 <p>Two wires join opposite compass points. Their total length is 4. Move the two inner points away from the origin. How large must the exponent of the middle wire be to keep the cost at least 4?</p>
@@ -111,14 +111,14 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 <div><span class="label">CHOOSE A DISTANCE</span><div class="options"><label class="option"><input type="radio" name="metric" checked id="euclid">Euclidean</label><label class="option"><input type="radio" name="metric">Maximum</label></div>
 <label for="shift">Center coordinates ±(<i>t</i>, <i>t</i>) &nbsp; <strong id="t"></strong></label>
 <input type="range" id="shift" min="1" max="500" value="250"><div class="labels"><span>0.001</span><span>0.5</span></div>
-<div aria-live="polite"><div class="math" id="threshold"></div><div id="metricresult" class="result"></div></div><p class="read"><a href="eight-seven-four.pdf#page=30">§2.5 · Testing a distance with crossed wires</a></p></div></div>
+<div aria-live="polite"><div class="math" id="threshold"></div><div id="metricresult" class="result"></div></div><p class="read"><a href="eight-seven-four.pdf#page=31">§2.5 · Testing a distance with crossed wires</a></p></div></div>
 <details><summary>Why is it legitimate to ignore the cost of adding two tables?</summary><p>The comparison uses a fixed positive <i>t</i> first. Divide all costs by log₂ <i>n</i> and let <i>n</i> grow. The constant penalty for summing two outputs then vanishes. Finally take <i>t</i> towards zero. With arm length <i>a</i> and middle length <i>b</i>, the limiting inequality is 4 ≤ 4<i>a</i> + α<i>b</i>.</p><p>Euclidean lengths give <i>a</i> = √((1−<i>t</i>)² + <i>t</i>²) and <i>b</i> = 2√2 <i>t</i>. Under maximum distance the lengths would be 1−<i>t</i> and 2<i>t</i>. The crossing construction achieves exponent √2. This rules out simultaneous spectral prices for that maximum-distance configuration, conditional on the crossing theorem.</p></details></section>
 <section id="errors" hidden><h2>Which error makes the matrix lose rank?</h2>
 <p>Start with <i>mI</i> and try each change on its own. Predict what will happen when both changes are present. Move the slider all the way to the right. Does the rank change?</p>
 <div class="cols"><figure><div id="matrix"><span id="m1"></span><span id="lo"></span><span id="hi"></span><span id="m2"></span></div><figcaption>The small change is 1 and the large one is <i>m</i>². The determinant sees their product.</figcaption></figure>
 <div><div class="options"><label class="option"><input id="small" type="checkbox">Add 1</label><label class="option"><input id="big" type="checkbox">Add <i>m</i>²</label></div>
 <label for="power">Diagonal entry &nbsp;<strong id="mvalue"></strong></label><input type="range" id="power" min="2" max="12" value="2"><div aria-live="polite"><div class="math" id="det"></div><div id="rank" class="result"></div></div>
-<p class="read"><a href="eight-seven-four.pdf#page=47">§4.1 · How small and divisible perturbations reduce matrix rank</a></p></div></div>
+<p class="read"><a href="eight-seven-four.pdf#page=48">§4.1 · How small and divisible perturbations reduce matrix rank</a></p></div></div>
 <details><summary>What survives after division by m?</summary><p>The diagonal becomes 1. The small change becomes 1/<i>m</i>, and the large one becomes <i>m</i>. The product of these two errors is still 1. The exact cancellation illustrates why simultaneous divisibility and real accuracy have to be tracked together. Section 4.1 proves that for a general even matrix size <i>n</i> with <i>m</i> = 2<i>n</i>, repeating this block attains the minimum possible rank.</p></details></section>
 </main><footer>All six experiments run locally. <a href="eight-seven-four.pdf">Open the book</a></footer>
 <script>
