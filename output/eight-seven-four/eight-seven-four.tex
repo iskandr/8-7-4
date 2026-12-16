@@ -235,15 +235,11 @@
 {\color{rulegray}\hrule height 0.8pt}
 \vspace{14pt}
 
-\noindent To multiply two $2\times 2$ matrices by the standard rule, one computes two scalar products for each of the four output entries, spending \textbf{eight} multiplications in all. In 1969, Volker Strassen showed that clever reuse of intermediate sums brings the cost down to \textbf{seven}.
+\noindent Why would a 1969 shortcut for multiplying two $2\times 2$ matrices---using \textbf{seven} multiplications instead of \textbf{eight}---have anything to say about Euclidean shadows, self-verifying computer programs, prime numbers, or transcendental constants such as $e$, $\pi$, and $\zeta(3)$?
 
-Now turn the question around. Suppose an oracle offers to multiply two matrices for us, and we are allowed only to apply linear maps to the inputs and take linear combinations of the outputs. How many completely independent scalar products $x_1 y_1, x_2 y_2, \dots$ can we extract?
+The thread that connects all of these subjects is a single question: \emph{what is a local map able to see?} For an ordinary two-index matrix, the number of rank-one pieces needed to build it and the amount of independent work one can extract from it are always equal to its rank. The moment we move from two indices to three, those two numbers split apart: building a $2\times 2$ matrix product costs eight multiplications directly and seven with Strassen's reuse of sums, yet running the question in reverse extracts only two independent products from one copy and \textbf{four} per doubling in the limit.
 
-From a single $2\times 2$ multiplication, the answer turns out to be only two. Yet if we double the matrix size repeatedly and write $q_s$ for the largest number of independent products recoverable from a $2^s \times 2^s$ multiplication, the limiting yield per doubling rises to the \textbf{four} in our title:
-\[
-  \lim_{s\to\infty} q_s^{1/s} \;=\; 4.
-\]
-The first two numbers count what we must spend to build a matrix product; the third measures how much independent work we can extract from it in bulk.
+Measuring a gap that every ordinary matrix-rank test misses forces us to invent consistent pricing rules on multi-index arrays. Those prices turn out to behave like geometric distances, shadow lengths in Euclidean space, and---once integer entries enter---simultaneous divisibility budgets across every prime. This book follows that single idea from fast algorithms to arithmetic tensor geometry.
 
 \vfill
 \noindent{\small\color{slate}For readers familiar with linear algebra and basic algorithms. A short Preliminaries chapter reviews fields, matrix products, tensors, and asymptotic rates; Chapters 5--7 offer introductory impressions of recent arithmetic preprints.}
@@ -253,35 +249,48 @@ The first two numbers count what we must spend to build a matrix product; the th
 \addcontentsline{toc}{chapter}{Preface}
 \markboth{Preface}{Preface}
 
-\section*{The central idea and the plan of the book}
-A matrix of rank three can be constructed as the sum of three rank-one outer products, and by invertible row and column operations one can equally recover a $3\times 3$ identity matrix from it. For ordinary two-index matrices, the cost of \emph{building} an array and the amount of independent work one can \emph{extract} from it are always the same number. As soon as we pass from two indices to three, beginning with the multiplication of two $2\times 2$ matrices, those two quantities separate.
+\section*{The central mystery and the plan of the book}
+Suppose three people are each given two bits. In one experiment, all three receive the same pair of bits. In a second experiment, we place one independent bit on each edge of a triangle and hand each person the two bits touching their corner.
 
-This book follows that single separation from fast algorithms into geometry, computation, and number theory, unfolding in four stages:
-\begin{enumerate}[leftmargin=*,itemsep=0.5pt,topsep=2pt]
-  \item \textbf{Building and extracting (Chapter~1).} Multiplying two $2\times 2$ matrices takes eight scalar multiplications directly, seven by Strassen's algorithm, and yields two independent products from one copy, yet four per doubling in the limit. Strassen's 1988 \emph{asymptotic spectrum of tensors} reframes both questions via consistent pricing rules on tensors.
-  \item \textbf{Pricing wires with geometry (Chapter~2).} Taking logarithms turns a spectral point into distances between pairs of sites and shadow lengths (mean widths) for subsets in Euclidean space, driving lower bounds for matrix multiplication (reaching exponent $9/4$ in the 2026 preprints), circuits, sunflowers, and Fourier transforms.
-  \item \textbf{Constructing the geometry by self-reference (Chapter~3).} To prove that Euclidean spectral prices exist in arbitrarily high dimensions, one assumes a finite dimensional ceiling, uses it to compress computations, and lets a self-verifying program check its own compressed trace until a contradiction emerges.
-  \item \textbf{Primes, signals, and famous conjectures (Chapters~4--7).} Lifting wire prices to the integers gives an \emph{adelic budget} balancing ordinary size against rank loss across all primes at once (governed by Bose's 1924 law and a prime derivative). Chapters~5--7 then introduce the Riemann hypothesis, $abc$ and Beal, and period and transcendence conjectures from scratch and sketch how the 2026 preprints apply Chapter~4's framework to each.
+Each person sees four possible messages, and every ordinary matrix-rank test separating one person from the other two gives the same answer---four---in both experiments. Yet the two arrangements hold fundamentally different kinds of shared information. The first describes four independent scalar multiplications ($D_4$); the second describes the multiplication of two $2\times 2$ matrices ($M_2$).
+
+\emph{What is a local map able to see}, and how can we measure a difference that every familiar test misses?
+
+That single question carries us surprisingly far. We will discover that consistent measurements of shared information behave like distances, that the cost of broadcasting a bit among several parties can be measured by the average shadow length of a geometric figure, and that proving such measurements exist in high dimensions is tied to whether a computer program can compress its own execution.
+
+Eventually we will ask what happens when the entries of our arrays are integers. An ordinary integer divisible by many large prime powers must itself be large. Can a higher-dimensional version of that principle constrain an entire array of integers across all primes simultaneously---and if so, can it rule out arithmetic coincidences that mathematicians have studied for centuries?
+
+Many of the ingredients in this story have been familiar for generations; the surprise is how much becomes possible once they are made to work together. The exposition unfolds in four stages:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=3pt]
+  \item \textbf{Building and extracting (Chapter~1).} We unpack the title numbers ($8$, $7$, and the limiting rate~$4$), see why one-site matrix cuts miss the gap between $D_4$ and $M_2$, and meet Volker Strassen's 1988 \emph{asymptotic spectrum of tensors} alongside its classical kinship with eigenvalues and the big Witt ring.
+  \item \textbf{Pricing wires with geometry (Chapter~2).} Taking logarithms turns a spectral point into distances between sites and shadow lengths (mean widths) for subsets in Euclidean space, reproving classical projection bounds and driving lower bounds for circuits, sunflowers, Fourier transforms, and (via a non-Euclidean tripod) matrix multiplication ($\omega = 9/4$ in the 2026 preprints).
+  \item \textbf{Constructing the geometry by self-reference (Chapter~3).} To prove that Euclidean spectral prices exist in arbitrarily high dimensions, we assume a dimensional ceiling, use Strassen's duality to turn that missing dimension into a faster algebraic plan, and let a self-verifying program check its own compressed trace until a contradiction emerges.
+  \item \textbf{Primes, signals, and famous conjectures (Chapters~4--7).} Lifting wire prices to the integers yields an \emph{adelic budget} balancing ordinary Euclidean size against rank loss across all primes simultaneously (where prime powers obey Bose's 1924 law and admit a first-order prime derivative). Chapters~5--7 then introduce the Riemann hypothesis, the $abc$ and Beal conjectures, and period and transcendence conjectures from scratch and sketch how the 2026 preprints apply Chapter~4's framework to each.
 \end{enumerate}
 
-\section*{A brief history of the pre-2026 background}
-Before introducing formal definitions, it helps to recall why mathematicians studied these problems for decades. In 1969, Volker Strassen surprised numerical analysts by multiplying two $2\times 2$ matrices with seven multiplications instead of eight, proving that the matrix multiplication exponent $\omega$ (the infimum of $\tau$ for which $n\times n$ matrices can be multiplied in $O(n^\tau)$ operations) satisfies $\omega \le \log_2 7 \approx 2.807$. Over the next fifty-five years, a succession of increasingly subtle algorithms (beginning with Bini's approximate schemes and Strassen's laser method) lowered the upper bound to $\omega < 2.3713$. Yet throughout all those decades, the lower bound never moved past the trivial $\omega \ge 2$ forced by the size of the output.
+\section*{What was known before 2026---and what was missing?}
+It helps to see both how old many of these tools are and why uniting them remained out of reach for decades. On the algebraic side, Ernst Witt introduced Witt vectors in the 1930s; in the 1970s Gert Almkvist~\cite{Alm73} and Daniel Grayson~\cite{Gra78} made explicit how characteristic polynomials of linear operators populate the big Witt ring; Niranjan Ramachandran~\cite{Ram15} linked Witt multiplication to finite-field zeta functions; and Ricardo P\'erez-Marco~\cite{PM19} (followed by Barsky, P\'erez-Marco, and Ramis~\cite{BPR26}) gave a direct root-product presentation of that ring via the \emph{e\~ne product}.
 
-In 1988, Strassen published \emph{The asymptotic spectrum of tensors}~\cite{Str88}, proving a general duality theorem: deciding whether one tensor can build another in bulk is equivalent to comparing their values under every consistent, arbitrage-free pricing rule taking values in $\R_{\ge 0}$, which he called \emph{spectral points}. For nearly thirty years, however, few spectral points were known beyond ordinary matrix flattenings. A major advance arrived in 2016--2017, when Vrana, Christandl, and Zuiddam~\cite{VC16,CVZ17} discovered a rich family of quantum-entropic spectral points over $\C$ that completely solved the wire-pricing problem on three sites. Extending that picture to four or more sites hit an immediate geometric wall on the unit square, and finding spectral points over arbitrary fields remained wide open.
+On the computational side, Volker Strassen stunned numerical analysts in 1969~\cite{Str69} by multiplying $2\times 2$ matrices with seven products ($\omega \le \log_2 7 \approx 2.807$), and fifty-five years of algorithms lowered the upper bound to $\omega < 2.3713$ while the lower bound stayed stuck at $\omega \ge 2$. In 1988, Strassen~\cite{Str88} proved his spectral duality theorem characterizing bulk tensor conversions by consistent pricing rules called \emph{spectral points}. For nearly thirty years few spectral points were known beyond matrix flattenings, until Vrana, Christandl, and Zuiddam~\cite{VC16,CVZ17} constructed quantum-entropic spectral points over~$\C$ that solved three-site wire pricing completely. Meanwhile, in number theory, Gaudron and R\'emond~\cite{GR11} and Bost and Chen~\cite{BC13} established sharp rank-versus-height inequalities for integer lattices and two-index matrices.
 
-In a seemingly unrelated branch of number theory, mathematicians working on integer lattices (including Gaudron and R\'emond~\cite{GR11} and Bost and Chen~\cite{BC13}) proved that for ordinary two-index integer matrices, matrix rank bounds entry size from below by balancing ordinary Euclidean length against divisibility across all primes. What nobody knew before 2026 was how to unite Strassen's multi-index spectrum with that simultaneous prime-by-prime accounting. Throughout this book we separate this classical pre-2026 foundation from the new claims proposed in the 2026 preprints, which remain conditional on ongoing community review.
+Why did nobody put these threads together earlier? Three substantive mathematical obstacles stood in the way:
+\begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=3pt]
+  \item \textbf{Axioms do not build points.} Knowing Strassen's axioms does not tell you how to construct a spectral point that beats matrix cuts. As we see in Chapter~2, the most natural geometric candidate on four sites---averaging cuts around a square---immediately fails direct-sum additivity because $3 \neq 2\sqrt{2}$.
+  \item \textbf{Fields deliberately discard what others track.} A complexity theorist happily rescales a row by any nonzero rational number; a number theorist cares deeply that undoing that rescaling divides by~$37$. Uniting the two requires controlling the arithmetic denominators that complexity theory ignores.
+  \item \textbf{Everything must work simultaneously.} Designing a bespoke invariant for one tensor or one prime is manageable; constructing compatible measurements across enormous collections of geometric sites, configurations, and primes at once---while preserving every inequality needed to compare them---is the genuinely hard step.
+\end{itemize}
+Throughout this book we keep the classical pre-2026 foundation distinct from the new claims proposed in the 2026 preprints, which remain conditional on ongoing community review.
 
 \section*{Who this book is for}
-This book was written for a reading group of engineers, scientists, and mathematicians comfortable with linear algebra and basic algorithms who want to see how these disparate worlds connect. Their own work mirrors the themes inside the proofs:
-\begin{itemize}[leftmargin=*,itemsep=0.5pt,topsep=2pt]
-  \item \textbf{Andrew Badr}'s work on \href{https://www.andrewbadr.com/files/hyper/ciaa32.pdf}{minimizing finite automata} accepting a few errors echoes Chapter~3's memory automaton and Chapter~4's two-error rank halving.
-  \item \textbf{Sergey Feldman}'s writing on \href{https://www.data-cowboys.com/blog/underspecification-in-machine-learning/}{underspecification} mirrors tensors in Chapters~1--2 that tie on every matrix cut yet diverge under deeper spectral tests, alongside Chapters~2 and~4's entropies.
-  \item \textbf{Alex Rubinsteyn}'s work on \href{https://arxiv.org/abs/1304.1835}{tiling array programs} (with Eric Hielscher and Dennis Shasha) links to Chapter~1's broadcasts and Chapter~2's data-movement barriers.
-  \item \textbf{Peter Boyer}'s work on \href{https://aircad.com/blog/aircad-is-open}{Aircad} and geometric modeling appears in Chapter~2's rotating bounding-box shadows and 3D voxel silhouettes.
-  \item \textbf{Margaret (Maggie) Ewing}'s work on \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3250184/}{self-folding polyhedra} ($43{,}380$ dodecahedron nets) resonates with Chapter~2's passage from flat triangles to folded tree metrics.
+This book was written for a reading group of five engineers, scientists, and mathematicians comfortable with linear algebra and basic algorithms who want to see how these disparate worlds fit together:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=3pt]
+  \item \textbf{Andrew Badr}, a software engineer, writer, and creative coder (from infinite-canvas web projects like \href{https://www.yourworldoftext.com/}{Your World of Text} and generative typography to essays on digital systems and work on \href{https://www.andrewbadr.com/files/hyper/ciaa32.pdf}{minimizing finite automata}).
+  \item \textbf{Sergey Feldman}, a machine learning researcher and statistician (co-author of the \emph{Explain My Data} blog, founder of \href{https://www.data-cowboys.com/}{Data Cowboys}, and scientific retrieval work on Semantic Scholar, with an eye for \href{https://www.data-cowboys.com/blog/underspecification-in-machine-learning/}{underspecification} and statistical paradoxes).
+  \item \textbf{Alex Rubinsteyn}, whose path runs from compilers and \href{https://arxiv.org/abs/1304.1835}{array-program tiling} to computational biology, cancer genomics, personalized immunotherapy (OpenVax), and immunology machine learning.
+  \item \textbf{Peter Boyer}, an architectural and structural engineer turned computational-design toolmaker (from 3D modeling DSLs like Dynamo and Higharc's generative homebuilding engine to browser-native \href{https://aircad.com/blog/aircad-is-open}{Aircad}).
+  \item \textbf{Margaret (Maggie) Ewing}, an applied mathematician studying geometric folding, configuration spaces, and \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3250184/}{self-folding polyhedra} (such as the $43{,}380$ flat nets of a dodecahedron).
 \end{itemize}
-
-No graduate algebra, quantum mechanics, or number theory is assumed; the \textbf{Preliminaries} chapter reviews the basic tools, and nine \textbf{Optional background} boxes cover
+We keep these diverse backgrounds and intuitions in mind throughout the exposition, drawing short domain lenses only where they genuinely clarify the mathematics. No graduate algebra, quantum mechanics, or number theory is assumed; the \textbf{Preliminaries} chapter reviews the basic tools, and nine \textbf{Optional background} boxes cover
 \hyperref[bg:quantum]{quantum states},
 \hyperref[bg:fourier]{Fourier transforms},
 \hyperref[bg:places]{number fields},
@@ -337,9 +346,13 @@ as $s \to \infty$, washing away all subexponential overhead to isolate the limit
 \chapter{Eight, Seven, Four}
 \label{ch:strassen}
 
-Why should a book that ends with prime numbers begin by multiplying two $2\times 2$ matrices? The reason lies in a contrast we noted in the Preliminaries. For an ordinary two-index matrix, the fewest rank-one outer products needed to build it is always equal to the largest identity matrix that can be extracted from it by row and column operations. Two-by-two matrix multiplication is the simplest three-index object for which those two quantities diverge: the standard definition uses \textbf{eight} scalar multiplications, Strassen's algorithm reduces that cost to \textbf{seven}, and in the opposite direction one copy yields only two independent scalar products, yet repeated doubling approaches \textbf{four} per step.
+Why should a book that ends with prime numbers and transcendental constants begin by multiplying two $2\times 2$ matrices? The reason lies in the contrast from the Preface and Preliminaries. For an ordinary two-index matrix, the fewest rank-one outer products needed to build it is always equal to the largest identity matrix that can be extracted from it by row and column operations. Two-by-two matrix multiplication is the simplest three-index object for which those two quantities diverge: the standard definition spends \textbf{eight} scalar multiplications, Strassen's 1969 algorithm cuts the build cost to \textbf{seven}, and running the comparison in reverse extracts only two independent scalar products $x_1 y_1, x_2 y_2$ from a single $2\times 2$ copy. Yet if we double the matrix size $s$ times and write $q_s$ for the largest number of independent scalar products recoverable from a $2^s \times 2^s$ multiplication by local linear maps, the limiting yield per doubling rises to the \textbf{four} in our title:
+\[
+  \lim_{s \to \infty} q_s^{1/s} \;=\; 4.
+\]
+The first two numbers count what we must spend to build a matrix product; the third measures how much independent work we can extract from it in bulk.
 
-In this chapter we translate matrix multiplication into a $3$-tensor, formalize the dual notions of rank and subrank, prove the limiting extraction rate of four via Behrend's geometric construction, and study Volker Strassen's 1988 theory of the asymptotic spectrum of tensors, the framework that turns bulk tensor conversions into numerical prices. The core results of this chapter are classical pre-2026 mathematics (aside from a brief closing connection to two 2026 papers on the big Witt ring), and they form the foundation on which every later chapter rests.
+In this chapter we translate matrix multiplication into a $3$-tensor, formalize the dual notions of rank and subrank, prove the limiting extraction rate of four via Behrend's geometric construction, and study Volker Strassen's 1988 theory of the asymptotic spectrum of tensors---the framework that turns bulk tensor conversions into numerical prices and connects them to eigenvalues and the big Witt ring. The core results of this chapter are classical pre-2026 mathematics (closing with a brief bridge to two 2026 papers on the e\~ne product and Witt rings), and they form the foundation on which every later chapter rests.
 
 \section{Sharing a multiplication}
 Let $X$ and $Y$ be $2\times 2$ matrices with real entries for the moment. By the usual rule,
@@ -633,7 +646,42 @@ For general $N = 2^s$, the central slice $i + j + k = g$ contains $r_N = \Theta(
 Taking roots as $m \to \infty$ gives $\Qtilde(M_2) \ge r_N^{1/s}$, and letting $s \to \infty$ drives the right-hand side to $4$, while Behrend's sphere argument above supplies the stronger finite-$n$ bound in Theorem~\ref{thm:subrank-Mn}.
 
 \section{Strassen's asymptotic spectrum of tensors}
-Up to this point we have studied rank and subrank separately. In his 1988 paper \emph{The asymptotic spectrum of tensors}~\cite{Str88}, Volker Strassen stepped back and asked a unifying question. Think of tensors as computational resources: we can run two tensors side by side ($T \oplus S$), compose them in nested blocks ($T \otimes S$), and convert one resource into another via local linear maps ($A \ge B$). In algebraic terms, the collection $\Tcal_k$ of $k$-site tensors over a field $\F$ (identifying tensors that differ only by a change of basis or unused zero coordinates) forms a \textbf{preordered semiring} with addition $\oplus$, multiplication $\otimes$, unit $D_1$, and preorder $\ge$.
+Up to this point we have studied rank and subrank separately. Before writing down Strassen's formal axioms, it helps to see why one should expect a deep family resemblance between computational resources, matrix eigenvalues, and classical counting problems.
+
+\aside{One algebraic pattern across six subjects.}
+Take two tiny lists of numbers, $A = (2, 3)$ and $B = (5, 7)$. There are two natural ways to combine them: \emph{pool the alternatives} into $(2, 3, 5, 7)$, or \emph{form all pairwise products} $(10, 14, 15, 21)$. Now test two simple summaries---the ordinary sum and the sum of squares:
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+List & Sum & Sum of squares \\
+\midrule
+$A = (2, 3)$ & $5$ & $13$ \\
+$B = (5, 7)$ & $12$ & $74$ \\
+Pooled $(2, 3, 5, 7)$ & $17 = 5 + 12$ & $87 = 13 + 74$ \\
+Pairwise products $(10, 14, 15, 21)$ & $60 = 5 \cdot 12$ & $962 = 13 \cdot 74$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Both summaries turn pooling into addition and pairing into multiplication, and the same holds for sums of cubes, fourth powers, and every higher power. Remarkably, this exact algebraic signature recurs across mathematics whenever we combine alternatives alongside independent pairs:
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Subject & Alternatives & Independent combinations & Measurement \\
+\midrule
+Counting & Disjoint union & Cartesian product & Cardinality \\
+Linear algebra & Block-diagonal sum & Kronecker product & Matrix rank \\
+Eigenvalues & Pool eigenvalues & Pairwise products & Trace of $M^m$ \\
+Probability & Disjoint outcomes & Independent events & Probability \\
+Finite-field geometry & Disjoint solution sets & Pairs of solutions & Point count \\
+Tensor complexity & Direct sum ($\oplus$) & Kronecker product ($\otimes$) & Spectral point \\
+\bottomrule
+\end{tabular}
+\end{center}
+With that shared template in view, Volker Strassen stepped back in his 1988 paper \emph{The asymptotic spectrum of tensors}~\cite{Str88} and added the crucial computational twist: among all measurements that turn $\oplus$ into $+$ and $\otimes$ into $\times$, \emph{which ones remain trustworthy when someone is allowed to redesign a computation by local linear maps?}
+
+Think of tensors as computational resources: we can run two tensors side by side ($T \oplus S$), compose them in nested blocks ($T \otimes S$), and convert one resource into another via local linear maps ($A \ge B$). In algebraic terms, the collection $\Tcal_k$ of $k$-site tensors over a field $\F$ (identifying tensors that differ only by a change of basis or unused zero coordinates) forms a \textbf{preordered semiring} with addition $\oplus$, multiplication $\otimes$, unit $D_1$, and preorder $\ge$.
 
 Rather than asking whether a single copy of $A$ restricts to a single copy of $B$, Strassen asked when $A$ can build $B$ \emph{in bulk}, meaning that $s$ copies of $A$ restrict to $s$ copies of $B$ up to a subexponential parallel overhead $c_s$ whose per-copy cost $c_s^{1/s}$ tends to~$1$ as $s$ grows (Preliminaries, Section~4). Formally, we write $A \gtrsim B$ if there exists a sequence of positive integers $c_s$ with $\log_2 c_s = o(s)$ (for instance $c_s = s^5$ or $c_s = \lceil 2^{\sqrt{s}}\rceil$) such that
 \[
@@ -692,26 +740,39 @@ The proof of the duality theorem is a separating-hyperplane argument, an infinit
 \]
 so duality yields $D_{\lceil u^m \rceil} \gtrsim T^{\otimes m}$. Hence $R(T^{\otimes ms}) \le c_s \lceil u^m \rceil^s$ with $c_s^{1/s} \to 1$; taking $ms$-th roots and letting $s \to \infty$ followed by $m \to \infty$ (which washes out integer rounding, since $\lceil u^m \rceil^{1/m} \to u$) forces $\Rtilde(T) \le u$. The symmetric argument with $D_{\lfloor \ell^m \rfloor}$ at $\ell = \min_{F\in\Delta} F(T)$ gives $\Qtilde(T) = \ell$.
 
-\subsection*{Endomorphisms, the e\~ne product, and why three sites restore a spectrum}
-It is illuminating to contrast the collapse of $\Delta(\Tcal_2)$ to a single number with a familiar object from linear algebra. Suppose we treat a square matrix $M$ not as a two-site tensor (where rows and columns may be transformed by \emph{independent} invertible maps), but as a linear operator $M\colon V \to V$ (an \emph{endomorphism}, where input and output must share the same change of basis). Under simultaneous conjugation $P M P^{-1}$, all eigenvalues $\alpha_i$ of $M$ survive, and the natural invariant is the reciprocal characteristic polynomial
+\subsection*{Endomorphisms, the e\~ne product, and what allowed maps preserve}
+Our two-list table at the start of this section explains how Strassen's spectrum fits alongside a classical algebraic construction going back to Ernst Witt (1930s), Gert Almkvist~\cite{Alm73}, and Daniel Grayson~\cite{Gra78}. Suppose we treat a square matrix $M$ not as a two-site tensor (where rows and columns may be transformed by \emph{independent} invertible maps $L M R$), but as a linear operator $M\colon V \to V$ (an \emph{endomorphism}, where input and output must share the same change of basis $P M P^{-1}$). Under conjugation $P M P^{-1}$, all eigenvalues $\alpha_i$ of $M$ survive, and the natural invariant packaging all power-sum traces $\tr(M^m) = \sum_i \alpha_i^m$ is the reciprocal characteristic polynomial
 \[
   P_M(z) \;:=\; \det(I - zM) \;=\; \prod_{i} (1 - \alpha_i z).
 \]
-Take two diagonal matrices $A = \operatorname{diag}(2, 3)$ and $B = \operatorname{diag}(5, 7)$ to watch the two semiring operations act on this polynomial. The direct sum $A \oplus B = \operatorname{diag}(2, 3, 5, 7)$ pools the eigenvalues, multiplying the polynomials: $P_{A\oplus B}(z) = P_A(z)\, P_B(z)$. The Kronecker product $A \otimes B = \operatorname{diag}(10, 14, 15, 21)$, by contrast, forms all pairwise products of eigenvalues:
+On our two diagonal matrices $A = \operatorname{diag}(2, 3)$ and $B = \operatorname{diag}(5, 7)$, the direct sum $A \oplus B = \operatorname{diag}(2, 3, 5, 7)$ pools the eigenvalues and multiplies the polynomials ($P_{A\oplus B}(z) = P_A(z)\, P_B(z)$), whereas the Kronecker product $A \otimes B = \operatorname{diag}(10, 14, 15, 21)$ forms all pairwise products of eigenvalues:
 \[
   (1 - 2z)(1 - 3z) \;\star\; (1 - 5z)(1 - 7z)
   \;=\; (1 - 10z)(1 - 14z)(1 - 15z)(1 - 21z).
 \]
-On polynomials (and formal power series with constant term~$1$), this pairwise-root multiplication defines the \textbf{e\~ne product}, introduced by Ricardo P\'erez-Marco and denoted by~$\star$:
+On polynomials and formal power series with constant term~$1$, this pairwise-root multiplication defines the \textbf{e\~ne product}, introduced by Ricardo P\'erez-Marco~\cite{PM19} and denoted by~$\star$:
 \[
   (f \star g)(z) \;:=\; \prod_{i, j} (1 - \alpha_i \beta_j z), \qquad\text{so that}\qquad P_{A \otimes B} \;=\; P_A \star P_B.
 \]
-Equipped with ordinary multiplication as its addition and the e\~ne product as its multiplication, the formal power series $1 + z\F[[z]]$ (series $1 + c_1 z + c_2 z^2 + \cdots$ with coefficients in $\F$) form a commutative ring; as Barsky, P\'erez-Marco, and Ramis showed in June 2026~\cite{BPR26}, this gives a direct, self-contained construction of the classical \textbf{big Witt ring} (whose prime-$p$ counterparts will reappear as Witt coordinates in Chapter~6).
+Equipped with ordinary multiplication as its addition and the e\~ne product as its multiplication, the formal power series $1 + z\F[[z]]$ form a commutative ring; as Barsky, P\'erez-Marco, and Ramis showed in June 2026~\cite{BPR26}, this gives a direct, self-contained presentation of the classical \textbf{big Witt ring} (linked earlier to endomorphism rings by Almkvist~\cite{Alm73} and Grayson~\cite{Gra78}, and to finite-field zeta functions by Ramachandran~\cite{Ram15}; its prime-$p$ counterparts will reappear as Witt coordinates in Chapter~6).
 
-Seen through this lens, allowing independent row and column maps on a two-site matrix erases its eigenvalues and collapses the entire polynomial $P_M(z)$ down to a single number, its rank. Moving from two sites to three restores a rich spectrum of invariants: Strassen's asymptotic spectrum $\Delta(\Tcal_k)$ plays the role of the missing characteristic polynomial for multi-site tensors, and evaluating sequences of spectral points on a tensor even maps $\Tcal_k$ back into real big Witt vectors, a connection developed in December 2026~\cite{LeB26}.
+Here, however, an important distinction separates the two worlds: \emph{changing the allowed transformations changes what a local map can see, and therefore which invariants survive.} Look at two concrete $2\times 2$ comparisons:
+\begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=3pt]
+  \item \emph{Conjugation versus independent row/column maps:} The zero matrix and the nonzero nilpotent matrix $\bigl(\begin{smallmatrix}0 & 1 \\ 0 & 0\end{smallmatrix}\bigr)$ share the identical reciprocal characteristic polynomial $\det(I - zM) = 1$, yet they have different ranks ($0$ and~$1$). Switching from simultaneous conjugation $P M P^{-1}$ to independent local maps $L M R$ does not simply shrink $P_M(z)$ to rank; it trades one family of invariants for another, erasing eigenvalues altogether and leaving rank as the sole point of $\Delta(\Tcal_2)$.
+  \item \emph{Fields versus integers (adapted from~\cite[\S 14.1]{LeB26}):} Now compare the two diagonal matrices
+  \[
+    A \;=\; \begin{pmatrix}1 & 0 \\ 0 & 2\end{pmatrix}
+    \qquad\text{and}\qquad
+    B \;=\; \begin{pmatrix}1 & 0 \\ 0 & 4\end{pmatrix}.
+  \]
+  As linear operators, they have different eigenvalues ($2$ versus~$4$). As two-site tensors over $\Q$, they are equivalent: double the second row to turn $A$ into $B$, or halve it to go back. Over $\Z$, the return trip hits a denominator ($1/2 \notin \Z$). Reduced modulo~$2$, both look identical; reduced modulo~$4$, they separate again.
+\end{itemize}
+That tiny pair $A, B$ previews the whole arc of our book: passing from two sites to three restores a rich spectrum of invariants beyond rank, and restricting from fields to integers brings prime divisibility into the comparison.
+
+It is tempting to conclude that Strassen's asymptotic spectrum and big Witt ring theory are simply the same theory in different notation, yet that claim goes too far. Evaluating sequences of spectral points on a tensor does map $\Tcal_k$ into big Witt vectors, sharing the same $(\oplus, \otimes)$ ring structure~\cite{LeB26}. What Strassen adds is monotonicity under local linear maps---and~\cite[Theorem 4.2]{LeB26} reveals a striking boundary: if one packages spectral measurements into Witt series and insists that they behave like rational functions on every two- and three-site wire, the entire construction collapses to the rank of a single fixed matrix flattening. To see past matrix cuts (and distinguish the Preface's $D_4$ from $M_2$), the spectral points we build in Chapters~2 through~4 must therefore leave familiar characteristic-polynomial invariants behind.
 
 \aside{What Chapter~1 gave us.}
-Beginning from $2\times 2$ matrix multiplication ($8$ naive products, $7$ via Strassen), we saw how three indices split asymptotic rank ($\Rtilde(M_2) = 2^\omega$) from asymptotic subrank ($\Qtilde(M_2) = 4$), and how Strassen's 1988 duality theorem reduces the search for $\omega$ to the search for new spectral points in $\Delta(\Tcal_k)$. Every one-site flattening of $M_2$ attains only the minimum value, $4$. To push lower bounds above $4$, we must discover spectral points that go beyond matrix cuts. In Chapter~2 we do so by turning the logarithm of a spectral point into a geometric distance between sites.
+Beginning from $2\times 2$ matrix multiplication ($8$ naive products, $7$ via Strassen), we saw how three indices split asymptotic rank ($\Rtilde(M_2) = 2^\omega$) from asymptotic subrank ($\Qtilde(M_2) = 4$), and how Strassen's 1988 duality theorem turns bulk comparisons into a search for new spectral points in $\Delta(\Tcal_k)$. Every one-site matrix cut---and even every rational Witt-series invariant---sees only the minimum value~$4$ on $M_2$. To measure what ordinary cuts miss, we turn in Chapter~2 to geometry, letting the logarithm of a spectral point assign a distance to every wire.
 
 % Chapter 2
 \chapter{What does a wire cost?}
@@ -1113,9 +1174,11 @@ Here $p(\mathbf{1}) = \log_2 |E|$ because placing all $d$ coordinates at~$1$ and
 On our four-voxel sculpture ($|E| = 4$, each $2$D shadow of size~$3$, and each $1$D shadow of size~$2$), the symmetric cube with side lengths $b_1 = b_2 = b_3 = 4^{1/3} \approx 1.587$ already fits inside every view: its edges satisfy $1.587 \le 2$ and its faces satisfy $4^{2/3} \approx 2.52 \le 3$. As a general corollary, whenever a collection of coordinate subsets $S$ covers each coordinate $i \in [d]$ exactly $k$ times, multiplying the box inequalities over the collection recovers the uniform-cover inequality $|E|^k \le \prod_S |\pi_S E|$.
 
 \Needspace{9\baselineskip}\section{Returning to matrix multiplication}
-We can now see clearly why fifty-seven years of work after Strassen never pushed the lower bound on $\omega$ past~$2$, and what geometric move finally breaks that stalemate. On any Euclidean triangle of perimeter $P > 0$, the three pairwise wires of $M_n$ have total price $P\log_2 n$, while a three-way shared diagonal $D_r$ has price $(P/2)\log_2 r$. Thus the restriction $D_r \ge M_n$ implies $P\log_2 n \le (P/2)\log_2 r$, which simplifies to $r \ge n^2$ regardless of the shape of the triangle.
+Before pushing past $\omega = 2$, pause to ask a fair question: if every Euclidean triangle of perimeter $P > 0$ charges $P\log_2 n$ for the three pairwise wires of $M_n$ and $(P/2)\log_2 r$ for a three-way shared diagonal $D_r$---so that $D_r \ge M_n$ still yields only $r \ge n^2$ regardless of the triangle's shape---what did we actually gain by constructing Euclidean prices in Theorem~\ref{thm:euclid-price}?
 
-To beat $n^2$, we would need a metric space on three sites $A, B, C$ in which the pairwise wire lengths remain $d_{AB} = d_{BC} = d_{AC} = 2$, yet a three-way shared bit costs strictly \emph{less} than~$3$. Look at the star-shaped tree---a \emph{tripod}---in Figure~\ref{fig:tripod}: its three tips $A, B, C$ are still at distance~$2$ from one another along the branches, yet all three meet at a central hub $O$ at distance~$1$ from each tip. Why can this four-point metric not sit inside any Euclidean space? If $d(A,O) + d(O,B) = 1 + 1 = 2 = d(A,B)$ in Euclidean space, then $O$ must be the midpoint of segment $AB$, and similarly the midpoint of $BC$ and $CA$---impossible, because the three sides of an equilateral triangle have three distinct midpoints.
+We gained three things at once. First, as soon as a problem involves four or more sites, Euclidean mean width already beats ordinary matrix cuts dramatically, driving all four applications in Section~2.8 (arithmetic circuits, $\VP \neq \VNP$, sunflowers, and $\Omega(N\sqrt{\log N})$ Fourier transforms). Second, the crossed-wire test of Section~2.5 isolated the exact geometric obstruction separating Euclidean space from non-Euclidean norms. Third, the self-referential existence engine of Chapter~3---which builds Euclidean prices by showing that any missing dimension would accelerate a computation---becomes the blueprint we now transplant onto a single non-Euclidean shape to break past $\omega = 2$.
+
+To beat $n^2$, we need a metric space on three sites $A, B, C$ in which the pairwise wire lengths remain $d_{AB} = d_{BC} = d_{AC} = 2$, yet a three-way shared bit costs strictly \emph{less} than~$3$. Look at the star-shaped tree---a \emph{tripod}---in Figure~\ref{fig:tripod}: its three tips $A, B, C$ are still at distance~$2$ from one another along the branches, yet all three meet at a central hub $O$ at distance~$1$ from each tip. Why can this four-point metric not sit inside any Euclidean space? If $d(A,O) + d(O,B) = 1 + 1 = 2 = d(A,B)$ in Euclidean space, then $O$ must be the midpoint of segment $AB$, and similarly the midpoint of $BC$ and $CA$---impossible, because the three sides of an equilateral triangle have three distinct midpoints.
 
 \begin{figure}[!htb]\centering
 \begin{tikzpicture}[font=\small,line width=1.25pt]
@@ -1138,7 +1201,7 @@ In light of the companion 2026 upper bound $\omega \le 9/4$~\cite{NineFourths,AB
   6\log_2 n \;\le\; \frac{8}{3}\log_2 r \quad\Longrightarrow\quad r \;\ge\; n^{6/(8/3)} \;=\; n^{9/4}.
 \]
 
-\lens{Polyhedral nets}{A flat piece of paper imposes Euclidean rigidity: cut a dodecahedron open along its edges and you get one of $43{,}380$ flat nets, yet the moment the hinges fold up into three dimensions, shortcuts open between faces that sat far apart in the plane. The tripod performs the same trick in metric geometry: stepping off the flat plane lets three equidistant tips share a cheap central hub without changing any pairwise edge length.}
+\lens{Flat versus intrinsic geometry}{A subtle contrast distinguishes this from folding a physical sheet of paper. When one of the $43{,}380$ flat nets of a dodecahedron folds up in three-dimensional space, ambient straight-line distances between faces shrink while shortest paths measured \emph{along the paper} stay Euclidean. Moving from a flat triangle to the tripod changes something deeper: it replaces the \emph{intrinsic} metric itself by a tree metric that cannot sit isometrically in any Euclidean space, letting a central hub $O$ sit halfway between all three pairs simultaneously.}
 
 How does the 2026 preprint~\cite{MM94} argue for $\omega \ge 9/4$? Rather than building the tripod functional by hand, it proceeds by contradiction. If $\omega < 9/4$, then the desired tripod price cannot exist. The proof uses that exclusion to force local decompositions on a high-dimensional sphere to collapse into a lower-dimensional pattern, converts that collapse into a recursive acceleration of a programmable computation, and then invokes the self-referential diagonal contradiction of Chapter~3 to rule out the acceleration. Combined with the matching upper bound over $\C$ and its extension to arbitrary fields~\cite{NineFourths,ABVZ26}, this gives $\omega = 9/4$ over every field~\cite[Theorem 1.1]{MM94}.
 
@@ -1385,7 +1448,11 @@ Comparing and conditionally swapping two $w$-bit records takes $O(w)$ Boolean ga
 In terms of the word-length scale~$h$ from Section~3.1, a network of $2^h$ gates can verify $\lfloor 2^h / h^a \rfloor$ computation steps for a fixed constant~$a$: the overhead of checking is only a polynomial factor $h^a$, which is tiny compared with a constant-fraction saving $\eta E$ in the price of~$I$ (since $E = 2^{h+o(h)}$ grows exponentially with~$h$).
 
 \section{Where the saving comes from}
-Why should assuming a finite ceiling~$k$ on the dimension of a Euclidean space of spectral prices yield a uniform acceleration? In~\cite{Euclid}, one builds Euclidean flats one orthogonal direction at a time, starting from a single matrix cut (a one-dimensional line). If no $(k+1)$-dimensional flat exists, then for every spectral point $\phi$ on our ambient space, a sufficiently large $(k+1)$-dimensional cube of wires~$X$ (for $k=1$, a flat grid of wires in the plane; for $k=2$, a three-dimensional cube of wires whose opposite faces cannot all be separated by any planar projection) must be priced no higher than at least one of finitely many lower-dimensional routing alternatives $Y_1, \dots, Y_t$: no hidden transverse direction can escape detection by $k$ coordinate tests. As we verify next, Strassen's duality converts that pointwise inequality into a single algebraic substitution, yielding the uniform saving from~\cite{Euclid} that feeds into our subtraction.
+At first sight, the link between geometry and algorithms looks mysterious: how could a missing geometric dimension possibly imply a faster computer program? The answer runs through Strassen's duality theorem in two steps.
+
+First, imagine trying to spread wire terminals out in $(k+1)$ independent directions when every spectral price in the spectrum is stuck inside a $k$-dimensional shadow. Because no price can see a $(k+1)$-st orthogonal direction, the long wires across a $(k+1)$-dimensional cube of terminals look geometrically squashed: for each spectral point $\phi$, at least one of finitely many lower-dimensional routings $Y_1, \dots, Y_t$ connects the same terminals just as cheaply as the full cube~$X$. Second, Strassen's duality theorem reads a pointwise price inequality in reverse: whenever no spectral point separates $X$ from the cheaper routings $Y_1, \dots, Y_t$, there must exist a concrete algebraic tensor substitution that replaces $X$ by those cheaper pieces. When $X$ sits inside the tensor representing a computation's verification trace, replacing it by cheaper pieces literally produces a shorter executable plan---a faster program computing the same result.
+
+Concretely,~\cite{Euclid} builds Euclidean flats one orthogonal direction at a time, starting from a single matrix cut (a one-dimensional line). If no $(k+1)$-dimensional flat exists, then for every spectral point $\phi$ on our ambient space, a sufficiently large $(k+1)$-dimensional cube of wires~$X$ (for $k=1$, a flat grid of wires in the plane; for $k=2$, a three-dimensional cube of wires whose opposite faces cannot all be separated by any planar projection) satisfies $\phi(X) \le \max_{1 \le j \le t} \phi(Y_j)$ for finitely many lower-dimensional routing alternatives $Y_1, \dots, Y_t$. As we verify next, Strassen's duality converts that pointwise inequality into a single algebraic substitution, yielding the uniform saving from~\cite{Euclid} that feeds into our subtraction.
 
 \begin{lemma}[Conditional acceleration, exact case~\cite{Euclid}]
 In the finite-field construction under this cube exclusion, for sufficiently large scale~$h$ one can fix a programmable network with $E$ opposite-terminal pairs and a deterministic procedure that turns each permitted controller~$u$ into a shorter executable plan $F(u)$. For a constant $\eta > 0$ independent of $h$ and $u$,
@@ -1661,6 +1728,8 @@ From this point onward it is cleaner to use natural logarithms. Writing $|x|_\in
 which states that taking the logarithm of $|x|_\infty = \prod_p p^{v_p(x)}$ cancels the sum of $\ln|x|_p = -v_p(x)\ln p$ across all primes. For example, $x = 12 = 2^2 \cdot 3$ contributes $\ln 12 - 2\ln 2 - \ln 3 = 0$. For matrices and tensors, the product formula generalizes to a one-sided inequality.
 
 \section{How much rank can all the primes lose?}
+Before proving the inequality below, pause to ask why an inequality about matrix divisibility should ever become an instrument for proving theorems about prime numbers. Look back at Chapter~1's tiny pair $\operatorname{diag}(1,2)$ and $\operatorname{diag}(1,4)$, and at the scalar product formula~\eqref{eq:product-formula}: a single nonzero integer divisible by many large prime powers must itself be large, because $|x|_\infty = \prod_p p^{v_p(x)}$. Lifting that balance from one integer to an entire integer array says that a tensor cannot simultaneously have \emph{small Euclidean entries}, \emph{high rank over~$\Q$}, and \emph{heavy rank collapse across many primes or prime powers}. In Chapters~5 through~7, the 2026 preprints turn that budget into a trap: whenever a hypothetical arithmetic anomaly occurs---too many primes clustering because of an off-line zeta zero, a sum concealing too many repeated prime powers, or complex integrals obeying an accidental polynomial equation---one assembles a concrete integer tensor whose combined prime divisibility exceeds what its Euclidean size can pay for.
+
 Before 2026, two nineteenth-century theorems---H.\,J.\,S.~Smith's normal form (1861) and Hadamard's determinant inequality (1893)---already gave a sharp budget controlling how much rank an integer matrix can lose across all primes combined, later extended to Euclidean lattices by Gaudron and R\'emond~\cite{GR11} and Bost and Chen~\cite{BC13}.
 
 Recall that integer Gaussian elimination without division---using only integer row and column swaps, sign flips, and adding integer multiples of one row or column to another (unimodular operations)---preserves rank modulo every prime~$p$. Any nonzero integer matrix $T \in \Z^{a\times b}$ of rank~$q$ can be brought by unimodular operations into \textbf{Smith normal form}: a diagonal of positive integers $d_1 \mid d_2 \mid \cdots \mid d_q$, followed by zeros. The diagonal entries $d_j$ are uniquely determined by $T$, and at any prime~$p$, the rank of $T$ modulo~$p$ is simply the number of entries $d_j$ not divisible by~$p$.
@@ -1836,22 +1905,20 @@ Take $p = 3$ and set $h = 1$ with damping step $s = \ln 3$ (one factor of~$3$ pe
 \end{worked}
 
 \aside{What Chapter~4 gave us.}
-We now have the core framework of \emph{Eight, Seven, Four}. Beginning from matrix rank halving under two errors (Proposition~\ref{prop:rank-halving}), we moved to the two-error tensor theorem (proving $r_8(n) = n^{\sqrt{2}+o(1)}$), passed from Smith normal form to the full adelic comparison budget across all primes (Theorem~\ref{thm:adelic}), and saw how probing prime powers casts integers as signals obeying Bose's law, Frobenius periodicity, and a first-order prime derivative.
+Chapters~1--4 form the self-contained core of \emph{Eight, Seven, Four}: from two-error rank halving (Proposition~\ref{prop:rank-halving}) and $r_8(n) = n^{\sqrt{2}+o(1)}$ to Smith normal form, the adelic comparison budget (Theorem~\ref{thm:adelic}), Bose's law, and the prime derivative. Figure~\ref{fig:adelic-branches} maps the three routes ahead: Chapters~5--7 introduce the Riemann hypothesis (via a hidden digit), $abc$/Beal/powerful numbers (via prime divisibility in sums), and periods/Schanuel/odd zeta values (via loops around zero), sketching how the 2026 preprints apply Chapter~4's framework to each.
 
 \begin{figure}[!htb]\centering
 \begin{tikzpicture}[font=\small,>=Stealth,
-  hub/.style={draw=tealink, line width=1pt, fill=softtint, rounded corners=3pt, inner xsep=10pt, inner ysep=5pt},
-  branch/.style={draw=rulegray, line width=0.8pt, fill=white, rounded corners=3pt, minimum width=3.6cm, inner xsep=6pt, inner ysep=5pt, align=center}]
-\node[hub, text=tealink, font=\bfseries] (a) at (0,1.55) {Adelic comparison};
+  hub/.style={draw=tealink, line width=1pt, fill=softtint, rounded corners=3pt, inner xsep=10pt, inner ysep=4pt},
+  branch/.style={draw=rulegray, line width=0.8pt, fill=white, rounded corners=3pt, minimum width=3.6cm, inner xsep=6pt, inner ysep=4pt, align=center}]
+\node[hub, text=tealink, font=\bfseries] (a) at (0,1.25) {Adelic comparison};
 \foreach \x/\n/\s/\t in {-4.75/5/Prime counts/Hidden digits,0/6/Integer sums/Prime powers,4.75/7/Loops \& periods/Transcendence}{
-\node[branch, anchor=north] (b\n) at (\x,.25) {\textbf{Ch.~\n\;\textperiodcentered\;\s}\\[2pt]{\footnotesize\color{slate}\t}};
-\draw[->,tealink,thick] (a.south)--(0,.88)-|(b\n.north);}
+\node[branch, anchor=north] (b\n) at (\x,.2) {\textbf{Ch.~\n\;\textperiodcentered\;\s}\\[1pt]{\footnotesize\color{slate}\t}};
+\draw[->,tealink,thick] (a.south)--(0,.72)-|(b\n.north);}
 \end{tikzpicture}
-\caption{Three arithmetic branches flowing from Chapter~4's adelic comparison, each anchored in its own elementary starting example.}
+\caption{Three arithmetic branches flowing from Chapter~4's adelic comparison, each anchored in one elementary example.}
 \label{fig:adelic-branches}
 \end{figure}
-
-Figure~\ref{fig:adelic-branches} maps the three routes ahead. Chapters~1 through~4 form the self-contained core of the book. In Chapters~5 through~7 we shift perspective to offer introductory sketches of how this adelic framework enters the 2026 preprints on three classical families of conjectures, explaining each conjecture from scratch, marking what mathematicians had already established before 2026, and anchoring each chapter in one concrete hands-on example. Chapter~5 uses a recording game to expose a hidden digit (the Riemann hypothesis); Chapter~6 tracks how much prime divisibility a sum can conceal (the $abc$ conjecture, Fermat, Beal, and powerful numbers); and Chapter~7 compares loops around zero to polynomial relations among constants (periods, Schanuel's conjecture, and odd zeta values).
 \FloatBarrier
 
 % Chapter 5
@@ -2389,7 +2456,9 @@ As $h$ grows, these pairs $(a \bmod 2^h,\, b \bmod 2^h)$ fit together coherently
 \aside{From Galois symmetries to Grothendieck's period conjecture.}
 In the 1960s, Alexander Grothendieck conjectured that \emph{every} polynomial relation among periods has a geometric explanation, with no accidental numerical coincidences. More concretely, a period matrix $c_U$ compares two descriptions of the same geometric object: topological paths and loops on one side, and algebraic differential forms on the other (organized by a nested chain of subspaces called a \emph{filtration}, analogous to polynomials vanishing to order at least~$j$ at~$0$).
 
-Viewing a degree-$d$ polynomial $P$ on the entries of $c_U$ as a linear functional on tensor powers $c_U^{\otimes d}$,~\cite{Adelic,Monodromy} adapt Chapter~4's adelic comparison to respect this filtration. Tracking how $2$-adic Galois symmetries act on the period matrix and taking their \textbf{Zariski closure}~$G$ (the smallest matrix group cut out by polynomial equations containing all those symmetries), the adelic height budget forces every polynomial relation over $\Qbar$ satisfied by the period matrix to hold throughout the entire complex symmetry orbit $G(\C)$. To state the result cleanly,~\cite{Monodromy} works with a \emph{compatibly presented cohomological system} (a geometric space whose paths, differential forms, and filtration are given by explicit rational data) and passes to the \emph{connected component} of the Zariski closure (discarding finitely many isolated reflections or permutations so that $G(\C)$ forms a single continuous family of matrices containing the identity).
+Viewing a degree-$d$ polynomial $P$ on the entries of $c_U$ as a linear functional on tensor powers $c_U^{\otimes d}$,~\cite{Adelic,Monodromy} adapt Chapter~4's adelic comparison to respect this filtration. Why should controlling the size of integer tensors force a polynomial equation about \emph{complex} integrals to survive $2$-adic Galois symmetries? Think of Chapter~4's budget applied simultaneously at two places: the complex (archimedean) place and the $2$-adic place. Because the paths and differential forms are defined by rational equations, the same geometric object supplies both the complex period matrix $c_U$ and the $2$-adic comparison data acted upon by Galois matrices~$g$. If a polynomial $P$ vanished at $c_U$ (driving the complex value of $P(c_U^{\otimes d})$ to zero) while failing to vanish at some Galois translate $g\,c_U^{-1}$, then as tensor powers grow, the $2$-adic side would preserve nonvanishing spectral rank along the orbit while the complex side collapsed to zero---violating Chapter~4's simultaneous rank-versus-height budget across places.
+
+Tracking how $2$-adic Galois symmetries act on the period matrix and taking their \textbf{Zariski closure}~$G$ (the smallest matrix group cut out by polynomial equations containing all those symmetries), this adelic comparison forces every polynomial relation over $\Qbar$ satisfied by the period matrix to hold throughout the entire complex symmetry orbit $G(\C)$. To state the result cleanly,~\cite{Monodromy} works with a \emph{compatibly presented cohomological system} (a geometric space whose paths, differential forms, and filtration are given by explicit rational data) and passes to the \emph{connected component} of the Zariski closure (discarding finitely many isolated reflections or permutations so that $G(\C)$ forms a single continuous family of matrices containing the identity).
 
 \begin{theorem}[Period orbits, 2026 preprint~\cite{Monodromy}]\label{thm:period-orbit}
 For a compatibly presented cohomological system $U$ as in~\cite{Monodromy}, let $c_U$ be its period comparison matrix and let $G$ be the connected component of the Zariski closure of the $2$-adic Galois action. Then $G$ is defined over $\Q$, and for every polynomial $P$ with algebraic coefficients,
@@ -2637,7 +2706,7 @@ we still get $r \ge n^{\sqrt{2}-o(1)}$. Bound $\Pcal_2(A)$ from the center of th
 
 \section{Guide to the sources}
 \aside{The title question and asymptotic spectra.}
-For the original seven-product algorithm, begin with Strassen~\cite{Str69}; for asymptotic spectra and the distinction between restriction and degeneration, read Strassen~\cite{Str87,Str88,Str91} alongside Kopparty, Moshkovitz, and Zuiddam~\cite[Theorem 3]{KMZ20} and the comprehensive survey by Wigderson and Zuiddam~\cite{WZ25}. For the e\~ne product construction of the big Witt ring and its link to the asymptotic spectrum of tensors, see Barsky, P\'erez-Marco, and Ramis~\cite{BPR26} and Le~Blanc~\cite{LeB26}.
+For the original seven-product algorithm, begin with Strassen~\cite{Str69}; for asymptotic spectra and the distinction between restriction and degeneration, read Strassen~\cite{Str87,Str88,Str91} alongside Kopparty, Moshkovitz, and Zuiddam~\cite[Theorem 3]{KMZ20} and the comprehensive survey by Wigderson and Zuiddam~\cite{WZ25}. For the classical link between endomorphisms, zeta functions, and the big Witt ring, see Almkvist~\cite{Alm73}, Grayson~\cite{Gra78}, and Ramachandran~\cite{Ram15}; for the e\~ne product presentation and its relationship (including the collapse boundary~\cite[Theorem 4.2]{LeB26}) to the asymptotic spectrum of tensors, see P\'erez-Marco~\cite{PM19}, Barsky, P\'erez-Marco, and Ramis~\cite{BPR26}, and Le~Blanc~\cite{LeB26}.
 
 \aside{Geometry and computation.}
 Read the quantum functionals of Christandl, Vrana, and Zuiddam~\cite{CVZ17} beside the shared-label distillation rates of Vrana and Christandl~\cite{VC16}, and see Bryant and Tupper~\cite{BT14} and Schneider~\cite{Sch14} for mean width and diversities. The Euclidean tensor-price theorem and its self-referential acceleration proof appear in~\cite{Euclid}. On nearly linear memory verification, see Gurevich--Shelah~\cite{GS89} and Ben-Sasson et~al.~\cite{BS13}, and compare Ryan Williams's algorithmic diagonalization~\cite{Wil13}. For the Fourier rectangle go to~\cite[Theorem 2.2]{FFT}, for circuit bounds beyond grids see~\cite{Perm}, and for the tripod argument behind $\omega = 9/4$ begin with the introduction to~\cite{MM94}.
@@ -2668,9 +2737,12 @@ The last describes an argument distinct from the paper's proof and excludes the 
 % BIBLIOGRAPHY
 %======================================================================
 \begin{thebibliography}{99}
-\setlength{\itemsep}{2pt plus 1pt}
+\setlength{\itemsep}{0.6pt plus 0.4pt}
 \phantomsection
 \addcontentsline{toc}{chapter}{References}
+
+\bibitem{Alm73}
+G.~Almkvist, \emph{Endomorphisms of finitely generated projective modules over a commutative ring}, \href{https://doi.org/10.1007/BF02388522}{Ark.\ Mat.\ \textbf{11} (1973), 263--301}.
 
 \bibitem{ABVZ26}
 A.~Amanov, M.~van den Berg, and J.~Zuiddam, \emph{Multiplying matrices via polynomials: exposition and barriers}, \href{https://arxiv.org/abs/2610.30054}{\texttt{arXiv:2610.30054}} (Oct.~2026).
@@ -2728,6 +2800,9 @@ B.~Dwork, \emph{On the zeta function of a hypersurface}, \href{https://doi.org/1
 
 \bibitem{GR11}
 \'E.~Gaudron and G.~R\'emond, \emph{Minima, pentes et alg\`ebre tensorielle}, \href{https://doi.org/10.1007/s11856-012-0109-x}{Israel J.\ Math.\ \textbf{195} (2013), 565--591} (\href{https://arxiv.org/abs/1109.2812}{\texttt{arXiv:1109.2812}}).
+
+\bibitem{Gra78}
+D.~R.~Grayson, \emph{Grothendieck rings and Witt vectors}, \href{https://doi.org/10.1080/00927877808822245}{Comm.\ Algebra \textbf{6} (1978), no.~3, 249--255}.
 
 \bibitem{GS89}
 Y.~Gurevich and S.~Shelah, \emph{Nearly linear time}, Logic at Botik '89, \href{https://doi.org/10.1007/3-540-51237-3_10}{Lecture Notes in Comput.\ Sci.\ \textbf{363}, Springer, 1989, 108--118}.
@@ -2812,6 +2887,12 @@ OpenAI, \oailink{Beals-conjecture-and-primes-of-order-three-December-14-2026}{\e
 
 \bibitem{EMW}
 OpenAI, \oailink{The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026}{\emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}}, preprint, Dec.~14, 2026.
+
+\bibitem{PM19}
+R.~P\'erez-Marco, \emph{The e\~ne product over a commutative ring}, \href{https://arxiv.org/abs/1911.09140}{\texttt{arXiv:1911.09140}} (Nov.~2019).
+
+\bibitem{Ram15}
+N.~Ramachandran, \emph{Zeta functions, Grothendieck groups, and the Witt ring}, \href{https://doi.org/10.1016/j.bulsci.2014.11.004}{Bull.\ Sci.\ Math.\ \textbf{139} (2015), no.~6, 599--627} (\href{https://arxiv.org/abs/1407.1813}{\texttt{arXiv:1407.1813}}).
 
 \bibitem{RVW02}
 O.~Reingold, S.~Vadhan, and A.~Wigderson, \emph{Entropy waves, the zig-zag graph product, and new constant-degree expanders}, \href{https://doi.org/10.2307/3062153}{Ann.\ of Math.\ \textbf{155} (2002), 157--187}.
