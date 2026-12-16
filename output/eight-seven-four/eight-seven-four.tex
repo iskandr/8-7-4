@@ -622,15 +622,17 @@ In 1979, Dario Bini found that allowing the entries of local linear maps to depe
 
 A \textbf{degeneration} replaces constant local linear maps with maps whose entries are polynomials in a formal variable $\eps$. If their combined action produces $\eps^a B$ plus terms of strictly higher degree in $\eps$, we read off the leading coefficient $B$ (equivalently, individual maps may use negative powers of $\eps$ as long as the product starts at degree zero, since clearing denominators merely shifts $a$).
 
-Let $N = 2^s$ and fix an integer $g \approx 3N/2$. To isolate the edge-disjoint triples satisfying $i + j + k = g$ on $M_N = \sum_{i,j,k=1}^N e_{ij} \otimes e_{jk} \otimes e_{ki}$, expand the nonnegative square $(i + j + k - g)^2 = i^2 + j^2 + (k-g)^2 + 2ij + 2j(k-g) + 2(k-g)i$. It separates into three pieces depending only on $(i,j)$, $(j,k)$, and $(k,i)$. Applying the corresponding three diagonal scaling maps,
+How do we pick many triples $(i, j, k) \in \{1, \dots, N\}^3$ ($N = 2^s$) that share no edges? Any two coordinates must determine the third, and the simplest rule doing that is a constant sum $i + j + k = g$ (for $N = 2$ and $g = 4$, this gives $(1,1,2)$, $(1,2,1)$, and $(2,1,1)$). Ordinary variable deletion fails here, because keeping the edges of those three triples also keeps every edge of $(1,1,1)$, letting $(1,1,1)$ sneak in as a ghost triangle.
+
+To suppress every triple with $i + j + k \neq g$ using powers of $\eps$, we want a nonnegative exponent that equals~$0$ on $i + j + k = g$ and is strictly positive everywhere else, while splitting into pieces that each site can apply locally. The linear difference $i + j + k - g$ goes negative on $(1,1,1)$ (which would blow up as $\eps \to 0$). Squaring it fixes the sign: $(i + j + k - g)^2 = i^2 + j^2 + (k-g)^2 + 2ij + 2j(k-g) + 2(k-g)i$ is nonnegative, vanishes only on $i + j + k = g$, and separates into three pieces depending only on $(i,j)$, $(j,k)$, and $(k,i)$. Applying the corresponding three diagonal scaling maps,
 \begin{align*}
   L_1(\eps)\,e_{ij} &= \eps^{i^2 + 2ij}\, e_{ij}, \\
   L_2(\eps)\,e_{jk} &= \eps^{j^2 + 2j(k-g)}\, e_{jk}, \\
   L_3(\eps)\,e_{ki} &= \eps^{(k-g)^2 + 2(k-g)i}\, e_{ki},
 \end{align*}
-multiplies each basis triple $(i,j,k)$ by $\eps^{(i + j + k - g)^2}$. The constant term ($\eps^0$) therefore isolates the triples with $i + j + k = g$. For $N = 2$ and $g = 4$, the surviving triples are $(1,1,2)$, $(1,2,1)$, and $(2,1,1)$. Attempting to keep their edges by ordinary deletion would also keep $(1,1,1)$, whereas here $(1,1,1)$ carries the factor $\eps^1$ and vanishes in the leading coefficient. The three survivors form $D_3$, proving that the \textbf{border subrank} satisfies $\underline{Q}(M_2) \ge 3$ (a matching upper bound of Kopparty, Moshkovitz, and Zuiddam~\cite[Theorem 3]{KMZ20} gives exact equality, $\underline{Q}(M_2) = 3$).
+multiplies each basis triple $(i,j,k)$ by $\eps^{(i + j + k - g)^2}$. The constant term ($\eps^0$) therefore isolates the triples with $i + j + k = g$. At $N = 2$ and $g = 4$, the ghost triple $(1,1,1)$ now carries the factor $\eps^1$ and drops out of the leading coefficient, leaving $D_3$. This proves that the \textbf{border subrank} satisfies $\underline{Q}(M_2) \ge 3$ (a matching upper bound of Kopparty, Moshkovitz, and Zuiddam~\cite[Theorem 3]{KMZ20} gives exact equality, $\underline{Q}(M_2) = 3$).
 
-For general $N = 2^s$, the central slice $i + j + k = g$ contains $r_N = \Theta(N^2)$ edge-disjoint triples (any two coordinates determine the third). Converting this degeneration back into an \emph{exact} lower bound on $\Qtilde(M_2)$ takes three steps:
+For general $N = 2^s$, the central slice $i + j + k = g$ (with $g = \lfloor 3(N+1)/2 \rfloor$, giving $g = 4$ at $N = 2$) contains $r_N = \Theta(N^2)$ edge-disjoint triples (any two coordinates determine the third). Converting this degeneration back into an \emph{exact} lower bound on $\Qtilde(M_2)$ takes three steps:
 \begin{enumerate}[leftmargin=*,itemsep=1.5pt,topsep=3pt]
   \item Taking the $m$-th Kronecker power of the degeneration gives a polynomial $f(\eps)$ of degree $D = O_N(m)$ whose constant term is $D_{r_N^m}$. Over an infinite field, we evaluate at $D + 1$ distinct \emph{nonzero} points $\eps_j \in \F^\times$ (avoiding $\eps = 0$, where negative powers in $L_2, L_3$ have poles) and take a linear combination to recover $f(0)$. For instance, a degree-$1$ polynomial obeys $f(0) = 2f(1) - f(2)$. Over a finite field too small to hold $D+1$ distinct nonzero points, a standard algebraic substitute achieves the same extraction with $P = \poly_N(m)$ terms.
   \item A linear combination $\sum_{\alpha=1}^P c_\alpha B_\alpha$ of $P$ restrictions of $M_N^{\otimes m}$ is a single exact restriction of the direct sum $D_P \otimes M_N^{\otimes m}$ (apply the $\alpha$-th restriction to block~$\alpha$, rescale one site by $c_\alpha$, and sum the $P$ blocks locally).
@@ -974,13 +976,13 @@ This single formula matches all of our earlier calculations. For a pair of point
 
 \lens{Geometry}{A bounding box aligned with fixed axes records just the minimum and maximum along each axis. If we instead rotate the box uniformly and average one side length, different extreme vertices take turns winning as the orientation changes, while interior points never get a vote. In a CAD model, subdividing a straight edge with extra vertices therefore leaves the mean width untouched.}
 
-The same definition extends to Euclidean space $\R^m$ of any dimension (and more generally to any real Hilbert space, a complete vector space with an inner product). A small nuisance with random unit vectors in $\R^m$ is that their coordinates shrink like $1/\sqrt{m}$ as the ambient dimension~$m$ grows, so the normalizing factor would depend on~$m$. Replacing the unit direction by a standard Gaussian vector $g$ whose coordinates in an orthonormal basis of the span of $S$ are independent normal random variables of mean~$0$ and variance~$1$ removes that dependence completely: for every unit vector $v$, the projection $\langle g, v \rangle$ is a standard normal variable regardless of~$m$.
+The same definition extends to Euclidean space $\R^m$ of any dimension (and more generally to any real Hilbert space, a complete vector space with an inner product). A small nuisance with random unit vectors in $\R^m$ is that their coordinates shrink like $1/\sqrt{m}$ as the ambient dimension~$m$ grows, so the normalizing factor would depend on~$m$. Replacing the unit direction by a standard Gaussian vector $g$ (whose coordinates in an orthonormal basis of the span of $S$ are independent standard normal variables) removes that dependence: for every unit vector $v$, the projection $\langle g, v \rangle$ is a standard normal variable regardless of~$m$.
 
-We therefore define the normalized \textbf{mean width} of a nonempty finite set $S$ by
+Because $g$ and $-g$ have the same distribution, $-\E[\min_{x \in S}\langle g,x\rangle] = \E[\max_{x\in S}\langle g,x\rangle]$, so half the expected Gaussian shadow length $\frac{1}{2}\E[\max_{x\in S}\langle g, x\rangle - \min_{x\in S}\langle g, x\rangle]$ simplifies to $\E[\max_{x\in S}\langle g, x\rangle]$. On a unit segment $\{0, e_1\}$, that expectation is $\E[\max(0, g_1)] = \frac{1}{2}\E|g_1| = 1/\sqrt{2\pi}$. Multiplying by $\sqrt{2\pi}$ so that a unit segment has width~$1$ gives the normalized \textbf{mean width} of a nonempty finite set $S$:
 \begin{equation}\label{eq:mean-width}
   W(S) \;:=\; \sqrt{2\pi}\,\E\!\left[\max_{x \in S} \langle g, x \rangle\right].
 \end{equation}
-By symmetry of the Gaussian distribution, $-\E[\min_{x \in S}\langle g,x\rangle] = \E[\max_{x\in S}\langle g,x\rangle]$, so $2\E[\max_{x\in S}\langle g,x\rangle]$ is the expected Gaussian width $\E[\max_{x,y\in S}\langle g, x-y\rangle]$. On a unit segment $\{0, e_1\}$, the maximum projection is $\max(0, g_1)$, whose expectation is $\frac{1}{2}\E|g_1| = 1/\sqrt{2\pi}$, so the prefactor $\sqrt{2\pi}$ normalizes a unit segment to width~$1$. In $\R^2$, writing $g = \|g\|_2\,u$ in polar coordinates (with $\|g\|_2$ independent of the uniform unit direction $u$ and $\E\|g\|_2 = \sqrt{\pi/2}$) gives $\sqrt{2\pi}\cdot\frac{1}{2}\E[\|g\|_2]\cdot\E[\ell(u)] = \sqrt{2\pi}\cdot\frac{\sqrt{\pi/2}}{2}\cdot\frac{\operatorname{perimeter}(\conv S)}{\pi} = \frac{1}{2}\operatorname{perimeter}(\conv S)$, agreeing with Cauchy's formula.
+In $\R^2$, writing $g = \|g\|_2\,u$ in polar coordinates (with $\|g\|_2$ independent of the uniform unit direction $u$ and $\E\|g\|_2 = \sqrt{\pi/2}$) gives $\sqrt{2\pi}\cdot\frac{1}{2}\E[\|g\|_2]\cdot\E[\ell(u)] = \sqrt{2\pi}\cdot\frac{\sqrt{\pi/2}}{2}\cdot\frac{\operatorname{perimeter}(\conv S)}{\pi} = \frac{1}{2}\operatorname{perimeter}(\conv S)$, agreeing with Cauchy's formula.
 
 Cauchy's projection formula (1841) and its higher-dimensional mean-width theory~\cite{Sch14} are classical convex geometry, and Bryant and Tupper~\cite{BT14} studied this multi-point extension of a metric before 2026. The key step of the 2026 preprint~\cite{Euclid} is to turn mean width into a compatible family of spectral points over \emph{every} field (a result whose existence proof we examine in Chapter~3).
 
@@ -1094,7 +1096,7 @@ Let $T \in V_A \otimes V_B \otimes V_C \otimes V_D$ be any nonzero four-site ten
 Over every field $\F$, $r_A^2 \le r_{AB}\, r_{AC}\, r_{AD}$.
 \end{proposition}
 \begin{proof}
-Consider the one-dimensional placement seminorm $p_T(u_A, u_B, u_C, u_D)$ from~\eqref{eq:pos-triangle}, which satisfies $p_T(\ind{I}) = \log_2 r_I$ and is invariant under shifting all four sites by the constant vector $(1,1,1,1)$. Adding the three indicator placements for $AB$, $AC$, and $AD$ gives
+Take base-$2$ logarithms of the desired inequality: we want $2\log_2 r_A \le \log_2 r_{AB} + \log_2 r_{AC} + \log_2 r_{AD}$. In terms of the one-dimensional placement seminorm $p_T(u_A, u_B, u_C, u_D)$ from~\eqref{eq:pos-triangle} (which satisfies $p_T(\ind{I}) = \log_2 r_I$ and ignores constant shifts $(c,c,c,c)$), we therefore hope that summing the three right-hand indicator placements $\ind{AB}, \ind{AC}, \ind{AD}$ equals $2\ind{A}$ up to a constant shift. Checking directly,
 \[
   \underbrace{(1,1,0,0)}_{\ind{AB}} + \underbrace{(1,0,1,0)}_{\ind{AC}} + \underbrace{(1,0,0,1)}_{\ind{AD}} \;=\; (3, 1, 1, 1) \;=\; (2,0,0,0) + (1,1,1,1).
 \]
@@ -1165,11 +1167,13 @@ For every nonempty finite set $E \subset [n]^d$, there exist real side lengths $
 \]
 \end{theorem}
 \begin{proof}
-Consider the convex, positively homogeneous function $p(u) := p_{T_E}(u_1,\dots,u_d, 0)$ on $\R^d$ obtained by pinning the address site $R$ at the origin. Because $p(t u) = t\,p(u)$ for $t \ge 0$, its graph is a convex cone rooted at~$0$; any supporting hyperplane touching the graph from below at the all-ones vector $\mathbf{1} = (1,\dots,1)$ must therefore contain the entire ray $t\mathbf{1}$ ($t \ge 0$) and pass through the origin (zero constant intercept). Thus there exists $w \in \R^d$ such that
+Work backwards from the target by taking base-$2$ logarithms and setting $w_i = \log_2 b_i \ge 0$. We want a vector $w \in \R^d$ satisfying $w \cdot \mathbf{1} = \log_2 |E|$ and $w \cdot \ind{S} \le \log_2 |\pi_S E|$ for every $S \subseteq [d]$. Now define the convex, positively homogeneous function $p(u) := p_{T_E}(u_1,\dots,u_d, 0)$ on $\R^d$ by pinning the address site $R$ at the origin; then $p(\ind{S}) = \log_2 |\pi_S E|$ and $p(\mathbf{1}) = \log_2 |E|$ (since placing all $d$ coordinates at~$1$ and $R$ at~$0$ separates the voxel coordinates from~$R$, giving a flattening with $|E|$ distinct rows of rank~$|E|$). Our requirement is therefore satisfied by any linear function $u \mapsto w \cdot u$ lying below $p$ everywhere and touching it at $\mathbf{1}$, that is, a supporting hyperplane to the graph of~$p$ at $\mathbf{1}$.
+
+Because $p(t u) = t\,p(u)$ for $t \ge 0$, the graph of $p$ is a convex cone rooted at~$0$, so any supporting hyperplane at $\mathbf{1}$ contains the ray $t\mathbf{1}$ ($t \ge 0$) and passes through the origin (zero constant intercept). Thus there exists $w \in \R^d$ with
 \[
   w \cdot u \;\le\; p(u) \quad (\forall u \in \R^d), \qquad w \cdot \mathbf{1} \;=\; p(\mathbf{1}) \;=\; \log_2 |E|.
 \]
-Here $p(\mathbf{1}) = \log_2 |E|$ because placing all $d$ coordinates at~$1$ and $R$ at~$0$ separates the voxel coordinates from~$R$, giving a flattening with $|E|$ distinct rows of rank~$|E|$. Evaluating at the indicator vector $u = \ind{S}$ gives $\sum_{i \in S} w_i \le p(\ind{S}) = \log_2 |\pi_S E|$ for every subset $S \subseteq [d]$. Taking $S = [d]\setminus\{i\}$ shows that $w_i = w\cdot\mathbf{1} - w\cdot\ind{S} \ge \log_2 |E| - \log_2 |\pi_S E| \ge 0$ (since projecting cannot increase the number of points). Setting $b_i := 2^{w_i} \ge 1$ completes the proof.
+Evaluating at $u = \ind{S}$ gives $\sum_{i \in S} w_i \le \log_2 |\pi_S E|$ for every $S \subseteq [d]$. Taking $S = [d]\setminus\{i\}$ shows $w_i = w\cdot\mathbf{1} - w\cdot\ind{S} \ge \log_2 |E| - \log_2 |\pi_S E| \ge 0$ (projecting cannot increase the number of points). Setting $b_i := 2^{w_i} \ge 1$ completes the proof.
 \end{proof}
 
 On our four-voxel sculpture ($|E| = 4$, each $2$D shadow of size~$3$, and each $1$D shadow of size~$2$), the symmetric cube with side lengths $b_1 = b_2 = b_3 = 4^{1/3} \approx 1.587$ already fits inside every view: its edges satisfy $1.587 \le 2$ and its faces satisfy $4^{2/3} \approx 2.52 \le 3$. As a general corollary, whenever a collection of coordinate subsets $S$ covers each coordinate $i \in [d]$ exactly $k$ times, multiplying the box inequalities over the collection recovers the uniform-cover inequality $|E|^k \le \prod_S |\pi_S E|$.
@@ -1183,9 +1187,9 @@ To beat $n^2$, we need a metric space on three sites $A, B, C$ in which the pair
 
 \begin{figure}[!htb]\centering
 \begin{tikzpicture}[font=\small,line width=1.25pt]
-  \coordinate (A) at (90:1.65);
-  \coordinate (B) at (210:1.65);
-  \coordinate (C) at (330:1.65);
+  \coordinate (A) at (90:1.38);
+  \coordinate (B) at (210:1.38);
+  \coordinate (C) at (330:1.38);
   \draw[slate!55, dashed, line width=0.95pt] (A)--node[left=4pt,color=slate]{$2$}(B)--node[below=3pt,color=slate]{$2$}(C)--node[right=4pt,color=slate]{$2$}cycle;
   \draw[tealink, line width=1.6pt] (0,0)--node[left=3pt,color=tealink,fill=white,inner sep=1pt]{$1$}(A);
   \draw[tealink, line width=1.6pt] (0,0)--node[below right=1pt,pos=0.48,color=tealink,fill=white,inner sep=1pt]{$1$}(B);
@@ -1210,7 +1214,7 @@ How does the 2026 preprint~\cite{MM94} argue for $\omega \ge 9/4$? Rather than b
 Under this bound, the limiting build cost of $M_2$ is $\Rtilde(M_2) = 2^{9/4} \approx 4.757$ while its limiting extraction yield is $\Qtilde(M_2) = 4$. Even in the limit of infinitely many tensor powers, expanding and extracting do not meet~\cite{CVZ21}.
 
 \section{Further applications: circuits, sunflowers, and Fourier transforms}
-Once Theorem~\ref{thm:euclid-price} is in hand, the same Euclidean pricing mechanism reaches four other problems in algorithms and combinatorics. In each case, we record the pre-2026 state of the art before summarizing the new geometric step.
+Theorem~\ref{thm:euclid-price} also reaches four other problems in algorithms and combinatorics.
 
 \aside{Paths, grids, and $\VP$ versus $\VNP$.}
 In 1979 Leslie Valiant introduced the algebraic complexity classes $\VP$ and $\VNP$ as an algebraic counterpart to $\mathrm{P}$ versus $\mathrm{NP}$. Here $\VP$ consists of polynomial families computable by polynomial-size arithmetic circuits (acyclic networks of $+, -, \times$ gates, exemplified by the matrix determinant), while $\VNP$ consists of sums of such polynomials over exponentially many labelings (exemplified by the matrix permanent). Separating $\VP$ from $\VNP$ remained open before 2026.
@@ -1724,11 +1728,11 @@ Two nineteenth-century theorems, H.\,J.\,S.~Smith's normal form (1861) and Hadam
 
 Recall that integer Gaussian elimination without division (using only integer row and column swaps, sign flips, and adding integer multiples of one row or column to another, called unimodular operations) preserves rank modulo every prime~$p$. Any nonzero integer matrix $T \in \Z^{a\times b}$ of rank~$q$ can be brought by unimodular operations into \textbf{Smith normal form}: a diagonal of positive integers $d_1 \mid d_2 \mid \cdots \mid d_q$, followed by zeros. The diagonal entries $d_j$ are uniquely determined by $T$, and at any prime~$p$, the rank of $T$ modulo~$p$ is the number of entries $d_j$ not divisible by~$p$.
 
-To measure rank loss smoothly rather than abruptly, fix a positive scale (or inverse temperature) $\lambda > 0$ and define the ``soft rank'' at prime~$p$ (recalling from Section~4.2 that $v_p(m)$ counts the exact power of~$p$ dividing~$m$ and $|m|_p = p^{-v_p(m)}$) by
+Why not simply sum the ordinary mod-$p$ rank loss $\ln(q / \rank_{\F_p} T)$ across all primes? Two things go wrong. First, as Section~4.4 showed, $\rank_{\F_p}$ treats $\operatorname{diag}(1, 2)$ and $\operatorname{diag}(1, 4)$ identically. Second, if every entry of $T$ is divisible by~$p$, then $\rank_{\F_p}(T) = 0$ and $\ln(q/0) = +\infty$, blowing up any inequality. Replacing the abrupt $0$-or-$1$ indicator of $p \nmid d_j$ by the smooth weight $|d_j|_p^\lambda = p^{-\lambda v_p(d_j)}$ (for a positive scale $\lambda > 0$, recalling from Section~4.2 that $v_p(m)$ counts factors of~$p$ dividing~$m$) fixes both problems at once. This gives the ``soft rank'' at prime~$p$:
 \[
   Z_p(\lambda) \;=\; \sum_{j=1}^q |d_j|_p^\lambda \;=\; \sum_{j=1}^q p^{-\lambda v_p(d_j)}.
 \]
-Every diagonal entry $d_j$ not divisible by~$p$ contributes full credit~$1$, while an entry divisible by~$p$ contributes partial credit $p^{-\lambda v_p(d_j)} < 1$ that decays toward~$0$ as $\lambda$ increases. Thus $Z_p(\lambda) \le q$, with $\ln\bigl(q / Z_p(\lambda)\bigr) \ge 0$ recording the logarithmic rank lost at prime~$p$.
+Every diagonal entry $d_j$ not divisible by~$p$ contributes full credit~$1$, while an entry divisible by~$p$ stays strictly positive with partial credit $p^{-\lambda v_p(d_j)} < 1$ that decays toward~$0$ as $\lambda$ increases. Thus $0 < Z_p(\lambda) \le q$, with $\ln\bigl(q / Z_p(\lambda)\bigr) \ge 0$ recording the logarithmic rank lost at prime~$p$.
 
 \begin{proposition}[Matrix comparison, following~\cite{SimAdelic}]
 Let $T \in \Z^{a\times b}$ be any nonzero integer matrix of rank $q > 0$, with nonzero Smith normal form diagonal entries $d_1 \mid d_2 \mid \cdots \mid d_q$. Fix any positive scale $\lambda > 0$. Then
@@ -1894,16 +1898,16 @@ lets a tensor network track both a number and its prime derivative together~\cit
 Take $p = 3$ and set $h = 1$ with damping step $s = \ln 3$ (one factor of~$3$ per power). The bosonic sum over all powers $3^0, 3^1, 3^2, \dots$ evaluates to $\ln(1 + \frac{1}{3} + \frac{1}{9} + \cdots) = \ln(3/2) \approx 0.4055$, whereas the fermionic version allowing only $3^0$ and $3^1$ gives $\ln(1 + \frac{1}{3}) = \ln(4/3) \approx 0.2877$. On the derivative side, substituting $p = 3$ into $(p + \xi)^m = p^m + m p^{m-1}\xi$ separates $3^1$ (derivative~$1$, not divisible by~$3$) from $3^2$ (derivative~$6$, retaining one factor of~$3$), while $(3 + \xi)^3 = 27 + 27\xi$ retains an extra factor of~$3$ because $3$ divides the exponent~$3$.
 \end{worked}
 
-Chapters~1 through~4 form the self-contained core of the book. Figure~\ref{fig:adelic-branches} maps the three routes ahead: Chapters~5--7 introduce the Riemann hypothesis (via a hidden digit), $abc$/Beal/powerful numbers (via prime divisibility in sums), and periods/Schanuel/odd zeta values (via loops around zero), sketching how the 2026 preprints apply Chapter~4's framework to each.
+Chapters~1--4 form the core of the book. Figure~\ref{fig:adelic-branches} maps the three routes ahead: Chapters~5--7 introduce the Riemann hypothesis, $abc$/Beal/powerful numbers, and periods/Schanuel/odd zeta values, sketching how the 2026 preprints apply Chapter~4's framework to each.
 
 \begin{figure}[!htb]\centering
 \begin{tikzpicture}[font=\small,>=Stealth,
-  hub/.style={draw=tealink, line width=1pt, fill=softtint, rounded corners=3pt, inner xsep=10pt, inner ysep=4pt},
-  branch/.style={draw=rulegray, line width=0.8pt, fill=white, rounded corners=3pt, minimum width=3.6cm, inner xsep=6pt, inner ysep=4pt, align=center}]
-\node[hub, text=tealink, font=\bfseries] (a) at (0,1.25) {Adelic comparison};
+  hub/.style={draw=tealink, line width=1pt, fill=softtint, rounded corners=3pt, inner xsep=10pt, inner ysep=3.5pt},
+  branch/.style={draw=rulegray, line width=0.8pt, fill=white, rounded corners=3pt, minimum width=3.6cm, inner xsep=6pt, inner ysep=3.5pt, align=center}]
+\node[hub, text=tealink, font=\bfseries] (a) at (0,1.02) {Adelic comparison};
 \foreach \x/\n/\s/\t in {-4.75/5/Prime counts/Hidden digits,0/6/Integer sums/Prime powers,4.75/7/Loops \& periods/Transcendence}{
-\node[branch, anchor=north] (b\n) at (\x,.2) {\textbf{Ch.~\n\;\textperiodcentered\;\s}\\[1pt]{\footnotesize\color{slate}\t}};
-\draw[->,tealink,thick] (a.south)--(0,.72)-|(b\n.north);}
+\node[branch, anchor=north] (b\n) at (\x,.15) {\textbf{Ch.~\n\;\textperiodcentered\;\s}\\[1pt]{\footnotesize\color{slate}\t}};
+\draw[->,tealink,thick] (a.south)--(0,.56)-|(b\n.north);}
 \end{tikzpicture}
 \caption{Three arithmetic branches flowing from Chapter~4's adelic comparison, each anchored in one elementary example.}
 \label{fig:adelic-branches}
@@ -2031,7 +2035,9 @@ Here $Q^j$ plays the role of the threshold~$x$ in the Prime Number Theorem, so t
 \]
 and dividing by~$r$ caps the point count near $Q + O(\sqrt{Q})$.
 
-To force multiplicity at least~$r$ at every point simultaneously, Stepanov and Bombieri first replace $\F_Q$ by an even-degree extension if needed so that $Q = r^2$ is a square (proving the bound over all even extensions $\F_{Q^{2j}}$ implies Weil's full bound for all $j \ge 1$), take $r$ to be a power of the characteristic~$p$, and use the Frobenius identity $v(P)^Q = v(P)$. As a genus-$0$ warm-up on the projective line $\PP^1$, the functions whose only pole lies at $\infty$ are ordinary polynomials, and the monomials $u_i(x) = x^{i-1}$ ($1 \le i \le r$) already have pole orders $0, 1, \dots, r - 1$ covering all residue classes modulo~$r$. On a general curve of genus~$g$, we choose $k \approx r$ low-degree functions $u_1, \dots, u_k$ whose pole orders at $P_\infty$ lie in distinct residue classes modulo~$r$. Counting degrees of freedom via the Riemann--Roch theorem (which computes the dimension of spaces of functions with bounded pole orders on a curve) supplies functions $v_1, \dots, v_k$ (not all zero) of pole order around~$r$ satisfying the linear relation $\sum_i u_i^r v_i = 0$. Replacing each $v_i$ by $v_i^Q = (v_i^r)^r$ and applying the characteristic-$p$ power rule $(A + B)^r = A^r + B^r$ then produces the auxiliary function
+How can we build a function $f$ that both vanishes at every point of $C(\F_Q)$ and automatically has multiplicity at least~$r$ at every zero? Work backwards from those two demands. First, in characteristic~$p$, when $r$ is a power of~$p$, the easiest way to guarantee every zero has multiplicity at least~$r$ is to make $f$ an $r$-th power: $f = (\sum_i u_i w_i)^r = \sum_i u_i^r w_i^r$ (using $(A+B)^r = A^r + B^r$). Second, to make $f$ vanish at every $P \in C(\F_Q)$ via the Frobenius identity $v(P)^Q = v(P)$, we want $w_i^r$ to equal $v_i^Q$, which asks for $w_i = v_i^r$ and $Q = r^2$ (arranged by passing to an even-degree extension $\F_{Q^{2j}}$, since Weil's bound on all even extensions implies it for all $j \ge 1$) together with the linear relation $\sum_i u_i^r v_i = 0$.
+
+This forces the construction of Stepanov and Bombieri. As a genus-$0$ warm-up on the projective line $\PP^1$, the functions whose only pole lies at $\infty$ are ordinary polynomials, and the monomials $u_i(x) = x^{i-1}$ ($1 \le i \le r$) already have pole orders $0, 1, \dots, r - 1$ covering all residue classes modulo~$r$. On a general curve of genus~$g$, we choose $k \approx r$ low-degree functions $u_1, \dots, u_k$ whose pole orders at $P_\infty$ lie in distinct residue classes modulo~$r$. Counting degrees of freedom via the Riemann--Roch theorem (which computes the dimension of spaces of functions with bounded pole orders on a curve) supplies functions $v_1, \dots, v_k$ (not all zero) of pole order around~$r$ satisfying $\sum_i u_i^r v_i = 0$. Setting $w_i = v_i^r$ then produces
 \[
   f \;:=\; \sum_i u_i^r v_i^Q \;=\; \left(\sum_i u_i v_i^r\right)^r.
 \]
@@ -2219,7 +2225,7 @@ Let $f, g, h \in \C[t]$ be nonzero coprime polynomials, not all constant, with $
 \end{equation}
 \end{theorem}
 \begin{proof}
-Form the Wronskian $W = f' g - f g'$, which is the numerator of the derivative of $f/g$. It cannot vanish identically, since a constant ratio $f/g$ would force all three coprime polynomials to be constant. Substituting $h = f + g$ reveals that $W$ is completely symmetric across the three polynomials:
+Simply differentiating $f + g = h$ gives $f' + g' = h'$, which is not enough: a repeated root of $f$ divides $f' = h' - g'$, leaving no clean link to $g$ or $h$ separately. Instead, divide $f + g = h$ by $g$ first to get $f/g + 1 = h/g$, and differentiate both sides. The constant $1$ disappears, leaving $(f'g - fg')/g^2 = (h'g - hg')/g^2$, whose numerator is the Wronskian $W := f'g - fg'$. This polynomial cannot vanish identically, since a constant ratio $f/g$ would force all three coprime polynomials to be constant. Repeating the same step after dividing by $f$ or $h$ shows that $W$ is symmetric across all three polynomials:
 \[
   W \;=\; f' g - f g' \;=\; f' h - f h' \;=\; h' g - h g'.
 \]
@@ -2274,7 +2280,7 @@ How can an arithmetic calculation mimic a Taylor expansion (a \textbf{jet}) modu
 
 Consider the smallest nontrivial case: length-two Witt vectors over the finite field $\F_p = \Z/p\Z$ of residues modulo~$p$, which encode residues modulo~$p^2$. Each digit $a \in \F_p$ has a unique multiplicative lift $\tilde{a}$ modulo~$p^2$ satisfying $\tilde{a}^p \equiv \tilde{a} \pmod{p^2}$. Modulo~$9$, for instance, the three lifts are $0^3 = 0$, $1^3 = 1$, and $(-1)^3 = -1 \equiv 8 \pmod 9$, so the multiplicative digits are $\{0, 1, -1\}$ rather than $\{0, 1, 2\}$. A pair $(z_0, z_1)$ represents $\tilde{z}_0 + p\tilde{z}_1 \pmod{p^2}$.
 
-When we add $z = (z_0, z_1)$ and $\Delta = (\Delta_0, \Delta_1)$, put $s_0 = z_0 + \Delta_0 \in \F_p$. Since $\tilde{z}_0 + \tilde{\Delta}_0 \equiv \tilde{s}_0 \pmod p$, we may write $\tilde{z}_0 + \tilde{\Delta}_0 = \tilde{s}_0 + pk$ for some integer~$k$. Raising both sides to the $p$-th power makes every term involving $pk$ divisible by $p^2$ (since $p \mid \binom{p}{a}$ for $1 \le a < p$ and $p \ge 2$), giving
+When we add $z = (z_0, z_1)$ and $\Delta = (\Delta_0, \Delta_1)$, put $s_0 = z_0 + \Delta_0 \in \F_p$. Since $\tilde{z}_0 + \tilde{\Delta}_0 \equiv \tilde{s}_0 \pmod p$, we can write $\tilde{z}_0 + \tilde{\Delta}_0 = \tilde{s}_0 + pk$ for some integer carry~$k$, and we want to solve for $pk = (\tilde{z}_0 + \tilde{\Delta}_0) - \tilde{s}_0$ modulo $p^2$ as a polynomial in $\tilde{z}_0$ and $\tilde{\Delta}_0$. How can we eliminate the unknown lift $\tilde{s}_0$? Remember that $\tilde{s}_0$ is characterized by $\tilde{s}_0^p \equiv \tilde{s}_0 \pmod{p^2}$, and raising $\tilde{s}_0 + pk$ to the $p$-th power makes every term involving $pk$ divisible by $p^2$ (since $p \mid \binom{p}{a}$ for $1 \le a < p$ and $p \ge 2$). Taking $p$-th powers therefore isolates $\tilde{s}_0$ explicitly:
 \[
   (\tilde{z}_0 + \tilde{\Delta}_0)^p \;=\; (\tilde{s}_0 + pk)^p \;\equiv\; \tilde{s}_0^p \;\equiv\; \tilde{s}_0 \pmod{p^2}.
 \]
