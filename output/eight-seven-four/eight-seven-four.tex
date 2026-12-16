@@ -681,7 +681,9 @@ In his 1988 paper \emph{The asymptotic spectrum of tensors}~\cite{Str88}, Volker
 
 Fix a field $\F$ and an integer $k \ge 2$ of sites. We can run two $k$-site tensors side by side ($T \oplus S$), compose them in nested blocks ($T \otimes S$), and convert one into another via local linear maps ($A \ge B$). In algebraic terms, the collection $\Tcal_k$ of $k$-site tensors over $\F$ (identifying tensors that differ only by a change of basis or unused zero coordinates) forms a \textbf{preordered semiring} with addition $\oplus$, multiplication $\otimes$, unit $D_1$, and preorder $\ge$.
 
-Rather than asking whether one copy of $A$ restricts to one copy of $B$, Strassen asked when $A$ can build $B$ \emph{in bulk}: $s$ copies of $A$ restrict to $s$ copies of $B$ up to a subexponential parallel overhead $c_s$ whose per-copy cost $c_s^{1/s}$ tends to~$1$. Formally, we write $A \gtrsim B$ if there exists a sequence of positive integers $c_s$ with $\log_2 c_s = o(s)$ (meaning $(\log_2 c_s)/s \to 0$, as for $c_s = s^5$ or $c_s = \lceil 2^{\sqrt{s}}\rceil$) such that
+Why ask about \emph{many} copies of a tensor at once instead of a single copy? In computation, batching independent instances can lower the cost per instance even when no saving is visible on one copy alone (an economy of scale highlighted in~\cite{WZ25}). For example, multiplying a fixed generic $n\times n$ matrix $A$ by a single unknown vector $x$ requires $\Omega(n^2)$ arithmetic operations. Multiplying $A$ by $n$ completely independent vectors $x_1, \dots, x_n$ looks as though it should take $\Omega(n^3)$ operations, yet packing $x_1, \dots, x_n$ as the columns of an $n\times n$ matrix $X$ turns the batch into one matrix product $AX$, lowering the amortized cost per vector to $O(n^{\omega - 1})$ (already below $n^{1.81}$ with Strassen's algorithm).
+
+Strassen therefore asked when $A$ can build $B$ \emph{in bulk}: $s$ copies of $A$ restrict to $s$ copies of $B$ up to a subexponential parallel overhead $c_s$ whose per-copy cost $c_s^{1/s}$ tends to~$1$. Formally, we write $A \gtrsim B$ if there exists a sequence of positive integers $c_s$ with $\log_2 c_s = o(s)$ (meaning $(\log_2 c_s)/s \to 0$, as for $c_s = s^5$ or $c_s = \lceil 2^{\sqrt{s}}\rceil$) such that
 \[
   D_{c_s} \otimes A^{\otimes s} \;=\; \bigoplus_{j=1}^{c_s} A^{\otimes s} \;\ge\; B^{\otimes s} \qquad\text{for all } s \ge 1.
 \]
@@ -773,7 +775,9 @@ Passing from two sites to three restores a rich spectrum of invariants beyond ra
 
 It is tempting to say that Strassen's asymptotic spectrum and big Witt ring theory are the same theory in different notation, but that claim goes too far. Evaluating sequences of spectral points on a tensor does send $\Tcal_k$ into big Witt vectors while preserving $(\oplus, \otimes)$~\cite{LeB26}. What Strassen adds is monotonicity under local linear maps. In fact,~\cite[Theorem 4.2]{LeB26} identifies a clear limitation: if one packages spectral measurements into formal power series in the big Witt ring and requires them to stay rational functions on two-site wires carrying two or three possible labels, the construction collapses to the rank of one fixed matrix flattening.
 
-Every one-site matrix cut, and every rational Witt-series construction ruled out in~\cite[Theorem 4.2]{LeB26}, assigns $M_2$ only the minimum value~$4$, matching $D_4$ and leaving $\omega \ge 2$ untouched. In Chapter~2 we build spectral points beyond matrix cuts by using logarithms to read wire prices as geometric distances between sites.
+A 2016 combinatorial breakthrough sits at the same boundary. To streamline the Croot--Lev--Pach and Ellenberg--Gijswijt bound on cap sets (subsets of $\F_3^n$ with no three-term arithmetic progression)~\cite{EG17}, Terence Tao and Will Sawin introduced the \textbf{slice rank} of a three-site tensor: the smallest number of terms needed to write it as a sum of pieces that each factor as a vector on one site times a matrix on the other two. Slice rank never increases under local linear maps and equals~$r$ on $D_r$, so it bounds extraction $Q(T)$ from above and helped spark Christandl, Vrana, and Zuiddam's 2017 revival of Strassen's spectrum~\cite{CVZ17}. On $M_2$, however, expanding the four rows of one flattening already yields four slices (giving slice rank~$4$, matching $D_4$), so slice rank alone still cannot separate $M_2$ from $D_4$.
+
+Every one-site matrix cut, slice rank, and every rational Witt-series construction ruled out in~\cite[Theorem 4.2]{LeB26} assigns $M_2$ only the value~$4$, matching $D_4$ and leaving $\omega \ge 2$ untouched. In Chapter~2 we build spectral points beyond matrix cuts by using logarithms to read wire prices as geometric distances between sites.
 
 % Chapter 2
 \chapter{What does a wire cost?}
@@ -1216,21 +1220,34 @@ Under this bound, the limiting build cost of $M_2$ is $\Rtilde(M_2) = 2^{9/4} \a
 \section{Further applications: circuits, sunflowers, and Fourier transforms}
 Theorem~\ref{thm:euclid-price} also reaches four other problems in algorithms and combinatorics.
 
-\aside{Paths, grids, and $\VP$ versus $\VNP$.}
-In 1979 Leslie Valiant introduced the algebraic complexity classes $\VP$ and $\VNP$ as an algebraic counterpart to $\mathrm{P}$ versus $\mathrm{NP}$. Here $\VP$ consists of polynomial families computable by polynomial-size arithmetic circuits (acyclic networks of $+, -, \times$ gates, exemplified by the matrix determinant), while $\VNP$ consists of sums of such polynomials over exponentially many labelings (exemplified by the matrix permanent). Separating $\VP$ from $\VNP$ remained open before 2026.
+\subsection*{Arithmetic circuits, the permanent, and \texorpdfstring{$\VP$ versus $\VNP$}{VP versus VNP}}
+An \textbf{arithmetic circuit} computes a polynomial from input variables $x_1, \dots, x_m$ and field constants using addition ($+$), subtraction ($-$), and multiplication ($\times$) gates wired with no feedback loops. Any intermediate gate's output can be reused as many times as needed; by contrast, an \textbf{arithmetic formula} is a tree with no gate reuse. Reuse cuts circuit size exponentially even in one variable: computing $x^d$ takes $O(\log d)$ gates by repeated squaring, while an $m$-gate circuit can reach degree at most $2^m$.
 
-A family of graph polynomials connects matrix multiplication to general circuits. On a triangle with $q$-valued labels on the three edges, multiplying three vertex arrays and summing over the shared edge labels gives $\tr(XYZ)$, the matrix-multiplication polynomial $M_q$. On a three-vertex path $1$--$2$--$3$, the same construction gives the bilinear form $\sum_{j,k=1}^q x_j A_{jk} y_k$, and on an $n$-vertex path it gives the iterated matrix-vector product $x A_1 \cdots A_{n-2} y$. In general, for any graph $G = (V, E)$ and alphabet size $q$, attach a variable array $X_v$ to each vertex $v$, indexed by the labels of the edges incident to $v$, and form the partition polynomial
+In 1979, Leslie Valiant~\cite{Val79} introduced the classes $\VP$ and $\VNP$ as an algebraic counterpart to $\mathrm{P}$ versus $\mathrm{NP}$. Roughly speaking, $\VP$ consists of families of polynomials (of polynomially bounded degree) computable by polynomial-size arithmetic circuits, while $\VNP$ consists of families expressible as an exponential sum of a polynomial-size circuit over $0$--$1$ assignments to extra variables (an algebraic analogue of counting problems in $\#\mathrm{P}$). Every family in $\VP$ belongs to $\VNP$; Valiant's conjecture asserts that $\VP \neq \VNP$.
+
+Two $n\times n$ matrix polynomials illustrate the divide side by side (often called non-identical twins in Avi Wigderson's expositions): the \textbf{determinant} and its ``bad cousin'' the \textbf{permanent},
+\[
+  \det(A) \;=\; \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \prod_{i=1}^n a_{i,\sigma(i)},
+  \qquad
+  \operatorname{per}(A) \;=\; \sum_{\sigma \in S_n} \prod_{i=1}^n a_{i,\sigma(i)}.
+\]
+Both sum over all $n!$ permutations $\sigma$ of $\{1, \dots, n\}$, differing only in the alternating sign $\operatorname{sgn}(\sigma) \in \{+1, -1\}$. When $A$ is the $0$--$1$ adjacency matrix of a bipartite graph, $\operatorname{per}(A)$ counts its perfect matchings. That single sign changes the complexity: Gaussian elimination computes $\det(A)$ in $O(n^3)$ operations (and division-free algorithms such as Berkowitz's still use polynomially many gates over any field, placing $\det$ in $\VP$; over characteristic zero, fast matrix multiplication brings the size down to $O(n^\omega)$). Dropping the minus signs destroys row-operation cancellations. The best known circuit for $\operatorname{per}(A)$ (Ryser's inclusion--exclusion formula) still requires exponential size $O(n 2^n)$, and Valiant proved~\cite{Val79} that $\operatorname{per}(A)$ is $\VNP$-complete over every field of characteristic $\neq 2$ (in characteristic~$2$, $-1 = 1$, so $\operatorname{per} = \det$).
+
+For over forty years after Baur and Strassen's 1983 lower bound $\Omega(N \log d)$ for the $N$-variable degree-$d$ power sum $x_1^d + \cdots + x_N^d$~\cite{BS83}, no superlinear lower bound of higher order was proved for \emph{any} explicit polynomial in unrestricted arithmetic circuits; exponential bounds existed only for restricted models such as homogeneous bounded-depth circuits. Separating $\VP$ from $\VNP$ remained open before 2026.
+
+\aside{From matrix multiplication to paths, grids, and the permanent.}
+A family of graph polynomials links matrix multiplication to general circuits. On a triangle with $q$-valued labels on the three edges, multiplying three vertex arrays and summing over the shared edge labels gives $\tr(XYZ)$, the matrix-multiplication polynomial $M_q$. On a three-vertex path $1$--$2$--$3$, the same construction gives the bilinear form $\sum_{j,k=1}^q x_j A_{jk} y_k$, and on an $n$-vertex path it gives the iterated matrix-vector product $x A_1 \cdots A_{n-2} y$. In general, for any graph $G = (V, E)$ and alphabet size $q$, attach a variable array $X_v$ to each vertex $v$, indexed by the labels of the edges incident to $v$, and form the partition polynomial
 \[
   Z_{G, q} \;:=\; \sum_{\ell\colon E(G)\to [q]} \prod_{v \in V} X_v\bigl(\ell|_{E(v)}\bigr),
 \]
-where $\ell|_{E(v)}$ records the labels on the edges incident to vertex~$v$. Its coefficient tensor is a product of $q$-valued wires along the edges of $G$. On a path, any cut breaks only one edge, so an ordinary arithmetic circuit evaluates $Z_{G,n}$ in $O(n^3)$ operations by sweeping a vector from left to right. An arithmetic \emph{formula} (a tree with no gate reuse) must recompute shared subexpressions, and the path lower bound in~\cite{Grid} shows that formulas require $n^{\Omega(\log\log n)}$ gates (where $\Omega(\cdot)$ denotes a lower bound up to a positive constant factor).
+where $\ell|_{E(v)}$ records the labels on the edges incident to vertex~$v$. Its coefficient tensor is a product of $q$-valued wires along the edges of $G$. On a path, any cut breaks only one edge, so an ordinary arithmetic circuit evaluates $Z_{G,n}$ in $O(n^3)$ operations by sweeping a vector from left to right. An arithmetic formula (with no gate reuse) must recompute shared subexpressions, and the path lower bound in~\cite{Grid} shows that formulas require $n^{\Omega(\log\log n)}$ gates (where $\Omega(\cdot)$ denotes a lower bound up to a positive constant factor).
 
-On an $n\times n$ grid with $q = n$, every balanced cut crosses at least $n$ edges, and general arithmetic circuits with unlimited gate reuse require $n^{\Omega((\log n)^{1/12})}$ gates over every field~\cite[Theorem 1.1]{Grid}. The proof decomposes any small circuit into a sum of low-price tensors bounded via~\eqref{eq:sum-triangle}. Because each fixed edge labeling is evaluated in polynomial time, summing over labelings puts $Z_{G,n}$ in $\VNP$, while the superpolynomial lower bound excludes it from $\VP$.
+On an $n\times n$ grid with $q = n$, every balanced cut crosses at least $n$ edges, and general arithmetic circuits with unlimited gate reuse require $n^{\Omega((\log n)^{1/12})}$ gates over every field~\cite[Theorem 1.1]{Grid}. The proof decomposes any small circuit into a sum of low-price tensors bounded via~\eqref{eq:sum-triangle}. Because each fixed edge labeling is evaluated in polynomial time, summing over labelings puts $Z_{G,n}$ in $\VNP$, while the superpolynomial lower bound excludes it from $\VP$. The companion preprint~\cite{Perm} extends this Euclidean tensor-price method from grid partition polynomials directly to the Hamiltonian cycle polynomial and (in characteristic $\neq 2$) to the matrix permanent itself. (Because arithmetic circuits manipulate formal polynomials over a field rather than Boolean functions on bits, separating $\VP$ from $\VNP$ resolves Valiant's algebraic problem without settling Boolean $\mathrm{P}$ versus $\mathrm{NP}$.)
 
-\aside{Sunflowers.}
-A collection of $r$ sets forms a \emph{sunflower} if every pair of sets has the same intersection (the core). In 1960 Erd\H{o}s and Rado proved that any family of more than $k!(r-1)^k$ sets of size~$k$ must contain an $r$-sunflower, and they conjectured that $k!$ could be replaced by a pure exponential bound $C_r^k$. A 2020 advance by Alweiss, Lovett, Wu, and Zhang improved $k!$ to $O(r\log(rk))^k$, leaving the pure exponential conjecture open before 2026.
+\subsection*{Sunflowers}
+A collection of $r$ sets forms a \emph{sunflower} if every pair of sets has the same intersection (the core). In 1960 Erd\H{o}s and Rado proved that any family of more than $k!(r-1)^k$ sets of size~$k$ must contain an $r$-sunflower, and they conjectured that $k!$ could be replaced by a pure exponential bound $C_r^k$. In 2020, Alweiss, Lovett, Wu, and Zhang~\cite{ALWZ21} (followed by streamlined coding and Shannon-entropy proofs by Rao and Tao) split the search into two steps: greedily select a core until the remaining sets are sufficiently \emph{spread} (no subset occurs too frequently), then locate $r$ disjoint petals. That brought the threshold down to $O(r\log(rk))^k$, leaving the logarithmic factor in~$k$ open before 2026.
 
-To apply tensors, color the ground set uniformly at random with $k$ colors. Any fixed $k$-set receives $k$ distinct colors with probability $k!/k^k \ge e^{-k}$, so some coloring keeps at least an $e^{-k}$ fraction of the family, writing each surviving set as a length-$k$ word ordered by color.
+To remove the logarithmic factor with tensors, color the ground set uniformly at random with $k$ colors. Any fixed $k$-set receives $k$ distinct colors with probability $k!/k^k \ge e^{-k}$, so some coloring keeps at least an $e^{-k}$ fraction of the family, writing each surviving set as a length-$k$ word ordered by color.
 
 Now stack $r$ surviving words as rows of an $r\times k$ array. The $r$ sets form a sunflower precisely when every column is either \emph{constant} (all $r$ letters equal, in the core) or \emph{rainbow} (all $r$ letters distinct). For instance, $(1, 2, 3)$, $(1, 4, 5)$, and $(1, 6, 7)$ pass (core $\{1\}$); replacing the second row by $(1, 2, 5)$ fails column~$2$, where $2$ repeats without matching the third row. If two rows are identical, every passing column is constant, forcing all $r$ rows to agree. In a sunflower-free family, the only passing arrays are the $N$ constant stacks where all $r$ rows match ($N$ being the number of surviving words).
 
@@ -1313,7 +1330,7 @@ In~\cite{Euclid}, these four pre-2026 ingredients are combined with Strassen's d
 \section{Start with the contradiction}
 It is easiest to understand the proof by looking at its final line first. To avoid circularity,~\cite{Euclid} builds orthogonal spectral directions by \emph{induction on the dimension~$k$}: at $k = 1$, a single matrix cut realizes a two-point ($1$-dimensional) segment $\{0, 1\}$, and each step of the induction adds one more orthogonal coordinate direction to a $k$-dimensional cube of wires (a full Euclidean price on arbitrary finite point sets is extracted at the end by random Gaussian projections). Suppose $k$-dimensional cube prices $H$ already exist, and suppose for contradiction that no $(k+1)$-st orthogonal direction exists.
 
-Now consider a programmable tensor network controlled by a program string~$u$, which produces an output tensor $Z(u)$. From the assumed absence of a $(k+1)$-st spectral direction, we obtain an acceleration procedure that converts any permitted controller~$u$ into a shorter executable plan producing a tensor $F(u)$. (Throughout this chapter, $F$ denotes the accelerated computation, while we write $\phi$ for spectral points.) Finally, let $I$ be the tensor consisting of $E$ parallel binary wires of length~$2$ between opposite terminals. Because tensor products add logarithmic prices and each binary wire of length~$2$ costs $2$~bits, we have $H(I) = 2E$, where $E = 2^{h + o(h)}$ grows exponentially with a log-scale parameter~$h$.
+Now consider a programmable tensor network controlled by a program string~$u$, which produces an output tensor $Z(u)$. From the assumed absence of a $(k+1)$-st spectral direction, we obtain an acceleration procedure that converts any permitted controller~$u$ into a shorter executable plan producing a tensor $F(u)$. (The symbols $u, Z(u), F(u)$ and scale parameters $h, E$ are local to this chapter's diagonalization argument, returning only briefly in Section~4.2; throughout this chapter we write $\phi$ for spectral points.) Finally, let $I$ be the tensor consisting of $E$ parallel binary wires of length~$2$ between opposite terminals. Because tensor products add logarithmic prices and each binary wire of length~$2$ costs $2$~bits, we have $H(I) = 2E$, where $E = 2^{h + o(h)}$ grows exponentially with the log-scale parameter~$h$.
 
 Suppose we establish two statements at the same time:
 \begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=3pt]
@@ -1472,12 +1489,12 @@ where the winning alternative $Y_j$ is allowed to vary with $\phi$. Raising both
 \[
   \phi(X^{\otimes b}) \;=\; \phi(X)^b \;\le\; \sum_{j=1}^t \phi(Y_j)^b \;=\; \phi\!\left(\bigoplus_{j=1}^t Y_j^{\otimes b}\right).
 \]
-Because this inequality holds for \emph{every} $\phi \in \Delta$, Strassen's duality theorem gives one asymptotic restriction $\bigoplus_{j=1}^t Y_j^{\otimes b} \gtrsim X^{\otimes b}$ (applied to a batch of $b$ independent copies nested inside the network). Since $\sum_{j=1}^t \phi(Y_j)^b \le t\,\max_j \phi(Y_j)^b$, taking logarithms and dividing by~$b$ shows that selecting among $t$ alternatives adds at most $W(\log_2 t)/b$ bits of overhead per copy in the scaled price $H = W\log_2\phi$; taking a large enough power~$b$ therefore lets any fixed geometric saving absorb the choice cost.
+Because this inequality holds for \emph{every} $\phi \in \Delta$, Strassen's duality theorem gives one asymptotic restriction $\bigoplus_{j=1}^t Y_j^{\otimes b} \gtrsim X^{\otimes b}$ (applied to a batch of $b$ independent copies nested inside the network). Since $\sum_{j=1}^t \phi(Y_j)^b \le t\,\max_j \phi(Y_j)^b$, taking logarithms and dividing by~$b$ shows that selecting among $t$ alternatives adds at most $W(\log_2 t)/b$ bits of overhead per copy in the scaled price $H = W\log_2\phi$ (with mean-width scale $W$); taking a large enough power~$b$ therefore lets any fixed geometric saving absorb the choice cost.
 
-\aside{What the full proof has to control.}
-Replacing long wires by shorter routed pieces can still increase the number of wires meeting at a single gate, so the construction in~\cite{Euclid} uses bounded-degree expander graphs (sparse networks that remain well connected across every cut)~\cite{MN14,RVW02} to wire up the resulting clusters without congestion.
+\aside{Where the real jump in difficulty sits.}
+Both the two-order memory sort of Section~3.3 and the self-reference trick of Section~3.5 are classical. The genuine jump in difficulty in~\cite{Euclid} is converting a pointwise spectral exclusion across all $\phi \in \Delta$ into a single uniform circuit compression whose description fits inside the verifier's own budget. Two technical obstacles have to be controlled simultaneously. Replacing long wires by shorter routed pieces can increase the number of wires meeting at a single gate, so~\cite{Euclid} uses bounded-degree expander graphs (sparse networks that remain well connected across every cut)~\cite{MN14,RVW02} to wire up the resulting clusters without congestion.
 
-A second issue is routing data by address between clusters: much as GPS locates a receiver in three dimensions from its distances to known satellites, distances to the endpoints of $k$ auxiliary wire pairs assign coordinates in $\R^k$, and the assumed absence of a $(k+1)$-st direction prevents any hidden transverse cluster from escaping those coordinate tests. Assembling these local substitutions into a single uniform saving whose plan is short enough to verify is the main geometric argument of~\cite{Euclid}.
+A second issue is routing data by address between clusters: much as GPS locates a receiver in three dimensions from its distances to known satellites, distances to the endpoints of $k$ auxiliary wire pairs assign coordinates in $\R^k$, and the assumed absence of a $(k+1)$-st direction prevents any hidden transverse cluster from escaping those coordinate tests. Assembling these local substitutions into one uniform saving whose plan is short enough to verify is the core geometric argument of~\cite{Euclid}.
 
 \section{The controller reads its own description}
 We can now close the loop. Fix the acceleration procedure \emph{before} choosing the controller~$u$, and place a copy of the controller's own instructions on a read-only track. Two stages turn $Z(u)$ into an executable witness: the acceleration step produces a compressed tensor $\widehat{Z}(u)$ with $H(Z(u) - \widehat{Z}(u)) < 2E$, and a \emph{repacking} step encodes $\widehat{Z}(u)$ into a concrete executable plan $F(u)$. Over a finite field $\F_q$ (where arithmetic is exact with no rounding), $F(u) = \widehat{Z}(u)$ holds exactly, so separating these two arrows looks redundant here; we draw both because in Chapter~4 repacking over the integers introduces rounding and modular errors.
@@ -1594,7 +1611,7 @@ If $Z$ is an \emph{integral} tensor agreeing entrywise modulo~$2$ with a shared-
 We put this corollary to work in the next section: verifying that an integer tensor matches $Y$ entrywise modulo~$2$ forces a real or complex Euclidean price of at least $w(Y)$.
 
 \aside{The quantitative two-error bound.}
-For readers tracking how Chapter~3's diagonal proof adapts to integers, the full theorem behind Corollary~\ref{cor:congruence} controls the price loss when both errors are present simultaneously. Here $h(\theta, \alpha, \beta) = -\theta\log_2\theta - \alpha\log_2\alpha - \beta\log_2\beta$ denotes the base-$2$ Shannon entropy of the three-outcome probability vector $(\theta, \alpha, \beta)$ (with $0\log_2 0 = 0$).
+For readers tracking how Chapter~3's diagonal proof adapts to integers, the full theorem behind Corollary~\ref{cor:congruence} controls the price loss when both errors are present simultaneously. (The parameters $b, q, \eps$ and $\alpha, \beta, \theta$ below are local to Sections~4.1--4.2; from Section~4.4 onward, the global notation $F_v$, $h(T)$, $H(T)$, and $P_v$ takes over for the rest of the book.) Here $h(\theta, \alpha, \beta) = -\theta\log_2\theta - \alpha\log_2\alpha - \beta\log_2\beta$ denotes the base-$2$ Shannon entropy of the three-outcome probability vector $(\theta, \alpha, \beta)$ (with $0\log_2 0 = 0$).
 
 \begin{theorem}[Two errors for shared labels, 2026 preprint~\cite{ATG}]\label{thm:two-error}
 Suppose $Y = Z + G + L$, where $Z$ has entries in $2^{-b}\Z$, $G$ has entries in $2^q\Z$ ($b\ge 0$, $q \ge 1$), and $L$ is real or complex with relative Frobenius error $\eps := \|L\|_F / \|Y\|_F$. Set
@@ -1837,8 +1854,8 @@ The second inequality in~\eqref{eq:adelic-bounds} is the accounting balance: whe
 \end{equation}
 To recover~\eqref{eq:tensor-pf} for an integer tensor $T$, take $K = \Q(i)$, set $\lambda = 1$, and define $B_p = \sum_{v \mid p} n_v \E P_v$. Because $T$ is integral, $F_v(T) \le 1$ at every finite place, while at infinity $\E P_v(T) - H(T) \le \ln\|T\|_F$; moving the finite-place terms of~\eqref{eq:adelic-bounds} to the other side produces~\eqref{eq:tensor-pf}.
 
-\aside{Why the infinite places are indispensable.}
-The passage from modular comparison to Theorem~\ref{thm:adelic} rests on a height estimate~\cite[Lemma A.6]{Adelic}, which dualizes (by a separating-hyperplane argument, as in Strassen's duality) into the existence of the local distributions $P_v$. Take a nonzero placed tensor $T_0$ over $K$ and a finite set of places $\Sigma$ containing all infinite places, all places above~$2$, and every place where $T_0$ is nonintegral. Fix $\delta > 0$ and real allowances $a_v$ satisfying $\sum_{v \in \Sigma} n_v a_v < 0$. Then for all sufficiently large $m$, it is impossible to find decompositions $T_0^{\otimes m} = Z_v + E_v$ over $K$ at every $v \in \Sigma$ satisfying
+\aside{The jump in difficulty, and why infinite places matter.}
+For two-index matrices in Section~4.5, Smith normal form diagonalizes every prime at once. For tensors of three or more sites, no diagonal normal form exists: the genuine jump in difficulty in~\cite{Adelic,SimAdelic} is proving a simultaneous height estimate~\cite[Lemma A.6]{Adelic} across all places and dualizing it (by a separating-hyperplane argument, as in Strassen's duality) into compatible random local functionals $P_v$. Take a nonzero placed tensor $T_0$ over $K$ and a finite set of places $\Sigma$ containing all infinite places, all places above~$2$, and every place where $T_0$ is nonintegral. Fix $\delta > 0$ and real allowances $a_v$ satisfying $\sum_{v \in \Sigma} n_v a_v < 0$. Then for all sufficiently large $m$, it is impossible to find decompositions $T_0^{\otimes m} = Z_v + E_v$ over $K$ at every $v \in \Sigma$ satisfying
 \[
   H(Z_v) \;\le\; m\bigl(H(T_0) - \delta\bigr), \qquad \ln F_v(E_v) \;\le\; m a_v.
 \]
@@ -1871,7 +1888,7 @@ Summing over all finite places with weights $n_p$ bounds the total discrepancy b
 In particular, only finitely many finite places can exhibit an expected discrepancy above any fixed positive tolerance (proving exact equality outside a finite set requires additional control).
 
 \section{Numbers as signals: Bose's law, circles, and prime derivatives}
-The December~2026 preprints~\cite{SimAdelic,SpecHeight} pair Theorem~\ref{thm:adelic} with three further tools for analyzing prime powers: Bose--Einstein sums over damped powers, logarithmic periodicity under Frobenius maps, and a first-order prime derivative.
+The preprints~\cite{SimAdelic,SpecHeight} pair Theorem~\ref{thm:adelic} with three prime-power tools: Bose--Einstein sums, Frobenius periodicity, and a prime derivative.
 
 \aside{Bose--Einstein and Fermi--Dirac statistics on prime powers.}
 In 1924, Satyendra Nath Bose derived Planck's law of black-body radiation by counting indistinguishable photons that can pile arbitrarily many copies into the same energy state, while Enrico Fermi and Paul Dirac soon showed that imposing the exclusion principle (at most one particle per state) changes a single sign in the denominator. Both laws reappear directly on powers of an integer.
@@ -1885,29 +1902,25 @@ Imagine placing an integer variable~$x$ at the origin and reading its damped pow
 as one checks by differentiating both sides with respect to~$s$. The integrand $1/(e^z - 1)$ is Bose's formula for the mean occupation number per cell, and its appearance here has the same combinatorial origin: ordinary symmetric powers $x^0, x^1, x^2, \dots$ allow \emph{arbitrarily many} copies of a factor (like bosons). Switching from symmetric powers to exterior powers (determinants, which vanish whenever two rows repeat and therefore allow \emph{at most one} copy per slot, like fermions) flips the minus sign to the Fermi--Dirac distribution $1/(e^z + 1)$.
 
 \aside{Folding exponents onto a logarithmic circle.}
-Varying the damping ratio $s/h$ scans the powers $x^m$ across a continuous axis of logarithmic exponents $\ln m$, probing how an integer behaves at different $p$-adic scales. Over an extension of a finite field $\F_q$ of characteristic~$p$ (such as $\F_{q^r}$ or an algebraic closure $\overline{\F}_q$), the $q$-power Frobenius map $x \mapsto x^q$ is a field automorphism (preserving multiplication, and preserving addition because intermediate binomial coefficients vanish modulo~$p$, giving $(x+y)^p = x^p + y^p$). Multiplying every exponent $m$ by~$q$ (shifting $\ln m \mapsto \ln m + \ln q$) therefore reproduces the same algebraic relations: at $q = 3$, the powers $1, 3, 9, 27$ all sit at the same angle modulo $\ln 3$. That symmetry folds the logarithmic exponent axis into a \textbf{logarithmic circle of period $\ln q$}. Sweeping once around the circle scales exponents by~$q$ and reads out a full base-$q$ layer of the arithmetic~\cite[\S 10]{SimAdelic}.
+Varying $s/h$ scans the powers $x^m$ across logarithmic exponents $\ln m$, probing how an integer behaves at different $p$-adic scales. Over an extension of $\F_q$ of characteristic~$p$ (such as $\F_{q^r}$ or $\overline{\F}_q$), the $q$-power Frobenius map $x \mapsto x^q$ is a field automorphism (preserving multiplication, and addition via $(x+y)^p = x^p + y^p$). Scaling every exponent $m$ by~$q$ (shifting $\ln m \mapsto \ln m + \ln q$) reproduces the same algebraic relations: at $q = 3$, the powers $1, 3, 9, 27$ share one angle modulo $\ln 3$. That symmetry folds the exponent axis into a \textbf{logarithmic circle of period $\ln q$}, whose full sweep reads out one base-$q$ layer of arithmetic~\cite[\S 10]{SimAdelic}.
 
 \aside{Dual numbers and a prime derivative.}
-Reducing an integer modulo~$p$ annihilates both $p$ and $p^2$ alike: it tells us whether~$p$ divides a number, but not whether that factor is simple or repeated. For polynomials over a field, the formal derivative separates simple roots from multiple ones by sending $(x-a)^m$ to $m(x-a)^{m-1}$. In Section~6.5 we see how the dual numbers $z + \xi y$ (with $\xi^2 = 0$) motivate a $p$-dependent first-order prime derivative $\partial t$ obeying $\partial(p^m) = m p^{m-1}$, built on a $p$-adic dual-number lift rather than as an additive derivative on $\Z$. A simple prime gives $\partial p = 1$, while a square gives $\partial(p^2) = 2p$. Feeding two dual-number pairs (each carrying a value alongside its prime derivative) into one multiplication gate,
-\[
-  (z_1 + \xi y_1)(z_2 + \xi y_2) \;=\; z_1 z_2 + \xi(z_1 y_2 + y_1 z_2),
-\]
-lets a tensor network track both a number and its prime derivative together~\cite{SpecHeight,Beal,EMW}.
+Reduction modulo~$p$ kills $p$ and $p^2$ alike, hiding whether a prime factor is simple or repeated. For polynomials, differentiation separates roots by sending $(x-a)^m$ to $m(x-a)^{m-1}$. Section~6.5 uses dual numbers $z + \xi y$ ($\xi^2 = 0$) to build a $p$-dependent prime derivative $\partial t$ obeying $\partial(p^m) = m p^{m-1}$ (via a $p$-adic dual-number lift rather than an additive derivative on $\Z$), so $\partial p = 1$ while $\partial(p^2) = 2p$. Feeding dual-number pairs into one multiplication gate, $(z_1 + \xi y_1)(z_2 + \xi y_2) = z_1 z_2 + \xi(z_1 y_2 + y_1 z_2)$, lets a tensor network track a number and its prime derivative together~\cite{SpecHeight,Beal,EMW}.
 
 \begin{worked}[Checking Bose's sum and a prime derivative at $p = 3$]
 Take $p = 3$ and set $h = 1$ with damping step $s = \ln 3$ (one factor of~$3$ per power). The bosonic sum over all powers $3^0, 3^1, 3^2, \dots$ evaluates to $\ln(1 + \frac{1}{3} + \frac{1}{9} + \cdots) = \ln(3/2) \approx 0.4055$, whereas the fermionic version allowing only $3^0$ and $3^1$ gives $\ln(1 + \frac{1}{3}) = \ln(4/3) \approx 0.2877$. On the derivative side, substituting $p = 3$ into $(p + \xi)^m = p^m + m p^{m-1}\xi$ separates $3^1$ (derivative~$1$, not divisible by~$3$) from $3^2$ (derivative~$6$, retaining one factor of~$3$), while $(3 + \xi)^3 = 27 + 27\xi$ retains an extra factor of~$3$ because $3$ divides the exponent~$3$.
 \end{worked}
 
-Chapters~1--4 form the core of the book. Figure~\ref{fig:adelic-branches} maps the three routes ahead: Chapters~5--7 introduce the Riemann hypothesis, $abc$/Beal/powerful numbers, and periods/Schanuel/odd zeta values, sketching how the 2026 preprints apply Chapter~4's framework to each.
+Chapters~1--4 form the core of the book. Figure~\ref{fig:adelic-branches} maps the three routes ahead: primes (Chapter~5), integer sums (Chapter~6), and periods and transcendence (Chapter~7).
 
 \begin{figure}[!htb]\centering
 \begin{tikzpicture}[font=\small,>=Stealth,
-  hub/.style={draw=tealink, line width=1pt, fill=softtint, rounded corners=3pt, inner xsep=10pt, inner ysep=3.5pt},
-  branch/.style={draw=rulegray, line width=0.8pt, fill=white, rounded corners=3pt, minimum width=3.6cm, inner xsep=6pt, inner ysep=3.5pt, align=center}]
-\node[hub, text=tealink, font=\bfseries] (a) at (0,1.02) {Adelic comparison};
+  hub/.style={draw=tealink, line width=1pt, fill=softtint, rounded corners=3pt, inner xsep=10pt, inner ysep=3pt},
+  branch/.style={draw=rulegray, line width=0.8pt, fill=white, rounded corners=3pt, minimum width=3.6cm, inner xsep=6pt, inner ysep=3pt, align=center}]
+\node[hub, text=tealink, font=\bfseries] (a) at (0,0.92) {Adelic comparison};
 \foreach \x/\n/\s/\t in {-4.75/5/Prime counts/Hidden digits,0/6/Integer sums/Prime powers,4.75/7/Loops \& periods/Transcendence}{
-\node[branch, anchor=north] (b\n) at (\x,.15) {\textbf{Ch.~\n\;\textperiodcentered\;\s}\\[1pt]{\footnotesize\color{slate}\t}};
-\draw[->,tealink,thick] (a.south)--(0,.56)-|(b\n.north);}
+\node[branch, anchor=north] (b\n) at (\x,.12) {\textbf{Ch.~\n\;\textperiodcentered\;\s}\\[1pt]{\footnotesize\color{slate}\t}};
+\draw[->,tealink,thick] (a.south)--(0,.50)-|(b\n.north);}
 \end{tikzpicture}
 \caption{Three arithmetic branches flowing from Chapter~4's adelic comparison, each anchored in one elementary example.}
 \label{fig:adelic-branches}
@@ -2091,7 +2104,7 @@ In the factor $j = 2$, the $m$-th Taylor term is $\frac{(-1)^m}{m!}(\varpi^{p^2}
 giving a valuation per unit degree of $m(p-1)/(m p^2) = (p-1)/p^2 = d_p$. For every higher index $j \ge 3$, the same Legendre calculation gives per-degree slope $\frac{1}{p-1} - \frac{j(p-1) + 1}{p^j(p-1)}$, which is strictly larger than $\frac{1}{p-1} - \frac{2p-1}{p^2(p-1)} = (p-1)/p^2$, so $j = 2$ is indeed the slowest-decaying factor.
 
 \aside{Turning a hypothetical off-line zero into surplus prime weight.}
-For a union $E$ of compact intervals bounded away from zero (measured by its \emph{logarithmic measure} $\int_E dt/t$, which equals $\ln q$ on $(1, q]$), form the Dwork-weighted prime sum at scale~$X$ and dilation $s > 0$:
+For a union $E$ of compact intervals bounded away from zero (measured by its \emph{logarithmic measure} $\int_E dt/t$, which equals $\ln q$ on $(1, q]$), form the Dwork-weighted prime sum at scale~$X$ and dilation $s > 0$ (the symbols $d_p$, $S(X, s; E)$, and Section~5.4's excess score $e(T)$ are local to Chapter~5):
 \begin{equation}\label{eq:prime-sum}
   S(X, s; E) \;:=\; \sum_{sp/X \in E} \frac{p-1}{p^2}\,\ln p.
 \end{equation}
@@ -2145,7 +2158,7 @@ Two opposing estimates bound this same quantity $e(T)$:
   \item \textbf{Upper bound (from an off-line zero).} Under the size and splitting hypotheses of~\cite[Part~III]{ERH}, combining Dwork's valuation slope across the surplus primes of~\eqref{eq:room-for-A} with Chapter~4's adelic height budget forces $\limsup e(T) \le 0$ (meaning $e(T)$ cannot stay above any positive threshold infinitely often): the excess primes consume all available height and leave no room for hidden digits.
   \item \textbf{Lower bound (from the masking game).} On the other hand, building $T$ from masked outputs of the form above (with $A$ hidden digits rather than one, factored as $(qb)^m$ so the masks stay cheap across sites) produces $e(T) \ge c_0 A - o(A)$ for a fixed constant $c_0 > 0$.
 \end{itemize}
-As the scale~$X$ grows, $A = \lfloor\sqrt{\ln m}\rfloor \to \infty$, so $e(T) \ge c_0 A - o(A) \to \infty$ contradicts $\limsup e(T) \le 0$. The full proof in~\cite{ERH} carries out these two estimates over an arbitrary number field~$K$, tracking how rational primes split into prime ideals; our base-$5$ puzzle, Vandermonde determinant, and two-variable tagging example illustrate the underlying mechanism over~$\Q$. Next we turn from counting primes to adding prime powers.
+As the scale~$X$ grows, $A = \lfloor\sqrt{\ln m}\rfloor \to \infty$, so $e(T) \ge c_0 A - o(A) \to \infty$ contradicts $\limsup e(T) \le 0$. Notice where the genuine jump in difficulty sits: Riemann's explicit formula, Dwork's valuation slope, and the base-$q$ masking puzzle are each self-contained, while the hard construction in~\cite{ERH} is assembling a single integer tensor $T$ that realizes the Dwork prime weights across the entire surplus window $(X/s)E$ while keeping the characteristic-$q$ price $J(\overline{T^+})$ locked tightly to the masked outputs. The full proof in~\cite{ERH} carries out these two estimates over an arbitrary number field~$K$, tracking how rational primes split into prime ideals; our base-$5$ puzzle, Vandermonde determinant, and two-variable tagging example illustrate the underlying mechanism over~$\Q$. Next we turn from counting primes to adding prime powers.
 \FloatBarrier
 
 % Chapter 6
@@ -2241,7 +2254,7 @@ A single polynomial $W$ tracks the repeated roots of $f$, $g$, and $h$ all at on
 \section{Which slot contains the new term?}
 \label{sec:abc-direct}
 \subsection*{The saving a counterexample would hand us}
-Suppose~\eqref{eq:abc} fails for some $\eps > 0$. Any finite list of exceptions could simply be absorbed into the constant $K_\eps$, so there must exist violating triples with $a \le b$ at arbitrarily large logarithmic heights $h_1 \ll h_2 \ll \cdots \ll h_L$ (writing $h := \ln c$ and $R := \ln\rad(abc)$ so $H(\cdot)$ remains reserved for the global geometric tensor price). Taking logarithms of $c > \rad(abc)^{1+\eps}$ gives $(1 + \eps)R < h$, or $R < (1 - \eta)h$ with $\eta := \eps/(1 + \eps)$.
+Suppose~\eqref{eq:abc} fails for some $\eps > 0$. Any finite list of exceptions could simply be absorbed into the constant $K_\eps$, so there must exist violating triples with $a \le b$ at arbitrarily large logarithmic heights $h_1 \ll h_2 \ll \cdots \ll h_L$ (writing $h := \ln c$ and $R := \ln\rad(abc)$ so $H(\cdot)$ stays reserved for the global geometric tensor price; $h_i, R$, the probe matrices $S_{i,\ell}$, and the stack notation $U, C, X_m(C)$ are local to Section~6.3). Taking logarithms of $c > \rad(abc)^{1+\eps}$ gives $(1 + \eps)R < h$, or $R < (1 - \eta)h$ with $\eta := \eps/(1 + \eps)$.
 
 To see what that saving means, imagine for a moment that we possessed an integer counterpart of the Wronskian~$W$: a single nonzero integer~$M$ of logarithmic size at most $T(h + \ln a)/2$ (for some even integer~$T$) that happened to be divisible by $(x/\rad(x))^{T/2}$ for all three of $x = a, b, c$. Because $a, b, c$ are coprime, those three divisors multiply; subtracting their total logarithmic size from $\ln|M|$, dividing by~$T$, and using $c/2 \le b < c$ (since $a \le b$ and $a + b = c$) would yield
 \[
@@ -2304,7 +2317,7 @@ Along a long chain of $L$ violating triples, each step adjoins the new probe dif
   Because $C - E_v$ is a probe difference, it already sits inside the enlarged tensor $U'$, allowing all $m$ slots of $X_m(C - E_v)$ to be extracted from $(U')^{\otimes m}$ at cost at most $m H(U') \le m\bigl(H(U) + 1/m\bigr) = m H(U) + 1$. Meanwhile, the negative sum of probe norms absorbs the $X_m(E_v)$ terms through Chapter~4's adelic budget, giving $H(X_m) \le m H(U) + O(1)$.
   \item \textbf{Lower bound (from locating the hidden slot).} Guessing the position~$k$ and applying the decoder extracts a shared label of size~$m$, whose geometric price exceeds $m H(U)$ by at least a positive multiple of $\ln m$.
 \end{itemize}
-For sufficiently large $m$, the $\ln m$ gain breaks past the $O(1)$ ceiling. Combining this mechanism with the general height framework of~\cite{Vojta} yields an effective cutoff in~\cite[Theorem A]{ABC}: setting $N = 1 + \lceil 1/\eps\rceil$,
+For sufficiently large $m$, the $\ln m$ gain breaks past the $O(1)$ ceiling. Notice where the genuine jump in difficulty sits: once Table~\ref{tab:abc-stack} and the telescoping step $H(U') - H(U) \le 1/m$ are in place, this final contradiction takes a few lines; the hard arithmetic step in~\cite{ABC} is building the Witt-coordinate jet probes $S_{i,\ell}$ so that every prime sees a small probe while one polynomial decoder still distinguishes $C$ from all earlier probe differences $U$. Combining this mechanism with the general height framework of~\cite{Vojta} yields an effective cutoff in~\cite[Theorem A]{ABC}: setting $N = 1 + \lceil 1/\eps\rceil$,
 \begin{equation}\label{eq:abc-tower}
   c \;\le\; \max\!\bigl\{\operatorname{tow}_6(10^{15} N),\; \rad(abc)^{1+\eps}\bigr\},
 \end{equation}
@@ -2451,9 +2464,9 @@ At general~$h$, the same calculation shows that every Galois automorphism $\sigm
 Here $a$ rescales the loop period $\tau = 2\pi i$, while $b$ acts by the same shift $z \mapsto z + b\tau$ that appeared in Section~7.1's loop matrix $\bigl(\begin{smallmatrix}1 & b\\ 0 & 1\end{smallmatrix}\bigr)$. As $h$ grows, these pairs $(a \bmod 2^h,\, b \bmod 2^h)$ fit together coherently into $2$-adic integers (compatible sequences of residues modulo $2, 4, 8, \dots$).
 
 \aside{From Galois symmetries to Grothendieck's period conjecture.}
-In the 1960s, Alexander Grothendieck conjectured that \emph{every} polynomial relation among periods has a geometric explanation, with no accidental numerical coincidences. More concretely, a period matrix $c_U$ compares two descriptions of the same geometric object: topological paths and loops on one side, and algebraic differential forms on the other (organized by a nested chain of subspaces called a \emph{filtration}, analogous to polynomials vanishing to order at least~$j$ at~$0$). Writing the symmetry action on the inverse matrix $c_U^{-1}$ turns right multiplication $c_U g^{-1}$ into left multiplication $(c_U g^{-1})^{-1} = g\, c_U^{-1}$.
+In the 1960s, Alexander Grothendieck conjectured that \emph{every} polynomial relation among periods has a geometric explanation, with no accidental numerical coincidences. More concretely, a period matrix $c_U$ (notation local to Section~7.2, alongside the matrix group~$G$ below) compares two descriptions of the same geometric object: topological paths and loops on one side, and algebraic differential forms on the other (organized by a nested chain of subspaces called a \emph{filtration}, analogous to polynomials vanishing to order at least~$j$ at~$0$). Writing the symmetry action on the inverse matrix $c_U^{-1}$ turns right multiplication $c_U g^{-1}$ into left multiplication $(c_U g^{-1})^{-1} = g\, c_U^{-1}$.
 
-Viewing a degree-$d$ polynomial $P$ on the entries of $c_U^{-1}$ as a linear functional on tensor powers,~\cite{Adelic,Monodromy} adapt Chapter~4's adelic comparison (balancing ordinary complex size against $p$-adic divisibility across all primes) to respect this filtration. Arithmetic symmetries tell us which matrix changes $g \in G(\C)$ to try on $c_U^{-1}$, and the theorem below asserts that every algebraic equation satisfied by $c_U^{-1}$ must survive all of those changes: if one failed at some $g$, the proof would produce a quantity that one estimate keeps bounded while another forces to grow without limit as the tensor power increases.
+Viewing a degree-$d$ polynomial $P$ on the entries of $c_U^{-1}$ as a linear functional on tensor powers,~\cite{Adelic,Monodromy} adapt Chapter~4's adelic comparison (balancing ordinary complex size against $p$-adic divisibility across all primes) to respect this filtration. Arithmetic symmetries tell us which matrix changes $g \in G(\C)$ to try on $c_U^{-1}$, and the theorem below asserts that every algebraic equation satisfied by $c_U^{-1}$ must survive all of those changes: if one failed at some $g$, the proof would produce a quantity that one estimate keeps bounded while another forces to grow without limit as the tensor power increases. Coupling complex period integrals at the infinite place to $2$-adic Galois symmetries at $p = 2$ inside this filtration-preserving adelic comparison is the genuine jump in difficulty in~\cite{Monodromy}; once Theorem~\ref{thm:period-orbit} is established, the classical transcendence consequences below follow in a few lines each.
 
 Now track how $2$-adic Galois symmetries act on the period matrix, and take their \textbf{Zariski closure}~$G$: the smallest matrix group cut out by polynomial equations containing all those symmetries. (For example, the Zariski closure of the discrete integer shears $\bigl\{\bigl(\begin{smallmatrix}1 & b\\ 0 & 1\end{smallmatrix}\bigr) : b \in \Z\bigr\}$ is the full complex line $\bigl\{\bigl(\begin{smallmatrix}1 & t\\ 0 & 1\end{smallmatrix}\bigr) : t \in \C\bigr\}$, because any polynomial vanishing at every integer vanishes identically.) The adelic comparison forces every polynomial relation over $\Qbar$ satisfied by $c_U^{-1}$ to hold throughout the complex symmetry orbit $G(\C)$. In~\cite{Monodromy}, the statement is formulated for a \emph{compatibly presented cohomological system} (a geometric space whose paths, differential forms, and filtration are given by explicit rational data) and passes to the \emph{connected component} of the Zariski closure, discarding finitely many isolated reflections or permutations so that $G(\C)$ forms one continuous family of matrices containing the identity.
 
@@ -2500,7 +2513,7 @@ Exponential $e^z$ & $e$ & $-1$ & $e^\pi$ & $\pi$ & $\pi^e$ \\
 Because the four real inputs are distinct monomials in the three algebraically independent numbers $e, \pi, \ln\pi$, they satisfy no rational linear relation, while $i\pi$ is purely imaginary. All ten entries in the table lie in $\Q(i, e, \pi, \ln\pi, e^\pi, \pi^e)$; since $i$ is algebraic over~$\Q$, applying Schanuel's inequality with $m = 5$ forces the five constants $e, \pi, \ln\pi, e^\pi, \pi^e$ to be algebraically independent~\cite[Corollary 1.2]{Schanuel}.
 
 \subsection*{How derivations replace roots}
-Why is Schanuel's conjecture harder than periods? When $e^z$ is itself transcendental, we can no longer extract $2^h$-th roots of an algebraic endpoint. Instead,~\cite{Schanuel} studies abstract \emph{field derivations} $\delta$ on the finitely generated field $K = \Q(z_1, \dots, z_m, y_1, \dots, y_m)$ (where $y_j = e^{z_j}$): additive maps obeying the product rule $\delta(uv) = u\,\delta v + v\,\delta u$ without assuming the exponential rule $\delta y_j = y_j\,\delta z_j$.
+Why is Schanuel's conjecture harder than periods? When $e^z$ is itself transcendental, we can no longer extract $2^h$-th roots of an algebraic endpoint. Instead,~\cite{Schanuel} studies abstract \emph{field derivations} $\delta$ (notation local to Section~7.3) on the finitely generated field $K = \Q(z_1, \dots, z_m, y_1, \dots, y_m)$ (where $y_j = e^{z_j}$): additive maps obeying the product rule $\delta(uv) = u\,\delta v + v\,\delta u$ without assuming the exponential rule $\delta y_j = y_j\,\delta z_j$.
 
 Just as the tangent space to a $k$-dimensional geometric surface has $k$ independent directional derivatives, the $K$-vector space $\operatorname{Der}_\Q(K)$ of field derivations vanishing on~$\Q$ has dimension equal to the transcendence degree $\trdeg_\Q K$. For instance, on $K = \Q(t, y)$, if $t$ and $y$ are algebraically independent then $\partial/\partial t$ and $\partial/\partial y$ span a two-dimensional space of derivations; if instead $y^2 = t$, the product rule forces $2y\,\delta y = \delta t$, dropping the dimension to~$1$. Measuring how far each derivation departs from the exponential rule gives a $K$-linear discrepancy map
 \[
@@ -2722,13 +2735,17 @@ The last describes an argument distinct from the paper's proof and excludes the 
 %======================================================================
 % BIBLIOGRAPHY
 %======================================================================
+{\small
 \begin{thebibliography}{99}
-\setlength{\itemsep}{0.6pt plus 0.4pt}
+\setlength{\itemsep}{1.2pt plus 0.4pt}
 \phantomsection
 \addcontentsline{toc}{chapter}{References}
 
 \bibitem{Alm73}
 G.~Almkvist, \emph{Endomorphisms of finitely generated projective modules over a commutative ring}, \href{https://doi.org/10.1007/BF02388522}{Ark.\ Mat.\ \textbf{11} (1973), 263--301}.
+
+\bibitem{ALWZ21}
+R.~Alweiss, S.~Lovett, K.~Wu, and J.~Zhang, \emph{Improved bounds for the sunflower lemma}, \href{https://doi.org/10.4007/annals.2021.194.3.5}{Ann.\ of Math.\ \textbf{194} (2021), no.~3, 795--815}.
 
 \bibitem{ABVZ26}
 A.~Amanov, M.~van den Berg, and J.~Zuiddam, \emph{Multiplying matrices via polynomials: exposition and barriers}, \href{https://arxiv.org/abs/2610.30054}{\texttt{arXiv:2610.30054}} (Oct.~2026).
@@ -2744,6 +2761,9 @@ D.~Barsky, R.~P\'erez-Marco, and J.-P.~Ramis, \emph{A natural e\~ne product cons
 
 \bibitem{Bat68}
 K.~E.~Batcher, \emph{Sorting networks and their applications}, \href{https://doi.org/10.1145/1468075.1468121}{AFIPS Spring Joint Computer Conference (1968), 307--314}.
+
+\bibitem{BS83}
+W.~Baur and V.~Strassen, \emph{The complexity of partial derivatives}, \href{https://doi.org/10.1016/0304-3975(83)90110-X}{Theoret.\ Comput.\ Sci.\ \textbf{22} (1983), 317--330}.
 
 \bibitem{Beh46}
 F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, \href{https://doi.org/10.1073/pnas.32.12.331}{Proc.\ Nat.\ Acad.\ Sci.\ \textbf{32} (1946), 331--332}.
@@ -2783,6 +2803,9 @@ J.-P.~Demailly, \emph{Holomorphic Morse inequalities and the Green--Griffiths--L
 
 \bibitem{Dwo62}
 B.~Dwork, \emph{On the zeta function of a hypersurface}, \href{https://doi.org/10.1007/BF02684275}{Publ.\ Math.\ IH\'ES \textbf{12} (1962), 5--68}.
+
+\bibitem{EG17}
+J.~S.~Ellenberg and D.~Gijswijt, \emph{On large subsets of $\F_q^n$ with no three-term arithmetic progression}, \href{https://doi.org/10.4007/annals.2017.185.1.8}{Ann.\ of Math.\ \textbf{185} (2017), no.~1, 339--343}.
 
 \bibitem{GR11}
 \'E.~Gaudron and G.~R\'emond, \emph{Minima, pentes et alg\`ebre tensorielle}, \href{https://doi.org/10.1007/s11856-012-0109-x}{Israel J.\ Math.\ \textbf{195} (2013), 565--591} (\href{https://arxiv.org/abs/1109.2812}{\texttt{arXiv:1109.2812}}).
@@ -2907,14 +2930,18 @@ V.~Strassen, \emph{The asymptotic spectrum of tensors}, \href{https://doi.org/10
 \bibitem{Str91}
 V.~Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, \href{https://doi.org/10.1515/crll.1991.413.127}{J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180}.
 
+\bibitem{Val79}
+L.~G.~Valiant, \emph{Completeness classes in algebra}, \href{https://doi.org/10.1145/800135.804419}{11th Annual ACM Symposium on Theory of Computing (STOC 1979), 249--261}.
+
 \bibitem{VC16}
 P.~Vrana and M.~Christandl, \emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares}, \href{https://doi.org/10.1007/s00220-017-2861-6}{Commun.\ Math.\ Phys.\ \textbf{352} (2017), 621--627} (\href{https://arxiv.org/abs/1603.03964}{\texttt{arXiv:1603.03964}}).
 
 \bibitem{WZ25}
-A.~Wigderson and J.~Zuiddam, \emph{Asymptotic Spectra: Theory, Applications and Extensions}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{63} (2026), no.~2, 199--331 (\href{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf}{preprint}).
+A.~Wigderson and J.~Zuiddam, \emph{Asymptotic Spectra: Theory, Applications and Extensions}, \href{https://doi.org/10.1090/bull/1880}{Bull.\ Amer.\ Math.\ Soc.\ \textbf{63} (2026), no.~2, 199--331} (\href{https://staff.fnwi.uva.nl/j.zuiddam/papers/convexity.pdf}{preprint}).
 
 \bibitem{Wil13}
 R.~Williams, \emph{Improving exhaustive search implies superpolynomial lower bounds}, \href{https://doi.org/10.1137/10080703X}{SIAM J.\ Comput.\ \textbf{42} (2013), 1218--1244}.
 \end{thebibliography}
+}
 
 \end{document}
