@@ -59,7 +59,7 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 <label class="option"><input type="radio" name="target">21</label>
 <label class="option"><input type="radio" name="target">22</label></div>
 <div aria-live="polite"><div class="math" id="goal"></div><div id="terms"></div><div class="result" id="feedback"></div></div>
-<p class="read">Book · pp. 3–5 &nbsp; Strassen’s algorithm</p></div></div>
+<p class="read"><a href="eight-seven-four.pdf#page=5">§1.1 · Sharing a multiplication</a></p></div></div>
 <details><summary>Which products do two jobs?</summary><p>Products 1 through 5 each occur in two output entries. For example, (a + d)(e + h) supplies ae to the first diagonal entry and dh to the last one. The other terms cancel the unwanted contributions.</p></details>
 </section>
 <section id="layers" hidden>
@@ -67,15 +67,14 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 <p>Choose a tensor. Select any square in either view, including a zero. The orange outline follows the same entry in both views. Teal marks the other nonzero entries.</p>
 <div class="layerbar">
 <label>Tensor<select id="model">
-<option value="dot">Two answers · 3 indices · p. 7</option>
-<option value="five">Add a 5 · 3 indices · p. 8</option>
-<option value="parallel" selected>Parallel wires · 4 indices · p. 9</option>
-<option value="poly">Polynomial product · 3 indices · p. 14</option>
-<option value="mult">Matrix product · 3 indices · pp. 12–15</option>
-<option value="wires">Two wires · 4 indices · p. 20</option>
-<option value="and">AND gate · 3 indices · p. 23</option>
-<option value="err">Four error terms · 4 indices · p. 59</option>
-<option value="switch">Switch the wires · 5 indices</option>
+<option value="poly" selected>Polynomial product · 3 indices · §1.3</option>
+<option value="dot">Diagonal D₂ · 3 indices · §1.2</option>
+<option value="mult">Matrix product M₂ · 3 indices · §1.2</option>
+<option value="wires">Two wires (cut table) · 4 indices · §1.5</option>
+<option value="shared4">Four-party shared bit D₂ · 4 indices · §1.5</option>
+<option value="and">AND gate · 3 indices · §3.2</option>
+<option value="err">Symmetrized mixed term · 4 indices · §4.3</option>
+<option value="switch">Extra · Switch the wires · 5 indices</option>
 </select></label>
 <label>Matrix rows and columns<select id="grouping"></select></label>
 </div>
@@ -87,15 +86,16 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 </div>
 <div id="where" class="result" aria-live="polite"></div>
 <p id="challenge" class="read"></p>
+<p class="read"><a href="eight-seven-four.pdf#page=9">§1.3 · Flattening a polynomial product</a></p>
 </section>
-<section id="triangles"><h2>Can three products accidentally create a fourth?</h2>
-<p>Each term of matrix multiplication has three variables, one per edge of a triangle. Select all three triples. Which extra term survives when we keep their variables and delete all others?</p>
-<div class="cols"><figure><svg viewBox="0 0 420 302" role="img" aria-label="Three groups of vertices. Teal edges are retained variables. Dashed edges show an unintended triangle." id="trigraph"></svg><figcaption>Each segment is one variable. A closed triangle using one vertex of each group is a surviving product.</figcaption></figure>
-<div><span class="label">KEEP THE EDGES OF THESE TRIPLES</span>
-<div class="options" id="seeds"><label class="option"><input type="checkbox" checked>3, 4, 5</label><label class="option"><input type="checkbox" checked>1, 4, 7</label><label class="option"><input type="checkbox">3, 5, 7</label></div>
+<section id="triangles"><h2>Three words in, four words out?</h2>
+<p>The spellchecker looks up three pairs of letters. For CAR it checks CA, AR and C_R. Each pair can come from a different word. Choose all three words. Which extra word slips through?</p>
+<div class="cols"><figure><svg viewBox="0 0 420 302" role="img" aria-label="Pairs of letters from the chosen words form edges. A dashed triangle marks a new word." id="trigraph"></svg><figcaption>Read i, j, k in order. Each edge is a variable. Each triangle is a term in the matrix product. The numbers match Figure 1.2.</figcaption></figure>
+<div><span class="label">ADD WORDS TO THE DICTIONARY</span>
+<div class="options" id="seeds"><label class="option"><input type="checkbox" checked>CAR</label><label class="option"><input type="checkbox" checked>BAT</label><label class="option"><input type="checkbox">COT</label></div>
 <div aria-live="polite"><div class="math" id="trisum"></div><div id="trianswer" class="result"></div></div>
-<p class="read">Book · pp. 13–18 &nbsp; Rank and subrank</p></div></div>
-<details><summary>How does a midpoint cause the extra term?</summary><p>The steps in the three selected triples are 1, 3 and 2. The new triangle uses an initial step of 1, a second step of 3, and a closing edge of length 2 × 2. These fit because 1 + 3 = 2 × 2. Choosing steps from a set without three-term arithmetic progressions prevents every such accident.</p></details></section>
+<p class="read"><a href="eight-seven-four.pdf#page=10">§1.4 · A spellchecker for a very small language</a></p></div></div>
+<details><summary>How does a midpoint cause the extra term?</summary><p>CAR (3, 4, 5), BAT (1, 4, 7) and COT (3, 5, 7) have steps 1, 3 and 2. The new triangle uses an initial step of 1, a second step of 3, and a closing edge of length 2 × 2. These fit because 1 + 3 = 2 × 2. Choosing steps from a set without three-term arithmetic progressions prevents every such accident.</p></details></section>
 <section id="historytrace" hidden><h2>Can you spot the stale read?</h2>
 <p>Both cells start at zero. The first three instructions write to memory. The last two read it. Predict which read fails, then sort the same five records to check your answer.</p>
 <div class="cols"><figure><table aria-label="Five memory accesses"><thead><tr><th>Time</th><th>Cell</th><th>Action</th><th>Before</th><th>After</th></tr></thead><tbody id="tracebody"></tbody></table>
@@ -103,7 +103,7 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 <div><div class="options"><label class="option"><input type="checkbox" id="sorttrace">Sort by cell, then time</label>
 <label class="option"><input type="checkbox" id="fixtrace">Read 2 at time 5</label></div>
 <div class="result" aria-live="polite" id="tracecheck"></div>
-<p class="read">Book · pp. 25–27, 54–57 &nbsp; Checking memory</p></div></div>
+<p class="read"><a href="eight-seven-four.pdf#page=26">§3.3 · Checking memory in two orders</a></p></div></div>
 <details><summary>Why does sorting help?</summary><p>Each cell now has a single history. The value after an access must equal the value before its next access. In a verifier, a fixed network of compare-and-exchange gates sorts the original records. This prevents a witness from supplying a different, more convenient list.</p></details></section>
 <section id="rulers" hidden><h2>Where does the square root come from?</h2>
 <p>Two wires join opposite compass points. Their total length is 4. Move the two inner points away from the origin. How large must the exponent of the middle wire be to keep the cost at least 4?</p>
@@ -111,15 +111,15 @@ button:hover,.option:hover{border-color:var(--teal)}button[aria-pressed=true]{ba
 <div><span class="label">CHOOSE A DISTANCE</span><div class="options"><label class="option"><input type="radio" name="metric" checked id="euclid">Euclidean</label><label class="option"><input type="radio" name="metric">Maximum</label></div>
 <label for="shift">Center coordinates ±(<i>t</i>, <i>t</i>) &nbsp; <strong id="t"></strong></label>
 <input type="range" id="shift" min="1" max="500" value="250"><div class="labels"><span>0.001</span><span>0.5</span></div>
-<div aria-live="polite"><div class="math" id="threshold"></div><div id="metricresult" class="result"></div></div><p class="read">Book · pp. 41–43, 60–61 &nbsp; Crossing</p></div></div>
+<div aria-live="polite"><div class="math" id="threshold"></div><div id="metricresult" class="result"></div></div><p class="read"><a href="eight-seven-four.pdf#page=19">§2.5 · Testing a distance with crossed wires</a></p></div></div>
 <details><summary>Why is it legitimate to ignore the cost of adding two tables?</summary><p>The comparison uses a fixed positive <i>t</i> first. Divide all costs by log₂ <i>n</i> and let <i>n</i> grow. The constant penalty for summing two outputs then vanishes. Finally take <i>t</i> towards zero. With arm length <i>a</i> and middle length <i>b</i>, the limiting inequality is 4 ≤ 4<i>a</i> + α<i>b</i>.</p><p>Euclidean lengths give <i>a</i> = √((1−<i>t</i>)² + <i>t</i>²) and <i>b</i> = 2√2 <i>t</i>. Under maximum distance the lengths would be 1−<i>t</i> and 2<i>t</i>. The crossing construction achieves exponent √2. This rules out simultaneous spectral prices for that maximum-distance configuration, conditional on the crossing theorem.</p></details></section>
 <section id="errors" hidden><h2>Which error makes the matrix lose rank?</h2>
-<p>Start with <i>mI</i> and try each change on its own. Predict what will happen when both changes are present. Then make the large change over a million times as big by increasing <i>m</i>.</p>
-<div class="cols"><figure><div id="matrix"><span id="m1"></span><span id="lo"></span><span id="hi"></span><span id="m2"></span></div><figcaption>One off-diagonal entry can be tiny relative to <i>m</i>. The other can be a huge multiple of <i>m</i>². The determinant sees their product.</figcaption></figure>
+<p>Start with <i>mI</i> and try each change on its own. Predict what will happen when both changes are present. Move the slider all the way to the right. Does the rank change?</p>
+<div class="cols"><figure><div id="matrix"><span id="m1"></span><span id="lo"></span><span id="hi"></span><span id="m2"></span></div><figcaption>The small change is 1 and the large one is <i>m</i>². The determinant sees their product.</figcaption></figure>
 <div><div class="options"><label class="option"><input id="small" type="checkbox">Add 1</label><label class="option"><input id="big" type="checkbox">Add <i>m</i>²</label></div>
 <label for="power">Diagonal entry &nbsp;<strong id="mvalue"></strong></label><input type="range" id="power" min="2" max="12" value="2"><div aria-live="polite"><div class="math" id="det"></div><div id="rank" class="result"></div></div>
-<p class="read">Book · pp. 48–51 &nbsp; Two kinds of error</p></div></div>
-<details><summary>What survives after division by m?</summary><p>The diagonal becomes 1. The small change becomes 1/<i>m</i>, and the large one becomes <i>m</i>. The product of these two errors is still 1. The exact cancellation illustrates why simultaneous divisibility and real accuracy have to be tracked together. Page 48 proves that for a general even matrix size <i>n</i> with <i>m</i> = 2<i>n</i>, repeating this block attains the minimum possible rank.</p></details></section>
+<p class="read"><a href="eight-seven-four.pdf#page=29">§4.1 · Two errors that halve the rank</a></p></div></div>
+<details><summary>What survives after division by m?</summary><p>The diagonal becomes 1. The small change becomes 1/<i>m</i>, and the large one becomes <i>m</i>. The product of these two errors is still 1. The exact cancellation illustrates why simultaneous divisibility and real accuracy have to be tracked together. Section 4.1 proves that for a general even matrix size <i>n</i> with <i>m</i> = 2<i>n</i>, repeating this block attains the minimum possible rank.</p></details></section>
 </main><footer>All six experiments run locally. <a href="eight-seven-four.pdf">Open the book</a></footer>
 <script>
 const get=id=>document.getElementById(id), put=(id,val)=>get(id).textContent=val;
@@ -134,7 +134,9 @@ const teal='#006965',orange='#ad3d13',ink='#122b3a';
 const line=([x,y],[u,v],color,width=3,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
 const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>';
 const dot=([x,y],r=5,c=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
-const seeds=[[3,4,5],[1,4,7],[3,5,7]], positions={i1:[54,205],i3:[126,252],j4:[180,55],j5:[268,65],k5:[362,195],k7:[294,251]};
+const seeds=[[3,4,5],[1,4,7],[3,5,7]], positions={i1:[370,54],i3:[98,179],j4:[210,66],j5:[210,254],k5:[50,54],k7:[322,179]};
+const letters={i1:'B',i3:'C',j4:'A',j5:'O',k5:'R',k7:'T'};
+const spell=([i,j,k])=>letters['i'+i]+letters['j'+j]+letters['k'+k];
 function edges([i,j,k]){return ['i'+i+'j'+j,'j'+j+'k'+k,'k'+k+'i'+i]}
 function triangle(){
  let selected=seeds.filter((_,i)=>document.querySelectorAll('#seeds input')[i].checked);
@@ -144,10 +146,14 @@ function triangle(){
  let graph='',draw=(e,...style)=>line(positions[e.slice(0,2)],positions[e.slice(2)],...style);
  for(let e of seeds.flatMap(edges)) graph+=enabled.has(e)?draw(e,teal,3):draw(e,'#d5dfdf',1.4);
  for(let e of unexpected.flatMap(edges))graph+=draw(e,'white',7)+draw(e,orange,4,'9 4');
- for(let [key,p] of Object.entries(positions))graph+=dot(p,6)+label(p[0],p[1]+(key[0]==='j'?-15:24),key[0]+' = '+key[1]);
+ for(let [key,p] of Object.entries(positions)){
+  const x=p[0]+(key==='i3'?-35:key==='k7'?35:0);
+  const y=p[1]+(p[1]<100?-17:25);
+  graph+=dot(p,6)+label(x,y,letters[key]+' ('+key[0]+'='+key[1]+')');
+ }
  get('trigraph').innerHTML=graph;
- put('trisum',selected.length+' selected · '+triples.length+' survive');
- put('trianswer',unexpected.length?'The dashed triangle (3, 4, 7) borrows one edge from each chosen triple. Remove the third triple to break the extra term.':selected.length?'Every remaining term has three variables of its own. They can be renamed to give a diagonal of size '+selected.length+'.':'No variables remain. Keep a triple to begin.');
+ put('trisum',triples.length?'Accepted · '+triples.map(spell).join(', '):'No words accepted');
+ put('trianswer',unexpected.length?'CAT (3, 4, 7) borrows CA from CAR, AT from BAT and C_T from COT. Remove any word. The cat goes with it.':selected.length?'Every word passes on its own merits. The surviving triangles have disjoint edges, giving a diagonal of size '+selected.length+'.':'No spelling errors so far. Try adding a word.');
 }
 function measure(){
  const t=get('shift').value/1000, eu=get('euclid').checked;
@@ -218,32 +224,29 @@ function update(){checkHistory();multiply();triangle();measure();matrix()}
 document.addEventListener('input',update);selectPage();update();
 // Each entry is keyed by the indices in their original order. Views only permute them.
 const models = {
- dot:['xyz',['12','12','12'],'111',([i,j,k])=>+(i===j&&j===k),
- 'The two 1s keep the products x₁y₁ and x₂y₂ in separate layers.',
- 'Find row 1, column 1 in both layers. Which layer keeps this product?'],
- five:['xyz',['12','12','12'],'212',([i,j,k])=>i===j&&j===k?1:i===2&&j===1&&k===2?5:0,
- 'Starting with the two answers, we add 5 to row 2, column 1 of layer 2.',
- 'Try the other arrangements. Where does the 5 land when x chooses the row?'],
- parallel:[['i','i′','j','j′'],['12','12','12','12'],'1212',([i,ip,j,jp])=>+(i===j&&ip===jp),
- 'Alice picks the two digits in the row. Ben picks the two digits in the column. Read the top wire first. Click a square to test both wires.',
- 'Try row 12 with columns 12, 11 and 21. How many wires match each time? Then pick another row and predict which column gives a 1.'],
  poly:['XYZ',['ab','cd','uvw'],'122',([i,j,k])=>+(i+j-1===k),
- 'Read the row and column as factors. The layer is the coefficient of 1, t or t² in (a + bt)(c + dt).',
- 'Find the two entries that produce the middle coefficient ad + bc.'],
+ 'Read the row and column as factors in (a + bt)(c + dt). The layer u, v or w is the coefficient of 1, t or t².',
+ 'Find the two entries ad and bc in layer v, then check where they land in the 3 × 4 flattening.'],
+ dot:['xyz',['12','12','12'],'111',([i,j,k])=>+(i===j&&j===k),
+ 'The diagonal tensor D₂ = e₁⊗e₁⊗e₁ + e₂⊗e₂⊗e₂ keeps the two independent scalar products x₁y₁ and x₂y₂ in separate layers.',
+ 'Find row 1, column 1 in both layers. Which layer keeps x₁y₁?'],
  mult:['XYZ',['abcd','efgh','uvwz'],'122',([i,j,k])=>+(Math.floor((i-1)/2)===Math.floor((k-1)/2)&&(j-1)%2===(k-1)%2&&(i-1)%2===Math.floor((j-1)/2)),
  'M₂ records the four answers of a 2 × 2 matrix product. The layers u, v, w and z label the upper left, upper right, lower left and lower right answers in that order.',
- 'On page 12, v = Z₂₁ labels the upper right answer. Find af and bh in this layer. Why is the entry for ah zero? On a small screen scroll across the matrix to see all columns.'],
+ 'In the matrix-product tensor M₂ (§1.2), v labels the upper right answer. Find af and bh in this layer. Why is the entry for ah zero? On a small screen scroll across the matrix to see all columns.'],
  wires:['ijkl',['01','01','01','01'],'1212',([i,j,k,l])=>+(i===k&&j===l),
- 'Each wire requires the same bit at both ends. The entry is 1 exactly when i = k and j = l.',
- 'Start with 0101. Change the matrix rows from ij to ik. The entry is still 1. Why does the rank fall from four to one?'],
+ 'Two independent binary wires T_{ijkl} = δ_{ik}δ_{jl}. The top wire checks i = k and the bottom wire checks j = l. Click a square to test both wires.',
+ 'Start with 0101. Change the matrix cut from ij | kl to ik | jl and il | jk to reproduce the ranks 4, 1, 4 in the §1.5 table.'],
+ shared4:['ijkl',['01','01','01','01'],'1111',([i,j,k,l])=>+(i===j&&j===k&&k===l),
+ 'Four-party shared bit D₂: all four sites i, j, k, l must carry the same bit.',
+ 'Compare all three cuts ij | kl, ik | jl and il | jk. Every cut has rank 2, matching the second row of the §1.5 table.'],
  and:['xyz',['01','01','01'],'222',([i,j,k])=>+(Math.min(i,j)===k),
- 'The table checks an AND gate. For each pair of inputs x and y, only the layer with the correct answer z contains a 1 at that position.',
+ 'The 3-tensor A_{xyz} checks an AND gate. For each pair of inputs x and y, only the layer with z = x ∧ y contains a 1.',
  'Compare both layers at x = 1 and y = 1. Which proposed output is rejected?'],
  err:['ijkl',['12','12','12','12'],'1122',([i,j,k,l])=>+(i!==k&&j!==l),
- 'Each 1 contributes a copy of abcd. Read i and k as choices from (a,b), and j and l as choices from (c,d).',
- 'Find all four copies. The coefficient is 4 although each occupied square contains only 1.'],
+ 'Each 1 marks one ordered position (i, j, k, l) contributing to the mixed monomial x₁x₂y₁y₂ in §4.3.',
+ 'Find all four copies. With both pairs distinct the polynomial coefficient is 4 times the symmetrized tensor entry.'],
  switch:['ijkls',['01','01','01','01','01'],'12121',([i,j,k,l,s])=>+(s===1?i===k&&j===l:i===l&&j===k),
- 'The fifth index s chooses the wiring. When s = 0, match i with k and j with l. When s = 1, match i with l and j with k. Each group of four tables shows one setting of s.',
+ 'Extra experiment: a fifth index s chooses the wiring. When s = 0, match i with k and j with l. When s = 1, match i with l and j with k.',
  'Compare 01010 and 01011. Only the final bit changes. Why does switching the two wires change the entry?']
 };
 function tuples(dims){
@@ -302,30 +305,31 @@ function tableHTML(m){
  }).join('')+'</tr>').join('')+'</tbody></table>';
 }
 function drawPair(t){
- const tests=[Number(t[0]===t[2]),Number(t[1]===t[3])];
- const alice=t.slice(0,2),ben=t.slice(2);
- let drawing='<text x="48" y="20" class="pairname">Alice · '+alice+'</text><text x="332" y="20" class="pairname">Ben · '+ben+'</text>';
+ const bits=[+t[0]-1,+t[1]-1,+t[2]-1,+t[3]-1];
+ const tests=[Number(bits[0]===bits[2]),Number(bits[1]===bits[3])];
+ const left=''+bits[0]+bits[1], right=''+bits[2]+bits[3];
+ let drawing='<text x="48" y="20" class="pairname">ij · '+left+'</text><text x="332" y="20" class="pairname">kl · '+right+'</text>';
  const descriptions=[];
  tests.forEach((ok,k)=>{
-  const y=54+54*k, status=ok?'match':'miss', name=k===0?'Top':'Bottom';
+  const y=54+54*k, status=ok?'match':'miss', name=k===0?'Wire i=k':'Wire j=l';
   const caption=name+(ok?' matches':' differs');
   descriptions.push(caption);
   drawing+=line([66,y],[314,y],ok?teal:orange,2,ok?'':'6 4')+
-   '<rect x="106" y="'+(y-14)+'" width="168" height="28" fill="white"/>'+
+   '<rect x="102" y="'+(y-14)+'" width="176" height="28" fill="white"/>'+
    '<text x="190" y="'+(y+5)+'" class="'+status+'">'+caption+' → '+ok+'</text>';
   [48,332].forEach((x,end)=>{
    drawing+='<rect x="'+(x-18)+'" y="'+(y-18)+'" width="36" height="36" rx="5" fill="'+(ok?'#d9eeec':'#ffe5cd')+'"/>'+
-    '<text x="'+x+'" y="'+(y+6)+'" class="pairdigit '+status+'">'+t[k+end*2]+'</text>';
+    '<text x="'+x+'" y="'+(y+6)+'" class="pairdigit '+status+'">'+bits[k+end*2]+'</text>';
   });
  });
  get('pairpic').innerHTML=drawing;
- get('pairpic').setAttribute('aria-label','Alice '+alice+', Ben '+ben+'. '+descriptions.join('. ')+'.');
+ get('pairpic').setAttribute('aria-label','Sites ij = '+left+', kl = '+right+'. '+descriptions.join('. ')+'.');
  put('pairresult','Wire checks give '+tests[0]+' × '+tests[1]+' = '+(tests[0]*tests[1]));
 }
 let currentLayout,selectedEntry;
 function pickEntry(t){
  selectedEntry=t;
- if(get('model').value==='parallel')drawPair(t);
+ if(get('model').value==='wires')drawPair(t);
  get('layers').querySelectorAll('button[data-entry]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.entry===t)));
  put('where',currentLayout.describe(t));
 }
@@ -333,15 +337,15 @@ function showLayers(reset){
  const mode=get('model').value;
  const m=layout(mode,reset?0:Number(get('grouping').value));
  currentLayout=m;
- get('pairview').hidden=mode!=='parallel';
+ get('pairview').hidden=mode!=='wires';
  if(reset)get('grouping').innerHTML=m.options.map((o,i)=>'<option value="'+i+'">'+o+'</option>').join('');
- put('rule',mode==='parallel'&&!reset&&Number(get('grouping').value)!==0?'Alice holds i and i′. Ben holds j and j′. The diagram keeps their original pairs while the matrix groups the indices differently.':m.rule);
+ put('rule',mode==='wires'&&!reset&&Number(get('grouping').value)!==0?'The wire diagram keeps the two binary wires (i=k and j=l) while the matrix regroups the four indices across another cut.':m.rule);
  put('layercaption','Layers · rows '+m.names[0]+', columns '+m.names[1]);
- put('matcaption',mode==='parallel'&&m.rows[1]===1?'Matrix · Alice’s rows, Ben’s columns':'Matrix · rows '+m.title(m.rows)+', columns '+m.title(m.cols));
+ put('matcaption','Matrix · rows '+m.title(m.rows)+', columns '+m.title(m.cols));
  m.flat.caption='Rank '+matrixRank(m.flat.cells)+' over the real numbers';
  get('slices').innerHTML=m.layers.map(tableHTML).join('');
  get('flat').innerHTML=tableHTML(m.flat);
- put('challenge',mode==='parallel'&&!reset&&Number(get('grouping').value)!==0?'Return to ii′ | jj′ to use Alice’s pair as the row and Ben’s as the column.':m.challenge);
+ put('challenge',m.challenge);
  pickEntry(reset?m.start:selectedEntry);
 }
 get('model').addEventListener('change',()=>showLayers(true));

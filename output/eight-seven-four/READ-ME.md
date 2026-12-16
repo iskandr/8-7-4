@@ -1,89 +1,49 @@
 # Eight, Seven, Four
 
-## Expanded second edition · December 2026
+[Open the book](eight-seven-four.pdf) · [Try the lab](lab.html) · [Edit the source](eight-seven-four.tex)
 
-Start with the PDF. The title at the top of each page returns to the contents. The first chapter and the computation interlude can be read independently of the recent manuscripts. Pages 103–105 identify the sources. Results relying on the preprints are conditional. The proof guides teach selected steps and do not certify the full proofs.
+The ordinary rule for multiplying two 2 × 2 matrices uses **eight** scalar multiplications. Strassen uses **seven**. Reverse the question. If someone offers to multiply two matrices for you, how many independent products can you coax out of the result?
 
-## A first reading of tensor notation
+For one 2 × 2 multiplication the answer is two. Double the side length *s* times starting at one. The *s*th root of the number of products you can recover tends to **four**. Chapter 1 explains why. Problem 13 finishes the argument for a single copy.
 
-On pages 6–11 follow the same two lists, (2, 3) and (5, 7). Draw the four possible products first. Then draw a second table with a 1 for each product you want to keep and a 0 for each one you leave out. Read the two tables aloud before going on.
+## Where to start
 
-| Pages | Question |
-| --- | --- |
-| 6–7 | Which entry does each subscript select? How can we keep two answers separate? |
-| 8–9 | What does the tensor product symbol tell us to multiply? How many choices are independent? |
-| 10–11 | What can Ben do by changing only his variables? What counts as a restriction? |
-| 12 | How can a single polynomial record every answer in a matrix product? Find the label for the upper right answer. |
-| 13–14 | Which way does the arrow point when we build an algorithm or extract products? |
+You’ll use linear maps, matrix rank, logarithms and basic algorithms. Later chapters use some calculus and probability. The preface links to eleven optional notes, including the quantum conversion model, carry-save adders, and the number theory used later. No physics course is assumed.
 
-## Read a tensor in layers
+| If you’re curious about… | Read | Try |
+| --- | --- | --- |
+| Why seven products suffice | [§§1.1–1.3](eight-seven-four.pdf#page=5), pp. 1–5 | [Multiply](lab.html#multiply) and [Layers](lab.html#layers) |
+| A spellchecker with a tiny vocabulary | [§1.4](eight-seven-four.pdf#page=10), pp. 6–8 | [Extract](lab.html#triangles), then look at the voxels on p. 16 |
+| A square that defeats a rule for triangles | [Chapter 2](eight-seven-four.pdf#page=14), pp. 10–20 | [Measure](lab.html#rulers) and Problems 2–4 |
+| The price of computing a Fourier transform | [§2.7](eight-seven-four.pdf#page=23), pp. 19–20 | Problem 11 |
+| A computation checking its own work | [Chapter 3](eight-seven-four.pdf#page=25), pp. 21–24 | [Verify](lab.html#historytrace) and Problem 5 |
+| How two changes can halve the rank | [Chapter 4](eight-seven-four.pdf#page=29), pp. 25–33 | [Perturb](lab.html#errors) and Problems 6–8 |
 
-Open lab.html and choose **Layers**. Start with **Parallel wires** on page 9. Find row 12 in the matrix. Select column 12, then column 11. The bottom wire changes from a solid line to a dashed line. Now try column 21 and check both wires.
+From Chapter 4, choose [prime counts](eight-seven-four.pdf#page=38) (pp. 34–40), [prime powers in a sum](eight-seven-four.pdf#page=45) (pp. 41–48) or [loops and polynomial relations](eight-seven-four.pdf#page=53) (pp. 49–53). Each chapter works through an example and outlines a research argument. [Chapter 8](eight-seven-four.pdf#page=58) has thirteen problems, worked solutions and a guide to the papers ([§8.4](eight-seven-four.pdf#page=61) links to the formalization notes). [Chapter 9](eight-seven-four.pdf#page=62) (pp. 58–65) explores four applications of the same tools to open problems in cryptography.
 
-Pick any square in a small table or in the matrix. The orange outline follows the same entry in both places. Change the matrix grouping to see which indices select the row. The matrix rank is calculated over the real numbers.
+Page numbers in the text are printed page numbers. Links count the four front pages too. Keep `lab.html` beside `eight-seven-four.pdf`. All six experiments run offline.
 
-1. On pages 7–8, compare Two answers with Add a 5. Only the bottom left square of the second layer changes.
-2. On pages 14–15, read each output of polynomial and matrix multiplication as its own layer. Compare with page 12. Select af and bh in layer v of the matrix product. Both terms contribute to the upper right answer.
-3. On page 20, select 0101 in Two wires. Compare the three ways to make a matrix. Its ranks are 4, 1 and 4.
-4. In Switch the wires, the fifth index chooses one of two wiring rules. Find 01010 and 01011 to see what changes.
-5. On page 23, check the same AND inputs against both proposed answers. On page 59, find all four copies of the monomial abcd.
+## Check the examples
 
-Pages 10, 34 and 40 also use the shaded tables. A tinted square contains a nonzero entry. An orange outline identifies the entry under discussion, which can also be zero.
+Run these commands here with Python 3.9 or later. They use only the standard library.
 
-## Start with eight worked examples
+```sh
+python3 -B chapter_one.py
+python3 -B worked.py
+python3 -B trace.py
+python3 -B examples.py
+python3 -B board_checks.py
+```
 
-With pencil and paper, try each prediction before reading the next calculation. Run worked.py to check your results.
+The first two scripts check Strassen’s identity, Problem 13’s $15^2$ hyperplane pairs over $\mathbb{F}_2$, the spellchecker, Behrend’s sphere, the leading coefficient, the §1.5 cut table, the missing voxel, Batcher’s network, the soft rank calculations, the masked digit, and length-two Witt addition. The last three check Chapter 3’s AND-gate tensor, signed counts, and memory trace (`trace.py`), Chapter 4’s rank halving, XOR sums of squares, an extended Theorem 4.4 rounding test, and Chapter 9’s cryptography checks (`examples.py`), and §4.3’s symmetrized tensor alongside the combinatorial grid/sheet reformulation from `marking-a-board.tex` (`board_checks.py`). These are finite checks. The asymptotic arguments are in the book and the cited papers.
 
-| Page | Prediction |
-| --- | --- |
-| 4 | Which two of Strassen’s products change when the entry 2 becomes 3? |
-| 10 | What remains if Ben accepts all four pairs? |
-| 14 | Can three independent coefficient rows give three independent products? |
-| 17 | What goes wrong with base three? |
-| 20 | How can four nonzero entries give rank one? |
-| 26 | What swaps in the second layer of the sorter? |
-| 31 | What does a third reader add to the price? |
-| 34 | Which two rows become independent after naming the points? |
+## Rebuild the book
 
-## A short route for a seminar on computation
+With TeX Live installed, run three passes to settle the contents and links. The figures are drawn in TikZ inside the source file.
 
-1. Read pages 23–29. In the Verify experiment, predict the first inconsistent record before sorting. Try problems P1 and P2 on page 101.
-2. Read pages 48–58. List the estimates that hold for every controller. Circle the identity that holds for the chosen one. Try problem D1 before turning to page 58.
-3. Read pages 77–78 and 84. Follow one application through pages 85–94. Ask which comparison is used, what a hypothetical counterexample supplies, and which estimate needs a separate arithmetic proof.
-
-## A twelve-meeting course
-
-1. Pages 3–15. Try Multiply in lab.html and problem 1B on page 22.
-2. Pages 16–22. Try Extract and work through the sphere construction.
-3. Pages 23–29. Cook–Levin, exact witness counts, quasilinear verification and Kleene. Try Verify and run trace.py.
-4. Pages 30–43. Try Measure and problem 2A.
-5. Pages 44–51. Try Perturb after predicting the determinant.
-6. Pages 52–58. Reconstruct the two branches on the board. Identify each use of the computation interlude.
-7. Pages 59–65. Work through the sums of squares bound and workshop 3.
-8. Pages 66–74. Compare large divisible errors with small real errors. Try workshop 4.
-9. Pages 75–83. Trace the modular plane into the height estimate. Work through the fixed-endpoint example.
-10. Pages 84–88. Compare Schanuel and odd zeta values. Try 6A.
-11. Pages 89–91. Contrast the direct abc argument with the specialization of Vojta. Try 6B.
-12. Pages 92–96. Track the digits in the RH argument. Try 6C, then return to Strassen.
-
-Pages 97–102 contain problems and worked answers. Solutions to the four chapter workshops begin on page 99.
-
-## Reproduce the small examples
-
-Extract the folder and open lab.html in a modern browser. All six experiments run locally. Keep the PDF beside it for the book link.
-
-With Python 3.9 or newer, from this folder run
-
-    python3 worked.py
-    python3 chapter_one.py
-    python3 trace.py
-    python3 examples.py
-    python3 board_checks.py
-
-The files use only the standard library. The trace example checks the Boolean encoding, signed cancellation, stale read and two-branch toy identity. The scripts do not implement the full asymptotic constructions.
-
-## Rebuild
-
-The editable source uses plain pdfTeX with Computer Modern and AMS fonts. From this folder, with TeX Live installed, run
-
-    pdftex -ini -interaction=nonstopmode -halt-on-error eight-seven-four.tex
+```sh
+for pass in 1 2 3
+do
+  pdflatex -interaction=nonstopmode -halt-on-error eight-seven-four.tex || break
+done
+```

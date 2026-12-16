@@ -1,7 +1,11 @@
-"""Finite checks for Eight, Seven, Four (Chapters 3 and 4). Run with python3 board_checks.py.
+"""Combinatorial companion to §4.3 of Eight, Seven, Four. Run with python3 board_checks.py.
 
-Cells are tuples, boxes are tuples of inclusive intervals, and a sheet is a
-set of cells. These checks are independent of the asymptotic preprint inputs.
+First checks the symmetrized 4-tensor Z_{ijkl} of §4.3 directly for the XOR
+construction (showing why it passes modulo 4 but fails Z == T mod 2, i.e.,
+modulo 8). Then checks the equivalent grid/sheet formulation (cells, boxes,
+sheets, and residue intersection sets from the standalone essay
+marking-a-board.tex in this repository; that chessboard reformulation is not
+printed inside §4.3 of the revised 64-page edition).
 """
 from collections import Counter
 from itertools import combinations, combinations_with_replacement, product
@@ -73,14 +77,33 @@ def check_identity(shape, forms, q):
     assert examine(shape, sheets, q) == (0, 0)
 
 
+def check_symmetrized_xor(n):
+    """§4.3: compute 2 Z_{ijkl} for the XOR bilinear forms and check mod 2."""
+    # b_{ij}^{(s)} = 1 iff (i xor j) == s.
+    # For fixed i,j,k,l: sum_s (b_{ij}^{(s)} b_{kl}^{(s)} + b_{il}^{(s)} b_{kj}^{(s)})
+    # equals 1[i^j == k^l] + 1[i^l == k^j]. Since i^j==k^l <=> i^l==k^j, both agree!
+    mismatches = 0
+    for i, j, k, l in product(range(n), repeat=4):
+        two_z = int((i ^ j) == (k ^ l)) + int((i ^ l) == (k ^ j))
+        assert two_z % 2 == 0
+        z = two_z // 2
+        t = int(i == k and j == l)
+        if (z - t) % 2 != 0:
+            mismatches += 1
+    assert mismatches == n * n * (n - 1)
+    return mismatches
+
+
 def main():
     assert __debug__, "Run without -O to enable the checks."
     for n in (2, 4, 8):
+        mismatches = check_symmetrized_xor(n)
         sheets = xor_sheets(n)
         assert examine((n, n), sheets, 2) == (0, 0)
         a, b = examine((n, n), sheets, 4)
         assert a == 0 and b > 0
-        print(f"{n} by {n} XOR board passes parity and fails {b} rectangles mod 4.")
+        rect_word = "rectangle" if b == 1 else "rectangles"
+        print(f"{n} by {n} XOR: passes mod 4, fails mod 8 ({mismatches} tensor mismatches, {b} {rect_word} mod 4).")
     grid = cells((2, 2))
     patterns = [set(pattern) for size in range(1, 5)
                 for pattern in combinations(grid, size)]
