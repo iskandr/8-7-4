@@ -8,20 +8,21 @@ For one 2 × 2 multiplication the answer is two. Double the side length *s* time
 
 ## Where to start
 
-You’ll use linear maps, matrix rank, logarithms and basic algorithms. Later chapters use some calculus and probability. The preface links to ten optional notes, including the quantum conversion model and the number theory used later. No physics course is assumed.
+You’ll use linear maps, matrix rank, logarithms and basic algorithms. Later chapters use some calculus and probability. A short [Preliminaries](eight-seven-four.pdf#page=6) chapter reviews fields, matrix products, tensors and limiting rates, and the preface links to nine optional background notes (including quantum states and the number theory used later). No physics course is assumed.
 
 | If you’re curious about… | Read | Try |
 | --- | --- | --- |
-| Why seven products suffice | [§§1.1–1.3](eight-seven-four.pdf#page=5), pp. 1–5 | [Multiply](lab.html#multiply) and [Layers](lab.html#layers) |
-| A spellchecker with a tiny vocabulary | [§1.4](eight-seven-four.pdf#page=10), pp. 6–8 | [Extract](lab.html#triangles), then look at the voxels on p. 16 |
-| A square that defeats a rule for triangles | [Chapter 2](eight-seven-four.pdf#page=14), pp. 10–20 | [Measure](lab.html#rulers) and Problems 2–4 |
-| The price of computing a Fourier transform | [§2.7](eight-seven-four.pdf#page=23), pp. 19–20 | Problems 11 and 14 |
-| A computation checking its own work | [Chapter 3](eight-seven-four.pdf#page=25), pp. 21–24 | [Verify](lab.html#historytrace) and Problem 5 |
-| How two changes can halve the rank | [Chapter 4](eight-seven-four.pdf#page=29), pp. 25–33 | [Perturb](lab.html#errors) and Problems 6–8, 15 |
+| Why seven products suffice | [§§1.1–1.3](eight-seven-four.pdf#page=8), pp. 1–6 | [Multiply](lab.html#multiply) and [Layers](lab.html#layers) |
+| Ghost triangles and a tiny spellchecker | [§1.4](eight-seven-four.pdf#page=14), pp. 7–9 | [Extract](lab.html#triangles), then look at the voxels on p. 22 |
+| Strassen’s asymptotic spectrum & the eñe product | [§1.5](eight-seven-four.pdf#page=17), pp. 10–12 | Table in §1.5 and Problem 1 |
+| A square that defeats a rule for triangles | [Chapter 2](eight-seven-four.pdf#page=20), pp. 13–29 | [Measure](lab.html#rulers) and Problems 2–4 |
+| The price of computing a Fourier transform | [§2.8](eight-seven-four.pdf#page=34), pp. 27–29 | Problems 11 and 14 |
+| A computation checking its own work | [Chapter 3](eight-seven-four.pdf#page=37), pp. 30–35 | [Verify](lab.html#historytrace) and Problem 5 |
+| How two changes can halve the rank | [Chapter 4](eight-seven-four.pdf#page=43), pp. 36–48 | [Perturb](lab.html#errors) and Problems 6–8, 15 |
 
-From Chapter 4, choose [prime counts](eight-seven-four.pdf#page=38) (pp. 34–40), [prime powers in a sum](eight-seven-four.pdf#page=45) (pp. 41–48) or [loops and polynomial relations](eight-seven-four.pdf#page=53) (pp. 49–53). Each chapter works through an example and outlines a research argument. [Chapter 8](eight-seven-four.pdf#page=58) has fifteen problems, worked solutions and a guide to the papers ([§8.4](eight-seven-four.pdf#page=62) includes short cryptographic notes and links to the formalization notes).
+From Chapter 4 (including [Bose’s law, logarithmic circles and prime derivatives](eight-seven-four.pdf#page=53) in §4.7, pp. 46–48), choose [prime counts](eight-seven-four.pdf#page=56) (pp. 49–55), [prime powers in a sum](eight-seven-four.pdf#page=63) (pp. 56–63) or [loops and polynomial relations](eight-seven-four.pdf#page=71) (pp. 64–69). Each of Chapters 5–7 introduces the famous conjectures from scratch, marks what was established before 2026, and sketches an introductory impression of the 2026 preprints. [Chapter 8](eight-seven-four.pdf#page=77) has fifteen problems, worked solutions and a guide to the papers ([§8.4](eight-seven-four.pdf#page=81) includes short cryptographic notes and links to the formalization notes).
 
-Page numbers in the text are printed page numbers. Links count the four front pages too. Keep `lab.html` beside `eight-seven-four.pdf`. All six experiments run offline.
+Page numbers in the text are printed page numbers. Links count the seven front pages too. Keep `lab.html` beside `eight-seven-four.pdf`. All six experiments run offline.
 
 ## Check the examples
 

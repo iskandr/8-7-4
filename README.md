@@ -37,7 +37,7 @@ The answer for a single 2 × 2 multiplication is two. A different operation, tak
 
 | Starting point | What to look for in the book |
 | --- | --- |
-| Strassen’s algorithm and spectral duality, Wigderson and Zuiddam’s exposition | The maximum of a spectral point’s value over the spectrum gives asymptotic rank. The minimum gives asymptotic subrank. |
+| Strassen’s algorithm, spectral duality, the eñe product, and Wigderson–Zuiddam | The maximum of a spectral point’s value over the spectrum gives asymptotic rank; the minimum gives asymptotic subrank. Comparing two-site matrices with endomorphisms connects Kronecker products to the eñe product and the big Witt ring. |
 | Christandl, Vrana and Zuiddam on quantum functionals, Vrana and Christandl on distillation | Single-site entropies price the wires of a triangle. Check the same rule on a square before extending it to four sites. Two GHZ bits per triangle of Bell pairs is an asymptotic rate. |
 | Bryant and Tupper on mean width, Loomis and Whitney on projections | In the plane, a normalized average of projection lengths gives half the perimeter of the hull. In three dimensions, an extra index turns the number of visible pixels into a matrix rank. |
 | Williams on algorithms and lower bounds | A faster way to verify a computation can create a contradiction when a program checks its own description. An unconstrained bit can spoil the count. |
@@ -52,24 +52,24 @@ The [preprints](https://github.com/openai/math/tree/main/preprints) use differen
 
 | Papers | Where to look |
 | --- | --- |
-| Families 107 and 379 | §§2.4–2.7 and Chapter 3 cover geometric prices, circuit lower bounds, sunflowers, Fourier transforms, tape multiplication and the matrix multiplication exponent. The Fourier rectangle calculation needs a separate gate-count argument. The tape lower bound assumes variable-count Weak ETH. |
+| Families 107 and 379 | §§2.4–2.8 and Chapter 3 cover geometric prices, circuit lower bounds, sunflowers, Fourier transforms, tape multiplication and the matrix multiplication exponent. The Fourier rectangle calculation needs a separate gate-count argument. The tape lower bound assumes variable-count Weak ETH. |
 | Family 382 | §§4.6 and 7.1–7.4 cover the comparison across places, period orbits, Schanuel’s inequality and odd zeta values. |
 | Family 383 | §§6.1–6.4 move from polynomial sums to integer sums and the marked projective line. |
 | Family 384 | Chapter 5 treats the extended Riemann hypothesis for Dedekind zeta functions. It follows the prime-count argument over the rationals. |
-| Family 385 | §§4.5–4.6 and 6.5 describe simultaneous adelic comparison, spectral heights, the Beal and Fermat arguments and gaps in progressions of powerful numbers. |
+| Family 385 | §§4.5–4.7 and 6.5 describe simultaneous adelic comparison, Bose’s statistical law on prime powers, logarithmic circles, spectral heights, the Beal and Fermat arguments and gaps in progressions of powerful numbers. |
 
 The Lean project describes the scope of its formal proofs for [Dedekind zeta functions](https://github.com/openai/math/blob/main/lean/docs/384.md), [abc, Vojta and Lang](https://github.com/openai/math/blob/main/lean/docs/383.md) and [Beal and Fermat](https://github.com/openai/math/blob/main/lean/docs/385.md). In particular, a formal proof may take a different route from the corresponding paper. The book itself has no formal verification.
 
 ## 4. Reading and revision
 
-The [reader’s guide](output/eight-seven-four/READ-ME.md) gives entry points by question, with page links and matching experiments. Linear algebra and basic algorithms are the starting point. The preface links to ten background notes and five short detours into work by the reading group.
+The [reader’s guide](output/eight-seven-four/READ-ME.md) gives entry points by question, with page links and matching experiments. Linear algebra and basic algorithms are the starting point; a short Preliminaries chapter reviews fields, products, tensors and limiting rates, and the preface links to nine optional background notes and reading-group connections woven through the text.
 
 The [reader’s report](BOOK-REVIEW.md) records issues in the previous 97-page version. Its page and line numbers refer to that draft. The revision proceeded in four sweeps.
 
-1. **Mathematics.** Separate one-copy restriction, degeneration and limiting rates. Restore the hypotheses on places, prime powers and heights. Identify where the proof depends on a paper.
-2. **Organization.** Start each argument with a question small enough to try by hand. Give the core examples room, then separate applications and optional background.
-3. **Prose and figures.** Replace repeated summaries with calculations and diagrams. Follow the same word from a spellchecker to a set of three silhouettes.
-4. **Verification.** Check the typeset pages and links, run the finite examples and exercise all six lab activities. The book now has 65 PDF pages including front matter, eight chapters, 14 numbered figures, 15 problems with solutions, and 57 linked references.
+1. **Mathematics.** Separate one-copy restriction, degeneration and limiting rates. Restore the hypotheses on places, prime powers and heights. Add Strassen’s 1988 asymptotic spectrum, the eñe product, and §4.7 on Bose’s law, logarithmic circles and prime derivatives; identify where proofs depend on 2026 preprints versus pre-2026 results.
+2. **Organization.** Add a historical overview, a Preliminaries chapter, and chapter-level roadmaps and recaps. Soften Chapters 5–7 into introductory impressions explaining each famous conjecture from scratch.
+3. **Prose and figures.** Rewrite the exposition in connected, unhurried *Princeton Companion*-style prose with playful domain lenses and worked digressions, and redesign all 16 numbered TikZ figures as single clean diagrams with zero multi-panel sub-figures.
+4. **Verification.** Check the typeset pages and links, run all five Python scripts and exercise all six lab activities. The book now has 85 PDF pages including front matter and Preliminaries, eight chapters, 16 single-diagram numbered figures, 15 problems with solutions, and 59 linked references.
 
 ## 5. Files and build
 
