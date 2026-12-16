@@ -3,10 +3,10 @@
 Checks:
   1. §4.1 & Problem 6: two-error rank halving and equation (4.1).
   2. §4.3: XOR sum-of-squares expansion modulo 4 and the S_x^2 S_y^2 identity.
-  3. Extended numerical test of Theorem 4.4 (§4.2) and Chapter 9 checks:
-     perturbing one square x_0 y_0 -> x_0 y_0 + t x_1 y_1, plus the Chapter 9
-     carry-save adder bound, binary subfield character table, Theorem 9.3
-     two-error norm-product constants, and twin-smooth prime examples.
+  3. Extended numerical test of Theorem 4.4 (§4.2) and Chapter 8 checks:
+     perturbing one square x_0 y_0 -> x_0 y_0 + t x_1 y_1, plus Problem 14's
+     binary subfield character table (F_8^*), Problem 15's two-error square
+     constants, and §8.4's twin-smooth prime examples.
 """
 from collections import Counter
 from fractions import Fraction
@@ -114,22 +114,9 @@ def check_rounding(n, t):
     return wrong, sqrt(raw_sq), sqrt(small_sq), theta
 
 
-def check_crypto_chapter():
-    """Chapter 9: verify CSA full-adder count, F_8^* RS table, Theorem 9.3, and twin-smooth primes."""
-    # §9.1: carry-save reduction uses strictly fewer than n full adders (1 FA for n=4).
-    for n in (4, 15, 64, 256):
-        buckets = {0: n}
-        fas = 0
-        while any(c >= 3 for c in buckets.values()):
-            for k in sorted(list(buckets)):
-                while buckets[k] >= 3:
-                    buckets[k] -= 2
-                    buckets[k + 1] = buckets.get(k + 1, 0) + 1
-                    fas += 1
-        assert fas < n and sum(buckets.values()) <= 2 * (n.bit_length() + 1)
-        if n == 4:
-            assert fas == 1 and buckets == {0: 2, 1: 1}
-    # §9.2: F_8^* = F_2[x]/(x^3+x+1)^* has odd order 7 (invertible in char 2).
+def check_problems_14_15():
+    """Problems 14-15 & §8.4: verify F_8^* character table, two-error square constants, and twin-smooth primes."""
+    # Problem 14: F_8^* = F_2[x]/(x^3+x+1)^* has odd order 7 (invertible in char 2).
     def mul8(a, b):
         r = 0
         for _ in range(3):
@@ -146,7 +133,7 @@ def check_crypto_chapter():
     for _ in range(6):
         pows.append(mul8(pows[-1], 2))
     assert len(set(pows)) == 7 and mul8(pows[-1], 2) == 1
-    # §9.3: K_L = K_G = 0 on side-2 square; check C_theta at q=1 (mod 8) and q=30 (mod 2^32).
+    # Problem 15: K_L = K_G = 0 on side-2 square; check (q, theta, C_theta) at q=1 and q=30.
     eps = 0.05
     alpha = log2(1 + 3 * eps)
     vals = []
@@ -155,7 +142,7 @@ def check_crypto_chapter():
         c_theta = 2 + 2 * log2(3) / theta
         assert theta > 0
         vals.append((q, round(theta, 4), round(c_theta, 2)))
-    # §9.4: twin-smooth prime examples p=7 (3-smooth) and p=31 (5-smooth).
+    # §8.4: twin-smooth prime examples p=7 (3-smooth) and p=31 (5-smooth).
     for p, bound in ((7, 3), (31, 5)):
         m = p * p - 1
         for q in (2, 3, 5):
@@ -181,8 +168,8 @@ def main():
     for t in (1, 2, 3, 4, 8, 101, 1000001):
         wrong, raw, small, theta = check_rounding(32, t)
         print(f"{t:8} {wrong:13} {raw:13.5g} {small:16.6f} {theta:15.6f}")
-    c9 = check_crypto_chapter()
-    print("\nCh. 9  CSA popcount, F_8^* RS table, and Theorem 9.3 (q, theta, C_theta):", c9)
+    c8 = check_problems_14_15()
+    print("\nCh. 8  F_8^* table (Prob. 14), two-error square (Prob. 15) (q, theta, C_theta):", c8)
 
 
 if __name__ == "__main__":

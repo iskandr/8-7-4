@@ -62,14 +62,14 @@ The Lean project describes the scope of its formal proofs for [Dedekind zeta fun
 
 ## 4. Reading and revision
 
-The [reader’s guide](output/eight-seven-four/READ-ME.md) gives entry points by question, with page links and matching experiments. Linear algebra and basic algorithms are the starting point. The preface links to eleven background notes and five short detours into work by the reading group.
+The [reader’s guide](output/eight-seven-four/READ-ME.md) gives entry points by question, with page links and matching experiments. Linear algebra and basic algorithms are the starting point. The preface links to ten background notes and five short detours into work by the reading group.
 
 The [reader’s report](BOOK-REVIEW.md) records issues in the previous 97-page version. Its page and line numbers refer to that draft. The revision proceeded in four sweeps.
 
 1. **Mathematics.** Separate one-copy restriction, degeneration and limiting rates. Restore the hypotheses on places, prime powers and heights. Identify where the proof depends on a paper.
 2. **Organization.** Start each argument with a question small enough to try by hand. Give the core examples room, then separate applications and optional background.
 3. **Prose and figures.** Replace repeated summaries with calculations and diagrams. Follow the same word from a spellchecker to a set of three silhouettes.
-4. **Verification.** Check the typeset pages and links, run the finite examples and exercise all six lab activities. The book now has 73 PDF pages including front matter, nine chapters (including a closing chapter on applications to cryptography), 15 numbered figures, 13 problems with solutions, and 68 linked references.
+4. **Verification.** Check the typeset pages and links, run the finite examples and exercise all six lab activities. The book now has 65 PDF pages including front matter, eight chapters, 14 numbered figures, 15 problems with solutions, and 57 linked references.
 
 ## 5. Files and build
 

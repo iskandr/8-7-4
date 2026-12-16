@@ -267,9 +267,8 @@ You will use matrix rank, linear maps, logarithms and the cost of a loop. Later 
 \hyperref[bg:curves]{finite fields and curves},
 \hyperref[bg:powers]{prime powers},
 \hyperref[bg:line]{projective coordinates},
-\hyperref[bg:dual]{first-order arithmetic},
-\hyperref[bg:group]{Galois symmetry} and
-\hyperref[bg:csa]{carry-save adders}.
+\hyperref[bg:dual]{first-order arithmetic} and
+\hyperref[bg:group]{Galois symmetry}.
 Later proofs use deeper results from algebraic geometry and analysis. We state the inputs and point to the proofs.
 
 \section*{How to read the book}
@@ -279,7 +278,7 @@ Later proofs use deeper results from algebraic geometry and analysis. We state t
 
 \textbf{For arithmetic,} start with the matrices in Chapter~4. Chapters~5--7 take separate paths through prime counts, integer sums and polynomial relations among integrals.
 
-Chapter~8 collects problems, solutions and sources; Chapter~9 sketches four applications to cryptography. Six experiments in \texttt{lab.html} and five Python scripts check the small examples.
+Chapter~8 collects problems, solutions and sources. Six experiments in \texttt{lab.html} and five Python scripts check the small examples.
 
 \medskip
 \noindent\textbf{For the reading group.} I wrote this book with the following readers in mind. Their work suggests a few more questions.
@@ -2200,7 +2199,7 @@ Eight and seven are multiplication counts for two algorithms. Four is the answer
 A useful habit in all these arguments is to ask what a local map can see. At the corners of a triangle each site knows two labels. At a memory cell it knows the previous write once the records are in order. In a digit calculation a site may know only a residue. To prove a lower bound, find something those local changes preserve. To build a construction, show how to deliver the missing label and count what it costs.
 
 \section{Problems}
-Problems~1--8 and~11 cover Chapters~1--4; Problems~9, 12 and~10 accompany Chapters~5, 6 and~7, respectively. Problem~13 completes the single-copy argument of Chapter~1. The solutions follow in the same order.
+Problems~1--8, 11, 14 and~15 cover Chapters~1--4; Problems~9, 12 and~10 accompany Chapters~5, 6 and~7, respectively. Problem~13 completes the single-copy argument of Chapter~1. The solutions follow in the same order.
 
 \begin{enumerate}[label=\textbf{\arabic*.},ref=\arabic*,leftmargin=*,itemsep=5pt]
 \item \textbf{Complex multiplication.} For $T=u(ac-bd)+v(ad+bc)$, find three real products that give both outputs. Use slice ranks to exclude two. What changes over $\C$?
@@ -2228,6 +2227,10 @@ Problems~1--8 and~11 cover Chapters~1--4; Problems~9, 12 and~10 accompany Chapte
 \item \textbf{A Witt carry.} At $p=3$ compute $(2,0)+(2,0)$ in length-two Witt coordinates. Check by lifting the inputs to residues modulo nine.
 
 \item\label{prob:three} \textbf{Can one copy give three products?} Prove that $\tr(XYZ)$ for two-by-two matrices cannot restrict to $D_3$. In a putative substitution restrict $Y,Z$ to hyperplanes. Consider the three slices obtained from the input basis vectors for $X$. Which rank-one matrices can give rank-one slices on these hyperplanes?
+
+\item \textbf{Polynomials on a binary field.} Theorem~1.1 of~\cite{FFT} asks for the group order $N$ to be invertible in the base field $K$, which excludes powers of~$2$ in characteristic~$2$. Let $K = \F_{2^k}$ and $V = \F_{2^r} \subseteq K$ ($r \mid k$, $r \ge 2$). Show that any linear circuit over $K$ evaluating $P(X) = \sum_{j=0}^{2^r-1} c_j X^j$ on all $M = 2^r$ points of $V$ still requires $\Omega(M\sqrt{\log M})$ linear gates. Try $\F_8 = \F_2[x]/(x^3+x+1)$ first, dropping $c_7$ and $P(0)$.
+
+\item \textbf{Two errors on the square.} Proposition~\ref{prop:rank-halving} shows that modular wraparound plus small real noise can halve matrix rank. Show that this loophole vanishes for the sum-of-squares target $T_{ijkl} = \delta_{ik}\delta_{jl}$ of Section~4.3: if $T = Z + G + L$ with $Z = \frac{1}{2}(U+V)$ from $r$ integer bilinear forms ($b = 1$), $G \in 2^q\Z^{n^4}$ ($q \ge 1$), and $\|L\|_F \le \eps n$, then whenever $\theta = 1 - \log_2(1 + 3\eps) - 1/(1+q) > 0$, we still get $r \ge n^{\sqrt{2}-o(1)}$. Bound $H(A)$ from the center of the square to find $K_L$ and $K_G$ in Theorem~\ref{thm:two-error}.
 \end{enumerate}
 
 \section{Solutions}
@@ -2281,6 +2284,10 @@ If both images $v^\top V$ and $Wu$ have dimension two, the pairing has rank two.
 If $v^\top V$ is a line, there is a nonzero $a$ with $v^\top Ya=0$ on $V$. The defining equation of $V$ is unique up to scale. Its coefficient matrix $va^\top$ therefore fixes the direction of $v$. All such slices have proportional left factors. If $Wu$ is a line the same argument fixes the direction of $u$, giving proportional right factors.
 
 Among three slices at least two fall in the same case, contradicting independence. Together with the diagonal restriction in Chapter~1 this gives $Q(M_2)=2$ over every field.
+
+\item Set $c_{M-1} = 0$ and ignore the output $P(0) = c_0$; neither restriction increases linear circuit size. Pick a generator $g$ of the cyclic multiplicative group $G = \F_{2^r}^\times$, which has \emph{odd} order $N' = M - 1 = 2^r - 1$ (for $\F_8$, $g = x$ has order~$7$). On the remaining inputs $c_0,\dots,c_{N'-1}$ and outputs $P(g^i)$, the map is $P(g^i) = \sum_{j=0}^{N'-1} g^{ij} c_j$, the exact character table of $G$ over $K$. Because $N'$ is odd, it is invertible in characteristic~$2$ and $g \in K^\times$ is a primitive $N'$-th root of unity, so~\cite[Theorem~1.1]{FFT} gives at least $c\,(M-1)\sqrt{\log_2(M-1)} = \Omega(M\sqrt{\log M})$ gates.
+
+\item Place $i,j,k,l$ at the corners $(\pm 1, \pm 1)$ of the side-$2$ square ($W(S) = 4$, $w(T) = 4\sqrt{2}\,L$ with $L = \log_2 n$). Any $n\times n\times n\times n$ tensor $A$ is built from the center $(0,0)$ by four $n$-valued wires of length $\sqrt{2}$ and a free local functional at the center, so $H(A) \le 4\sqrt{2}\,L = w(T)$ and hence $K_L = K_G = 0$ in Theorem~\ref{thm:two-error}. Using $h(\theta,\alpha,\beta) \le \log_2 3$ gives $\Pcal_2(Z) \ge 4\sqrt{2}\,L - (4\log_2 3)/\theta$. Comparing with the hub upper bound $4\sqrt{2}\,L - 2\sqrt{2}\,tL + 2t^2 L + 2t\log_2 r + 4$ of Section~4.3 and setting $t = \sqrt{C_\theta / L}$ with $C_\theta = 2 + (2\log_2 3)/\theta$ yields $\log_2 r \ge \sqrt{2}\,L - 2\sqrt{C_\theta L}$, preserving the exponent $\sqrt{2}$ (for example, at $\eps = 0.05$ and $q = 1$, $\theta \approx 0.298 > 0$).
 \end{enumerate}
 
 \section{Guide to the sources}
@@ -2293,229 +2300,15 @@ Read the quantum functionals of~\cite{CVZ17} beside the shared-label rates of~\c
 \aside{Arithmetic.}
 Begin with the matrix argument in~\cite{SimAdelic} and the lattice results in~\cite{GR11,BC13}. For sums of squares see~\cite{Sra26}. Then compare the two-error theorem of~\cite{ATG} with the height estimate of~\cite[Section A]{Adelic}. For earlier work on jets and on differential versions of Schanuel see~\cite{Dem11,Ax71}. For the primes see~\cite{ERH}, for repeated factors~\cite{ABC,Vojta,SpecHeight,Beal,EMW} and for periods~\cite{Monodromy,Schanuel,OddZeta}.
 
+\aside{Echoes in cryptography.}
+Conditional on the 2026 preprints, several of the bounds above touch familiar cryptographic questions directly. Multiplying secret-shared matrices over $\F_q$ charges only multiplications while linear combinations are free---the exact bilinear model of Chapter~1---so~\cite[Theorem~1.1 and Corollary~1.2]{MM94} pin the cost at $\ge \lceil n^{9/4}\rceil$ multiplications and exponent $9/4$. Section~2.7's $\Omega(N\sqrt{\log N})$ Fourier lower bound (together with Problem~14 over binary fields $\F_{2^r}$) rules out linear-size Reed--Solomon encoding circuits for succinct proofs. Corollary~1.2 of~\cite{ERH} removes GRH from Miller's deterministic primality test~\cite{Mil76}, and applying~\eqref{eq:abc}~\cite{ABC} to $1 + m = m + 1$ with $m = (p-1)/2$ shows that primes whose neighbors $p-1$ and $p+1$ factor into primes at most $B$ (such as $7$ or $31$, used in isogeny protocols) must satisfy $B \ge (1-o(1))\ln p$.
+
 \aside{What has been formalized.}
 The new results discussed here come from 2026 preprints. The scope notes in the accompanying Lean repository specify which statements have formal proofs and which inputs they use. See the notes for
 \href{https://github.com/openai/math/blob/main/lean/docs/384.md}{Dedekind zeta functions},
 \href{https://github.com/openai/math/blob/main/lean/docs/383.md}{$abc$, Vojta and Lang}, and
 \href{https://github.com/openai/math/blob/main/lean/docs/385.md}{Beal and Fermat}.
 The last describes a proof different from the paper's argument and excludes the main results of the other three papers in that group. A formalization of one theorem does not certify every surrounding argument or this exposition.
-
-% Chapter 9
-\chapter{Applications to cryptography}
-\label{ch:crypto}
-A good padlock snaps shut in one motion and refuses to open without the key. Modern cryptography builds digital padlocks out of arithmetic and circuits: one-way functions, error-correcting codes, prime numbers, elliptic curves and lattices. Over the past fifty years, cryptographers and mathematicians mapped out which padlocks look hard, which encoding algorithms seem optimal, and which security theorems still wait on unproven conjectures such as ETH, GRH or $abc$.
-
-None of the 2026 preprints discuss cryptography. Yet four tools from Chapters~1--6---the crossing decomposition behind subexponential \texttt{\#3-SAT}~\cite{Anth26}, the $\sqrt{\log N}$ Fourier circuit bound~\cite{FFT}, the two-error modular tensor theorem~\cite{ATG}, and the arithmetic estimates~\cite{ERH,ABC,MM94}---each touch concrete open questions on that map. In each section below we begin with a small example you can check by hand, pause to record what cryptographers and mathematicians had already established before 2026, and then isolate the exact extra step supplied by the 2026 paper. Every new consequence remains conditional on the cited preprint, and we check explicitly why deployed systems such as Bitcoin stay intact.
-
-\section{The \texorpdfstring{$\sqrt{\log n}$}{sqrt(log n)} threshold for linear-gate cryptography}
-Take four secret bits $(x_1, x_2, x_3, x_4)$ and produce five output bits, each computed from a small local recipe such as $x_a \oplus x_b \oplus x_c \oplus x_d x_e$. There are $2^4 = 16$ possible seeds and $2^5 = 32$ five-bit strings, so at least half of all five-bit strings have no seed at all. A uniform string looks random; an output of the generator always has a preimage.
-
-In 2000 Goldreich~\cite{Gol00} proposed scaling this idea to $n$ bits: choose a fixed five-input Boolean predicate $P$ and let each output bit apply $P$ to five secret bits picked by an expander graph. Applebaum, Ishai and Kushilevitz~\cite{AIK08} later showed how to build linear-stretch pseudorandom generators inside constant-depth $NC^0$ circuits, where every output bit depends on only $O(1)$ input bits.
-
-\aside{What was already known before 2026.}
-Three classical building blocks were already in place decades ago. First, Tseitin's transformation (1968) compiles any $s$-gate Boolean circuit into a $3$-CNF formula with at most $n + s$ variables and $4s$ clauses. Second, Wallace and Dadda's carry-save adder trees (1964) count how many bits of an $n$-bit string equal~$1$ using strictly fewer than $n$ full adders---linear circuit size. Third, Alekhnovich~\cite{Ale03} proposed decoding random sparse binary linear codes (each parity check summing just $3$ secret error bits) as an average-case hard problem for public-key encryption, an assumption that now underpins fast ``dual-LPN'' preprocessing in secure computation.
-
-What stood in the way of attacking all of these at once was the \textbf{Exponential Time Hypothesis (ETH)} of Impagliazzo and Paturi (2001): the conjecture that $3$-SAT on $n$ variables requires $2^{\Omega(n)}$ time. Forty years of algorithmic improvements lowered the base of the exponent only by constants, down to $1.328^n$ deterministically and $1.308^n$ randomized. Under ETH, a $5$-local generator or $3$-sparse code could plausibly enjoy full $2^{\Omega(n)}$ exponential security.
-
-\aside{What changes with the crossing decomposition.}
-Theorem~1 of~\cite{Anth26} breaks the $2^{\Omega(n)}$ barrier with a deterministic algorithm that counts the satisfying assignments of any $k$-CNF with $m$ clauses on $n$ variables in time
-\begin{equation}\label{eq:anth-runtime}
-  2^{O\bigl(\min\{\, k^2 n \log\log n / \sqrt{\log n},\;\; k m / \sqrt{\log m} \,\}\bigr)}.
-\end{equation}
-The clause-count term $k m / \sqrt{\log m}$ draws a sharp line through symmetric and code-based cryptography: any task whose verification circuit uses $m = o(n\sqrt{\log n})$ Boolean gates falls into deterministic $2^{o(n)}$ time.
-
-\begin{background}{csa}{Checking a Hamming weight in linear size}
-How do you test $\sum_{i=1}^n e_i \le w$ with $O(n)$ gates rather than a $O(n\log n)$ sorting network? Group the $n$ input bits into triples. A \emph{full adder} takes three bits of equal weight $2^t$ and outputs their sum as one bit of weight $2^t$ and one carry bit of weight $2^{t+1}$. Each full adder turns three bits into two, reducing the total number of bits by~$1$.
-
-For example, with $n = 4$ bits $(1,1,1,1)$ of weight~$1$, one full adder replaces the first three bits by $(1\text{ at weight }1,\; 1\text{ at weight }2)$, leaving $(1,1)$ at weight~$1$ and $(1)$ at weight~$2$---at most two bits per column. Repeating until every column holds at most two bits uses strictly fewer than $n$ full adders in total. Adding the two resulting $\lceil\log_2(n+1)\rceil$-bit integers and comparing with $w$ costs only $O(\log n)$ extra gates.
-\end{background}
-
-\begin{proposition}[Subexponential cryptanalysis of linear-gate primitives]\label{prop:linear-crypto}
-Conditional on~\cite[Theorem~1]{Anth26}, the following hold deterministically.
-\begin{enumerate}
-  \item \emph{Local PRGs.} Let $G\colon \{0,1\}^n \to \{0,1\}^M$ ($M \ge n+1$) be any pseudorandom generator in which each output bit depends on at most $d$ input bits (such as Goldreich's generator~\cite{Gol00} or any $NC^0$ PRG~\cite{AIK08}). Then $G(U_n)$ is distinguished from $U_M$ with advantage at least $1/2$ in time $2^{O_d(n/\sqrt{\log n})} = 2^{o(n)}$.
-  \item \emph{Linear-size one-way functions.} Any function $f\colon \{0,1\}^n \to \{0,1\}^m$ computable by a Boolean circuit of size $s = O(n)$ can be inverted on every output $y$ in time $2^{O(n/\sqrt{\log n})} = 2^{o(n)}$.
-  \item \emph{Sparse syndrome decoding.} Let $H \in \F_2^{r\times n}$ ($r \le n$) have at most $d$ ones in every row (as in Alekhnovich's cryptosystem~\cite{Ale03} and sparse dual-LPN). Given $s \in \F_2^r$ and $w \le n$, finding $e \in \{0,1\}^n$ with $He = s$ and $\mathrm{wt}(e) \le w$ takes time $2^{O(d n / \sqrt{\log n})}$, which is $2^{o(n)}$ whenever $d = o(\sqrt{\log n})$.
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-For~(1), inspect only the first $n+1$ output bits $y' = (y_1,\dots,y_{n+1})$. Because $|\{G_{n+1}(x) : x \in \{0,1\}^n\}| \le 2^n$, a uniform string $y'$ lies in the image of $G_{n+1}$ with probability at most $1/2$, whereas an output of $G$ always lies in the image. Each constraint $G_j(x) = y_j$ depends on at most $d$ input bits and is expressed by at most $2^d$ clauses of width~$d$, giving $m \le 2^d(n+1)$ clauses in total. Testing satisfiability via~\eqref{eq:anth-runtime} achieves advantage at least $1/2$ in time $2^{O_d(n/\sqrt{\log n})}$.
-
-For~(2), Tseitin's transformation encodes $f(x) = y$ as a $3$-CNF with at most $n + s = O(n)$ variables and at most $4s = O(n)$ clauses. Fixing $x_1,\dots,x_n$ one bit at a time via at most $n$ calls to~\eqref{eq:anth-runtime} recovers a preimage in time $n \cdot 2^{O(n/\sqrt{\log n})} = 2^{O(n/\sqrt{\log n})}$.
-
-For~(3), splitting each row parity of weight at most $d$ into binary XOR gates takes at most $d - 1$ gates and $4(d - 1)$ clauses of width~$3$, hence $O(dn)$ clauses across all $r \le n$ rows. By the carry-save construction above, checking $\sum_{i=1}^n e_i \le w$ adds $O(n)$ gates and $O(n)$ clauses of width~$3$. Bit-by-bit self-reduction using~\eqref{eq:anth-runtime} finishes in time $2^{O(dn/\sqrt{\log n})}$.
-\end{proof}
-
-Because~\cite{Anth26} counts solutions (\texttt{\#3-SAT}), the same encoding also computes exact Walsh--Hadamard biases and differential counts of any $O(n)$-gate cipher in time $2^{O(n/\sqrt{\log n})}$. Notice, however, what survives even inside $NC^0$: constructions that need only polynomial or $2^{n^\eps}$ hardness from local PRGs (such as indistinguishability obfuscation) are untouched by $2^{O(n/\sqrt{\log n})}$. It is conjectured $2^{\Omega(n)}$ exponential security that falls.
-
-\begin{figure}[!htb]\centering
-\begin{tikzpicture}[font=\small,>=Stealth]
-  % Shaded zones
-  \fill[rust!8] (0,0) rectangle (5.2,1.65);
-  \fill[tealink!8] (5.2,0) rectangle (13.3,1.65);
-  % Axis
-  \draw[ink,line width=1pt,->] (0,0)--(13.5,0);
-  \node[below left=2pt,font=\footnotesize,color=slate] at (13.5,0) {Boolean gates $m(n)$};
-  \draw[ink,dashed,line width=1.1pt] (5.2,-0.25)--(5.2,2.10);
-  \node[above,font=\bfseries\small,color=ink] at (5.2,2.10) {Threshold $m \asymp n\sqrt{\log n}$};
-  % Zone labels
-  \node[rust,font=\bfseries\footnotesize] at (2.6,1.38) {$2^{o(n)}$ deterministic break (\cite{Anth26})};
-  \node[tealink,font=\bfseries\footnotesize] at (9.25,1.38) {Survives $2^{o(n)}$ clause bound};
-  % Markers
-  \foreach \x/\lbl/\sub/\col in {
-    1.30/{Goldreich PRG}/{$O(n)$}/rust,
-    3.75/{Sparse LPN}/{$O(dn)$}/rust,
-    6.60/{NTT \& RS}/{$n\sqrt{\log n}$}/tealink,
-    9.25/{HQC, BIKE}/{$O(n\log n)$}/tealink,
-    11.90/{McEliece, ECC}/{$\Omega(n^2/\log n)$}/tealink%
-  }{
-    \fill[\col] (\x,0) circle (2.3pt);
-    \node[align=center,font=\footnotesize,color=ink] at (\x,0.62) {\textbf{\lbl}\\[-1pt]\scriptsize\sub};
-  }
-\end{tikzpicture}
-\caption{The crossing-decomposition savings factor $1/\sqrt{\log m}$ in~\cite{Anth26} meets the Fourier circuit lower bound $\Omega(n\sqrt{\log n})$ of~\cite{FFT} at the exact same logarithmic exponent.}
-\label{fig:crypto-threshold}
-\end{figure}
-
-Figure~\ref{fig:crypto-threshold} records a striking boundary. The saving $1/\sqrt{\log m}$ in~\cite{Anth26} and the Fourier circuit barrier $\Omega(n\sqrt{\log n})$ in~\cite{FFT} both spring from the crossing decomposition and meet at the exact same exponent. Post-quantum quasi-cyclic codes (HQC, BIKE) verify polynomial products modulo $x^n - 1$ in $O(n\log n)$ gates, while dense McEliece parity checks require $\Theta(n^2/\log n)$ gates; both sit safely to the right of the threshold.
-
-\aside{Why Bitcoin survives.}
-Bitcoin relies on double SHA-256 for mining and elliptic-curve signatures on \texttt{secp256k1} ($y^2 = x^3 + 7$ over $\F_p$, $p = 2^{256} - 2^{32} - 977$). Neither falls. One double SHA-256 evaluation on an 80-byte block header uses roughly $7\times 10^4$ Boolean gates ($m \approx 2.8\times 10^5$ clauses), giving $m/\sqrt{\log_2 m} \approx 6.6\times 10^4 \gg 256$; scaling rounds linearly with the security parameter puts ARX hashing at $\Theta(n^2)$ gates. Scalar multiplication $kG$ on a $256$-bit curve takes $\Omega(n^2)$ bit operations, also far past the threshold, and faster multiplication~\cite{IntMult} improves Pollard's rho only by sub-logarithmic factors rather than lowering the $2^{128}$ exponent. As we see in Section~9.4,~\cite{ERH} even reinforces confidence in ordinary-curve discrete logarithms through random self-reducibility.
-
-\section{Reed--Solomon provers and binary tower fields}
-To convince a verifier that a long computation is valid without re-running it, modern succinct proofs (SNARKs and STARKs) encode the execution trace as the coefficients of a polynomial $P(X) = c_0 + c_1 X + \cdots + c_{N-1} X^{N-1}$ and evaluate $P$ at $N$ domain points. Two distinct polynomials of degree below $N$ agree at fewer than $N$ points, so checking a handful of random evaluations catches a forged trace.
-
-\aside{A tiny binary-field example.}
-Try the eight-element field $\F_8 = \F_2[x]/(x^3 + x + 1)$. Its seven nonzero elements are the powers $1, g, g^2, \dots, g^6$ of $g = x$, with $g^7 = 1$. Suppose a prover evaluates $P(X) = \sum_{j=0}^7 c_j X^j$ on all eight points of $\F_8$. Now set $c_7 = 0$ and ignore the single output $P(0) = c_0$. On the remaining seven points,
-\[
-  P(g^i) \;=\; \sum_{j=0}^{6} g^{ij} c_j \qquad (0 \le i \le 6).
-\]
-That $7\times 7$ matrix $(g^{ij})$ is the character table of the cyclic group $\F_8^\times$ of order~$7$. Even though we started in characteristic~$2$, the order $7$ is \emph{odd}, so $7 = 1 \neq 0$ is invertible in $\F_8$!
-
-\aside{What was already known before 2026.}
-Cooley and Tukey~\cite{CT65} gave the $O(N\log N)$ fast Fourier transform in 1965, which becomes the Number Theoretic Transform (NTT) over any prime field $\F_p$ with $N \mid (p - 1)$. In 1973 Morgenstern~\cite{Mor73} proved an $\Omega(N\log N)$ lower bound for the complex DFT, \emph{provided every linear gate uses constants of magnitude at most~$1$}. Over finite fields $\F_p$ or $\F_{2^k}$ there is no bound on constant magnitudes, and for more than fifty years \textbf{no superlinear lower bound $\omega(N)$ was known for unrestricted linear circuits computing the DFT or NTT}.
-
-Meanwhile, Spielman~\cite{Spi96} built linear-time $O(N)$ encodable error-correcting codes from expander graphs. Linear-time SNARKs (such as Brakedown and Orion) switched from Reed--Solomon codes to expander codes on the widely held belief---without a proof---that NTT encoding cannot be brought down to $O(N)$ field operations. In parallel, Diamond and Posen~\cite{DP25} introduced Binius, replacing large prime fields by nested binary tower fields $\F_2 \subset \F_{2^2} \subset \F_{2^4} \subset \cdots \subset \F_{2^k}$ to match bit-level hardware.
-
-\aside{What changes with the Fourier rectangle bound.}
-Theorem~1.1 of~\cite{FFT} resolves both directions over every NTT-friendly prime field $\F_p$: every linear circuit for $J$ independent $N$-point NTTs requires at least $c\,JN\sqrt{\log_2 N}$ gates---even with feedback and even up to low-rank plus sparse errors~\cite[Theorem~1.2]{FFT}---formally separating Reed--Solomon provers from $O(N)$ expander codes. Conversely, its upper bound $O_\eps(JN(1+\log_2 N)^{1/2+\eps})$ shows that Cooley--Tukey's $O(N\log N)$ is not asymptotically optimal in linear circuit size (though the hidden constants remain non-practical at current sizes).
-
-At first glance, the hypothesis ``$N$ invertible in $K$'' in~\cite[Theorem~1.1]{FFT} seems to skip characteristic~$2$. The $\F_8$ trick above removes that restriction for every subfield level of a binary tower.
-
-\begin{proposition}[Binary-field Reed--Solomon lower bound]\label{prop:binius-lb}
-Conditional on~\cite[Theorem~1.1]{FFT}, let $K = \F_{2^k}$ and let $V = \F_{2^r} \subseteq K$ ($r \mid k$, $r \ge 2$) be any subfield evaluation domain of size $M = 2^r$. Any linear circuit over $K$ that evaluates a polynomial $P(X) = \sum_{j=0}^{M-1} c_j X^j$ at all $M$ points of $V$ requires at least
-\[
-  c\,(M - 1)\sqrt{\log_2(M - 1)} \;=\; \Omega\bigl(M\sqrt{\log M}\bigr)
-\]
-linear gates, for the absolute constant $c > 0$ of~\cite[Theorem~1.1]{FFT}.
-\end{proposition}
-\begin{proof}
-Set the top coefficient $c_{M-1} = 0$ and omit the output $P(0) = c_0$. This restriction cannot increase linear circuit size. Choose a generator $g$ of the cyclic multiplicative group $G = \F_{2^r}^\times$, which has order $N' := M - 1 = 2^r - 1$. Ordering the remaining inputs by $j = 0,\dots,N'-1$ and outputs by $g^i$ ($i = 0,\dots,N'-1$), the restricted linear map is $P(g^i) = \sum_{j=0}^{N'-1} g^{ij} c_j$, which is the exact character table $F_G$ over $K$. Because $N' = 2^r - 1$ is odd, $N'$ is invertible in the characteristic-$2$ field $K$, and $g \in \F_{2^r}^\times \subseteq K^\times$ is a primitive $N'$-th root of unity. Applying~\cite[Theorem~1.1]{FFT} to $G$ over $K$ gives the bound.
-\end{proof}
-
-Two sharp questions stay open: extending the $\Omega(M\sqrt{\log M})$ bound to non-subfield $\F_2$-linear subspaces $V \subset \F_{2^k}$ (general additive FFTs when $r \nmid k$), and checking whether Cauchy or MDS diffusion matrices used in algebraic hashes (such as Poseidon and Rescue) also saturate the rectangle price of Figure~\ref{fig:rectangle}.
-
-\section{No two-error shortcut for approximate norm products}
-In lattice-based zero-knowledge proofs over power-of-two rings $\Z/2^m\Z$ and in approximate homomorphic encryption (CKKS), vectors carry two imperfections at once: modular wraparound modulo $2^m$ and small real rounding noise. A central step is certifying or compressing the squared Euclidean length $\|x\|_2^2 = \sum_{i=1}^n x_i^2$. For $n = 2$, Brahmagupta's identity from Section~4.3 compresses the product of two norms into just $r = 2$ squares,
-\[
-  (x_1^2 + x_2^2)(y_1^2 + y_2^2) \;=\; (x_1 y_1 + x_2 y_2)^2 + (x_1 y_2 - x_2 y_1)^2.
-\]
-What happens for large $n$ if we relax exact equality to an approximate modular identity
-\[
-  Q(x, y) \;=\; \|x\|_2^2\,\|y\|_2^2 \;=\; \left(\sum_{i=1}^n x_i^2\right)\left(\sum_{j=1}^n y_j^2\right)
-  \;\approx\; \sum_{s=1}^r B_s(x, y)^2 \pmod{2^{q+2}}\,?
-\]
-
-\aside{What was already known before 2026.}
-Hurwitz (1898) and Radon (1922) proved that an exact real identity with $r = n$ squares exists only for $n \in \{1, 2, 4, 8\}$. In 2010 Hrube\v{s}, Wigderson and Yehudayoff~\cite{HWY10} linked this classical algebra question directly to circuit complexity: any lower bound $r = \Omega(n^{1+\eps})$ over $\C$ would force exponential $2^{\Omega(N)}$ lower bounds for noncommutative circuits computing the permanent. For sixteen years even $r = \omega(n)$ remained open. Then~\cite{Kho26} achieved $r \le n^{\sqrt{2}+o(1)}$ via the integral crossing decomposition, and~\cite{Sra26} derived matching $\sqrt{k}$ exponents for exact $k$-fold composition over fields from~\cite{Euclid}.
-
-Yet Chapter~4 also revealed a warning: for an $n\times n$ matrix $I_n$, combining modular wraparound ($m^2 K$) with small real noise ($E$) cuts the rank cleanly in half, to $\lceil n/2 \rceil$ (Proposition~\ref{prop:rank-halving}). A lattice cryptographer working over $\Z/2^{32}\Z$ with 5\% rounding noise might naturally hope that the same two-error loophole cuts the bilinear norm-product exponent below $\sqrt{2}$. On the square, that loophole vanishes completely.
-
-\begin{theorem}[Two-error stability of bilinear norm products]\label{thm:two-error-sos}
-Conditional on Theorem~\ref{thm:two-error}~\cite{ATG}, let $T_{ijkl} = \delta_{ik}\delta_{jl}$ be the target tensor of Section~4.3 on $[n]^4$ (so $\|T\|_F = n$), and let $Z = \frac{1}{2}(U + V)$ be the symmetrized tensor of $r$ bilinear forms $B_1,\dots,B_r$ with entries in $2^{-b_0}\Z$ ($b_0 \ge 0$, so $Z \in 2^{-b}\Z$ with $b := 2b_0 + 1$). Suppose
-\[
-  T \;=\; Z + G + L, \qquad G \in 2^q\Z^{n^4}\;\; (q \ge 1), \qquad \|L\|_F \;\le\; \eps n.
-\]
-Set $\alpha := \log_2(1 + 3\eps)$, $\beta := b/(b + q)$, and $\theta := 1 - \alpha - \beta$. Whenever $\theta > 0$, letting $L_n := \log_2 n$ and $C_\theta := 2 + (2\log_2 3)/\theta$, every $n$ with $L_n \ge C_\theta$ satisfies
-\begin{equation}\label{eq:two-error-sos}
-  \log_2 r \;\ge\; \sqrt{2}\,L_n - 2\sqrt{C_\theta L_n},
-  \qquad\text{so}\qquad
-  r \;\ge\; n^{\sqrt{2} - O\bigl(1/\sqrt{\theta\log n}\bigr)}.
-\end{equation}
-\end{theorem}
-\begin{proof}
-Place the four indices $i,j,k,l$ at the corners $(\pm 1, \pm 1)$ of the side-$2$ square as in Figure~\ref{fig:sos-square}, where $W(S) = 4$ and $w(T) = 4\sqrt{2}\,L_n$. Any $n\times n\times n\times n$ tensor $A$ can be built from the center $o = (0,0)$ by sending four $n$-valued wires of length $\sqrt{2}$ from $o$ to the four corners and applying the local linear functional $A$ at $o$ for free. Hence every compatible spectral price satisfies
-\[
-  H(A) \;\le\; 4 \cdot \sqrt{2}\,L_n \;=\; w(T),
-\]
-so $\Pcal_2(A) \le w(T)$ and therefore $K_L = K_G = 0$ identically in Theorem~\ref{thm:two-error}. Substituting $K_L = K_G = 0$ and $h(\theta,\alpha,\beta) \le \log_2 3$ into~\eqref{eq:two-error} yields
-\[
-  \theta\bigl(4\sqrt{2}\,L_n - \Pcal_2(Z)\bigr) \;\le\; 4\log_2 3
-  \quad\Longrightarrow\quad
-  \Pcal_2(Z) \;\ge\; 4\sqrt{2}\,L_n - \frac{4\log_2 3}{\theta}.
-\]
-Because $U$ and $V$ have ranks at most $r$ across $ij\mid kl$ and $il\mid kj$, the hub upper bound of Section~4.3 gives, for every $t \in (0, 1]$,
-\[
-  4\sqrt{2}\,L_n - \frac{4\log_2 3}{\theta}
-  \;\le\; \Pcal_2(Z)
-  \;\le\; 4\sqrt{2}\,L_n - 2\sqrt{2}\,t L_n + 2 t^2 L_n + 2 t \log_2 r + 4.
-\]
-Canceling $4\sqrt{2}\,L_n$, dividing by $2t$, and setting $t := \sqrt{C_\theta / L_n} \in (0, 1]$ yields~\eqref{eq:two-error-sos}.
-\end{proof}
-
-\begin{worked}[Matrix rank halves; bilinear norm products hold firm]
-Take integer bilinear forms ($b_0 = 0$, so $b = 1$) and relative Frobenius noise $\eps = 0.05$ ($\alpha = \log_2(1.15) \approx 0.2016$).
-\begin{itemize}
-  \item \emph{Modulo $8$ ($q = 1$):} Here $\beta = 1/2$ and $\theta \approx 0.2984 > 0$, giving $C_\theta \approx 12.62$. In fact any noise $\eps < (\sqrt{2}-1)/3 \approx 0.138$ preserves the $\sqrt{2}$ exponent.
-  \item \emph{Modulo $2^{32}$ ($q = 30$, typical lattice-ZK modulus):} Here $\beta = 1/31 \approx 0.0323$ and $\theta \approx 0.7661$, giving $C_\theta \approx 6.14$, and any relative noise $\eps < 0.318$ preserves the full exponent $\sqrt{2}$.
-\end{itemize}
-By contrast, for the $n\times n$ matrix $I_n = Z + G + L$ at $b = q$, Proposition~\ref{prop:rank-halving} cuts the rank to $\lceil n/2 \rceil$. On the square, the target $T$ already saturates the star bound from the origin ($K_L = K_G = 0$), so $\theta$ divides only the $O(1)$ entropy constant rather than $4\sqrt{2}\,L_n$.
-\end{worked}
-
-\section{Class groups, isogenies, and secure matrix multiplication}
-The arithmetic and matrix-multiplication theorems of Chapters~2, 5 and~6 discharge long-standing conjectures behind three further areas of cryptography.
-
-\aside{Primality, class-group VDFs, and isogeny walks.}
-Before 2026, three cornerstone theorems in computational number theory were proved completely \emph{except} for assuming the Generalized Riemann Hypothesis (GRH): Miller's deterministic $\widetilde{O}((\log N)^4)$ primality test~\cite{Mil76} (faster than the unconditional $\widetilde{O}((\log N)^6)$ AKS algorithm); Bach's explicit bound~\cite{Bac90} showing that the ideal class group $\mathrm{Cl}(\Delta)$ is generated by prime ideals of norm at most $12(\ln|\Delta|)^2$; and the Jao--Miller--Venkatesan theorem~\cite{JMV09}, which proves that Cayley graphs of $\mathrm{Cl}(\Delta)$ generated by small prime-degree isogenies are expanders.
-
-In cryptography, Bach's bound rules out hidden large-generator subgroups and Siegel-zero anomalies in trustless class-group verifiable delay functions and accumulators, while Jao--Miller--Venkatesan's expansion guarantees that short random walks on small-degree isogeny graphs (as in CSIDH) mix rapidly and make ordinary-curve discrete logarithms random self-reducible across isogenous curves. Corollary~1.2 of~\cite{ERH} places all nontrivial zeros of finite-order Hecke $L$-functions on $\Re s = 1/2$, discharging the GRH hypothesis from all three theorems at once.
-
-\aside{Twin-smooth primes in isogeny cryptography.}
-Look at $p = 7$: its neighbors are $p - 1 = 6 = 2\cdot 3$ and $p + 1 = 8 = 2^3$, so $p^2 - 1 = 48$ has no prime factor larger than~$3$. Look at $p = 31$: $p - 1 = 30 = 2\cdot 3\cdot 5$ and $p + 1 = 32 = 2^5$, so $p^2 - 1$ has no prime factor larger than~$5$. Post-quantum isogeny schemes such as B-SIDH~\cite{Cos20} and SQIsign hunt for $256$-bit primes with this same ``twin-smooth'' property: $p^2 - 1$ factored entirely into primes at most $B$.
-
-Before 2026, Baker's linear forms in logarithms gave unconditionally only $B = \Omega(\log\log p)$, an exponentially weak lower bound, while number theorists observed that the $abc$ conjecture would raise the floor to linear in $\ln p$. Writing $m = (p-1)/2$, we have $p^2 - 1 = 4m(m+1)$ with $\gcd(m, m+1) = 1$ and every prime dividing $m(m+1)$ at most $B$. Thus $\rad(m(m+1)) \le \prod_{q\le B} q = e^{\vartheta(B)}$, where Chebyshev's function satisfies $\vartheta(B) = (1 + o(1))B$. Applying~\eqref{eq:abc}~\cite{ABC} to $1 + m = m + 1$ gives
-\[
-  \ln p \;\le\; \ln(2m + 2) \;\le\; (1 + \eps)\,\vartheta(B) + O_\eps(1)
-  \quad\Longrightarrow\quad
-  B \;\ge\; (1 - o(1))\ln p.
-\]
-This is strictly an asymptotic parameter barrier rather than a concrete break: at $256$ bits, $\ln p \approx 177$ is far below deployed smoothness bounds ($B \approx 2^{16}$--$2^{18}$), and the explicit cutoff~\eqref{eq:abc-tower} is astronomical.
-
-\aside{Beaver-triple cost of secure matrix multiplication.}
-In multiparty computation over a finite field $\F_q$, linear combinations of secret shares are computed locally for free, whereas each multiplication of two secret-shared values consumes one precomputed \emph{Beaver triple}~\cite{Bea92}---precisely the bilinear rank model of Chapter~1. For $2\times 2$ matrices, Strassen~\cite{Str69} cut the cost from $8$ triples to~$7$; over the next five decades, laser-method refinements pushed the matrix multiplication exponent $\omega$ down to $\approx 2.3713$, leaving open whether secure $n\times n$ matrix multiplication might require only $n^{2 + o(1)}$ triples. Because~\cite[Theorem~1.1 and Corollary~1.2]{MM94} (building on~\cite{NineFourths,ABVZ26}) pin down $\omega_{\F_q} = 9/4$ over every finite field $\F_q$ and show that any exact bilinear algorithm at side $n \ge 2$ uses at least $\lceil n^{9/4}\rceil$ products, the Beaver-triple complexity of bilinear secure matrix multiplication is bounded below by $\lceil n^{9/4}\rceil$ for every $n \ge 2$ and fixed asymptotically at $n^{9/4 + o(1)}$---strictly above $n^2$ and strictly irreversible relative to Chapter~1's $n^{2 - o(1)}$ extraction rate.
-
-\begin{table}[!htb]
-\centering
-\caption{Summary of the cryptographic consequences in Chapter~9, conditional on the cited 2026 preprints.}
-\label{tab:crypto-summary}
-\footnotesize
-\begin{tabular}{@{}l@{\hspace{8pt}}c@{\hspace{8pt}}l@{}}
-\toprule
-Primitive / problem & Source & Consequence (conditional on 2026 preprint) \\
-\midrule
-Goldreich / $NC^0$ PRGs, $O(n)$ OWFs & \cite{Anth26} & Deterministic $2^{O(n/\sqrt{\log n})}$ break (refutes $2^{\Omega(n)}$) \\
-Alekhnovich \& $o(\sqrt{\log n})$-sparse LPN & \cite{Anth26} & Deterministic $2^{o(n)}$ syndrome decoding \\
-Prime-field NTT \& $\F_{2^r}$-tower RS provers & \cite{FFT} & $\Omega(N\sqrt{\log N})$ lower bound; $N(\log N)^{1/2+\eps}$ upper \\
-Approximate mod-$2^{q+2}$ norm products & \cite{ATG} & Exponent stays $\sqrt{2}$ (no two-error halving) \\
-Class-group VDFs \& CSIDH isogeny walks & \cite{ERH} & GRH-free generator bounds \& expander mixing \\
-B-SIDH / SQIsign twin-smooth primes & \cite{ABC} & Asymptotic smoothness floor $B \ge (1-o(1))\ln p$ \\
-MPC bilinear matrix multiplication over $\F_q$ & \cite{MM94} & $\ge \lceil n^{9/4}\rceil$ Beaver triples; exact exponent $9/4$ \\
-HQC, BIKE, McEliece, SHA-256, \texttt{secp256k1} & \cite{Anth26,FFT} & Unaffected (gate count $\ge \Omega(n\sqrt{\log n})$) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Stepping back, the four waypoints in Table~\ref{tab:crypto-summary} return us to the opening numbers of the book. What costs $8$ to compute naively and $7$ by sharing still yields only $4$ in the limit of extraction---and that same gap between spending work and recovering independent structure now separates linear-gate cryptography from superlinear codes, prime- and binary-field Reed--Solomon provers from expander codes, and bilinear secure matrix multiplication from linear-cost sharing. Every result in this chapter rests on the underlying 2026 preprints as they face community scrutiny; whatever survives that review will reshape both the lower bounds and the foundations of modern cryptography.
 \FloatBarrier
 \backmatter
 \renewcommand{\bibname}{References}
@@ -2527,29 +2320,17 @@ Stepping back, the four waypoints in Table~\ref{tab:crypto-summary} return us to
 \phantomsection
 \addcontentsline{toc}{chapter}{References}
 
-\bibitem{Ale03}
-M.~Alekhnovich, \emph{More on average case vs approximation complexity}, FOCS 2003 / \href{https://doi.org/10.1007/s00037-011-0029-x}{Comput.\ Complexity \textbf{20} (2011), 755--786}.
-
 \bibitem{ABVZ26}
 A.~Amanov, M.~van den Berg, and J.~Zuiddam, \emph{Multiplying matrices via polynomials: exposition and barriers}, \href{https://arxiv.org/abs/2610.30054}{\texttt{arXiv:2610.30054}} (Oct.~2026).
 
 \bibitem{Anth26}
 Anthropic (Claude), \emph{A $2^{o(n)}$ time algorithm for 3-SAT}, \href{https://hexagonmath.org/pdf/2610.00577v1}{Hexagon Math \texttt{2610.00577v1}} (Oct.~2026).
 
-\bibitem{AIK08}
-B.~Applebaum, Y.~Ishai, and E.~Kushilevitz, \emph{On pseudorandom generators with linear stretch in $\mathrm{NC}^0$}, \href{https://doi.org/10.1007/s00037-007-0237-6}{Comput.\ Complexity \textbf{17} (2008), 38--69}.
-
 \bibitem{Ax71}
 J.~Ax, \emph{On Schanuel's conjectures}, \href{https://doi.org/10.2307/1970774}{Ann.\ of Math.\ \textbf{93} (1971), 252--268}.
 
-\bibitem{Bac90}
-E.~Bach, \emph{Explicit bounds for primality testing and related problems}, \href{https://doi.org/10.1090/S0025-5718-1990-1023756-8}{Math.\ Comp.\ \textbf{55} (1990), 355--380}.
-
 \bibitem{Bat68}
 K.~E.~Batcher, \emph{Sorting networks and their applications}, \href{https://doi.org/10.1145/1468075.1468121}{AFIPS Spring Joint Computer Conference (1968), 307--314}.
-
-\bibitem{Bea92}
-D.~Beaver, \emph{Efficient multiparty protocols using circuit randomization}, CRYPTO 1991, \href{https://doi.org/10.1007/3-540-46766-1_34}{Lecture Notes in Comput.\ Sci.\ \textbf{576}, Springer,~1992, 420--432}.
 
 \bibitem{Beh46}
 F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, \href{https://doi.org/10.1073/pnas.32.12.331}{Proc.\ Nat.\ Acad.\ Sci.\ \textbf{32} (1946), 331--332}.
@@ -2584,14 +2365,8 @@ M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Barriers for fast matrix multipli
 \bibitem{CT65}
 J.~W.~Cooley and J.~W.~Tukey, \emph{An algorithm for the machine calculation of complex Fourier series}, \href{https://doi.org/10.1090/S0025-5718-1965-0178586-1}{Math.\ Comp.\ \textbf{19} (1965), 297--301}.
 
-\bibitem{Cos20}
-C.~Costello, \emph{B-SIDH: supersingular isogeny Diffie--Hellman using twisted torsion}, ASIACRYPT 2020, \href{https://doi.org/10.1007/978-3-030-64834-3_15}{Lecture Notes in Comput.\ Sci.\ \textbf{12492}, Springer,~2020, 440--463}.
-
 \bibitem{Dem11}
 J.-P.~Demailly, \emph{Holomorphic Morse inequalities and the Green--Griffiths--Lang conjecture}, \href{https://doi.org/10.4310/PAMQ.2011.v7.n4.a6}{Pure Appl.\ Math.\ Q.\ \textbf{7} (2011), 1165--1208}.
-
-\bibitem{DP25}
-B.~E.~Diamond and J.~Posen, \emph{Succinct arguments over towers of binary fields}, \href{https://doi.org/10.1007/978-3-031-91134-7_4}{EUROCRYPT 2025, Springer,~2025, 93--122} (\href{https://eprint.iacr.org/2023/1784}{ePrint~2023/1784}).
 
 \bibitem{Dwo62}
 B.~Dwork, \emph{On the zeta function of a hypersurface}, \href{https://doi.org/10.1007/BF02684275}{Publ.\ Math.\ IH\'ES \textbf{12} (1962), 5--68}.
@@ -2599,20 +2374,11 @@ B.~Dwork, \emph{On the zeta function of a hypersurface}, \href{https://doi.org/1
 \bibitem{GR11}
 \'E.~Gaudron and G.~R\'emond, \emph{Minima, pentes et alg\`ebre tensorielle}, \href{https://doi.org/10.1007/s11856-012-0109-x}{Israel J.\ Math.\ \textbf{195} (2013), 565--591} (\href{https://arxiv.org/abs/1109.2812}{\texttt{arXiv:1109.2812}}).
 
-\bibitem{Gol00}
-O.~Goldreich, \emph{Candidate one-way functions based on expander graphs}, ECCC TR00-090 (2000); reprinted in \href{https://doi.org/10.1007/978-3-642-22670-0_10}{Lecture Notes in Comput.\ Sci.\ \textbf{6650}, Springer,~2011, 76--87}.
-
 \bibitem{GS89}
 Y.~Gurevich and S.~Shelah, \emph{Nearly linear time}, Logic at Botik '89, \href{https://doi.org/10.1007/3-540-51237-3_10}{Lecture Notes in Comput.\ Sci.\ \textbf{363}, Springer, 1989, 108--118}.
 
 \bibitem{HvH21}
 D.~Harvey and J.~van der Hoeven, \emph{Integer multiplication in time $O(n\log n)$}, \href{https://doi.org/10.4007/annals.2021.193.2.4}{Ann.\ of Math.\ \textbf{193} (2021), 563--617}.
-
-\bibitem{HWY10}
-P.~Hrube\v{s}, A.~Wigderson, and A.~Yehudayoff, \emph{Non-commutative circuits and the sum-of-squares problem}, \href{https://doi.org/10.1145/1806689.1806781}{STOC 2010, 667--676}.
-
-\bibitem{JMV09}
-D.~Jao, S.~D.~Miller, and R.~Venkatesan, \emph{Expander graphs based on GRH with an application to elliptic curve cryptography}, \href{https://doi.org/10.1016/j.jnt.2008.11.006}{J.~Number Theory \textbf{129} (2009), 1491--1504}.
 
 \bibitem{Kho26}
 K.~Khoruzhii, \emph{Crossing decomposition for subquadratic noncommutative circuits}, \href{https://lemmata.iol.berlin/crossing-decomposition}{Lemmata} (Nov.~2026).
@@ -2628,9 +2394,6 @@ M.~Mendel and A.~Naor, \emph{Nonlinear spectral calculus and super-expanders}, \
 
 \bibitem{Mil76}
 G.~L.~Miller, \emph{Riemann's hypothesis and tests for primality}, \href{https://doi.org/10.1016/S0022-0000(76)80043-8}{J.~Comput.\ System Sci.\ \textbf{13} (1976), 300--317}.
-
-\bibitem{Mor73}
-J.~Morgenstern, \emph{Note on a lower bound on the linear complexity of the fast Fourier transform}, \href{https://doi.org/10.1145/321752.321761}{J.~ACM \textbf{20} (1973), 305--306}.
 
 \bibitem{NineFourths}
 OpenAI, \oailink{Matrix-Multiplication-Nine-Fourths-October-2-2026}{\emph{An upper bound of $9/4$ for the matrix multiplication exponent}}, preprint, Oct.~2, 2026.
@@ -2697,9 +2460,6 @@ O.~Reingold, S.~Vadhan, and A.~Wigderson, \emph{Entropy waves, the zig-zag graph
 
 \bibitem{Sch14}
 R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd ed., \href{https://doi.org/10.1017/CBO9781139003858}{Cambridge Univ.\ Press,~2014}.
-
-\bibitem{Spi96}
-D.~A.~Spielman, \emph{Linear-time encodable and decodable error-correcting codes}, \href{https://doi.org/10.1109/18.556668}{IEEE Trans.\ Inform.\ Theory \textbf{42} (1996), 1723--1731}.
 
 \bibitem{Sra26}
 S.~Sra, \emph{Euclidean tensor prices and sharp multiquadratic composition bounds}, \href{https://hexagonmath.org/pdf/2611.01066v1}{Hexagon Math \texttt{2611.01066v1}} (Nov.~2026).
