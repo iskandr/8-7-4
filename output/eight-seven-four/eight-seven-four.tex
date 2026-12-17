@@ -472,7 +472,7 @@ Multiplying by a third wire $E_{31}(n) = \sum_{i=1}^n e_i \otimes 1 \otimes e_i$
 \begin{equation}\label{eq:Mn-triangle}
   M_n \;\cong\; E_{12}(n) \otimes E_{23}(n) \otimes E_{31}(n), \qquad\text{and}\qquad M_n \otimes M_m \;\cong\; M_{nm}.
 \end{equation}
-Taking the $s$-th Kronecker power of $2\times 2$ matrix multiplication therefore produces $2^s \times 2^s$ matrix multiplication ($M_2^{\otimes s} \cong M_{2^s}$), whereas running $s$ disjoint calls in parallel corresponds to a direct sum.
+Taking the $s$-th Kronecker power of $2\times 2$ matrix multiplication therefore produces $2^s \times 2^s$ matrix multiplication ($M_2^{\otimes s} \cong M_{2^s}$), whereas running $s$ disjoint calls in parallel corresponds to a direct sum. (Drawing tensors as vertices and summed indices as connecting wires is the same graphical language used in physics for Feynman and tensor-network diagrams and in category theory for string diagrams.)
 
 \begin{figure}[!htb]\centering
 \begin{tikzpicture}[font=\small,dot/.style={fill=ink,circle,inner sep=2.25pt},line width=1.2pt]
@@ -1962,7 +1962,7 @@ Riemann extended $\zeta(s)$ by analytic continuation (extending the function uni
 
 In 1896, Hadamard and de la Vall\'ee Poussin proved that $\zeta(s)$ has no zeros on the boundary line $\Re s = 1$, and hence none on $\Re s = 0$. That nonvanishing theorem is equivalent to the Prime Number Theorem and places every nontrivial zero strictly inside the open \emph{critical strip} $0 < \Re s < 1$. Because $\zeta(s)$ takes real values on the real axis, nonreal zeros also come in complex-conjugate pairs $\rho$ and $\bar{\rho}$ (Figure~\ref{fig:critical-strip}).
 
-Therefore, if any nontrivial zero lay off the critical line, either $\rho$ or $1 - \rho$ would have real part strictly greater than~$1/2$. The \textbf{Riemann hypothesis} predicts that every nontrivial zero satisfies $\Re\rho = 1/2$, a statement equivalent to saying that the error $|\pi(x) - \int_2^x dt/\ln t|$ remains on the random-walk scale $O(\sqrt{x}\ln x)$.
+Therefore, if any nontrivial zero lay off the critical line, either $\rho$ or $1 - \rho$ would have real part strictly greater than~$1/2$. How close the zeros stay to $\Re s = 1/2$ directly governs the prime-counting error $|\pi(x) - \operatorname{li}(x)|$ (where $\operatorname{li}(x) = \int_2^x dt/\ln t$). Unconditionally after 1896, that error beats $x/(\ln x)^k$ for every fixed power $k$ (even $k = 1000$), yet never dropped below a smaller power $x^{1-a}$ (even $x^{0.999}$ remained open before late 2026). Confining all nontrivial zeros to a narrower strip $a \le \Re s \le 1 - a$ (the \emph{quasi-Riemann hypothesis}) drops the error to $O(x^{1 - a + \eps})$ for every $\eps > 0$. The full \textbf{Riemann hypothesis} pushes $a$ all the way to $1/2$, asserting that every nontrivial zero satisfies $\Re\rho = 1/2$, which is equivalent to keeping $|\pi(x) - \operatorname{li}(x)|$ on the random-walk scale $O(\sqrt{x}\ln x)$. (For every $x$ ever computed directly, $\pi(x)$ sits below $\operatorname{li}(x)$ because prime squares bias the count by roughly $-\sqrt{x}/\ln x$; yet in 1914 Littlewood proved the sign flips infinitely often, with the first crossover now known to occur before $1.4 \times 10^{316}$, far below Skewes's 1933 bound $10^{10^{10^{34}}}$.)
 
 \begin{figure}[!htb]\centering
 \begin{tikzpicture}[font=\small,>=Stealth,scale=1.1]
@@ -2327,17 +2327,17 @@ For sufficiently large $m$, the $\ln m$ gain breaks past the $O(1)$ ceiling. Onc
 \begin{equation}\label{eq:abc-tower}
   c \;\le\; \max\!\bigl\{\operatorname{tow}_6(10^{15} N),\; \rad(abc)^{1+\eps}\bigr\},
 \end{equation}
-where $\operatorname{tow}_0(t) = t$ and $\operatorname{tow}_{j+1}(t) = 2^{\operatorname{tow}_j(t)}$. While finite, such a tower of exponentials is far too large for direct computer verification.
+where $\operatorname{tow}_0(t) = t$ and $\operatorname{tow}_{j+1}(t) = 2^{\operatorname{tow}_j(t)}$. While finite (making the optimal constant $K_\eps$ computable for rational~$\eps$), a six-story exponential tower of twos starting at $10^{15}N$ dwarfs even Skewes's number and is far beyond direct computer verification.
 
 \section{Vojta's inequality on a marked line}
-\aside{Rational points and genus.}
-Polynomial equations in rational numbers carve out geometric objects: curves, surfaces, and higher-dimensional varieties. For a smooth algebraic curve, a single topological invariant, its \emph{genus}~$g$ (the number of handles on the associated complex surface), divides rational solutions into three sharply different regimes:
+\aside{Two variables versus many variables.}
+Almost every celebrated twentieth-century theorem on Diophantine equations governed a single equation $f(x, y) = 0$ in \emph{two} variables (an algebraic curve): Siegel's theorem on integral solutions, Faltings's theorem on rational solutions, and even Wiles's proof of Fermat's Last Theorem (which looks like three variables $x^n + y^n = z^n$, but dividing by $z^n$ reduces it to the two-variable curve $(x/z)^n + (y/z)^n = 1$). For a smooth algebraic curve, a single topological invariant, its \emph{genus}~$g$ (the number of handles on the associated complex surface), divides rational solutions into three sharply different regimes:
 \begin{itemize}
 \item \emph{Genus~$0$} (a sphere, like the circle $x^2 + y^2 = 1$): as soon as the curve contains one rational point, lines through that point parametrize infinitely many rational points (though a curve such as $x^2 + y^2 = -1$, or $x^2 + y^2 = 3$, has none).
 \item \emph{Genus~$1$} (a torus, or elliptic curve $y^2 = x^3 + ax + b$): rational points carry a natural addition law and may form a finite or infinite group.
 \item \emph{Genus $\ge 2$} (two or more handles, like $x^4 + y^4 = 1$): in 1983, Gerd Faltings proved Mordell's conjecture, showing that there are only \emph{finitely many} rational points over any number field.
 \end{itemize}
-In the 1980s, Paul Vojta formulated an analogy between complex analysis (Nevanlinna theory, which tracks how often a complex analytic curve visits target points) and Diophantine geometry. His framework pairs a variety $X$ with a marked boundary $D$ (a \emph{divisor}, written on a curve as a formal sum of marked points such as $D = [0] + [1] + [\infty]$, with $|D|$ counting the marked points), unifying \emph{both} Faltings's theorem and the $abc$ conjecture in a single height inequality.
+In three or more variables, by contrast, almost nothing general was known even after centuries of work, and many number theorists expected higher-dimensional Diophantine finiteness to remain out of reach even longer than the Riemann hypothesis (see Minhyong Kim's overview in~\cite{Bae26b}). In the 1980s, Paul Vojta formulated a deep analogy between complex analysis (Nevanlinna theory, which tracks how often a complex analytic curve visits target points) and Diophantine geometry, a bridge Serge Lang called the most beautiful insight in mathematics he had seen and linked closely to Arakelov theory. Vojta's framework pairs a variety $X$ of \emph{any} dimension with a marked boundary $D$ (a \emph{divisor}, written on a curve as a formal sum of marked points such as $D = [0] + [1] + [\infty]$, with $|D|$ counting the marked points), unifying Faltings's theorem, the $abc$ conjecture, and higher-dimensional finiteness in a single height inequality.
 
 The governing number is $2g - 2 + |D|$. On a closed surface of genus~$g$, the topological Euler characteristic is $\chi = 2 - 2g$, and the net number of zeros minus poles of any nonzero differential form equals $-\chi = 2g - 2$. For example, on the sphere $\PP^1$ ($g = 0$), setting $u = 1/t$ near infinity gives $dt = -du/u^2$, which has no zeros on the finite line and a double pole at $\infty$, for a net degree of $-2$. Allowing simple poles at the $|D|$ marked points cancels one pole per puncture in the count, raising the net degree to $2g - 2 + |D|$. Topologically, puncturing a sphere three times turns it into a negatively curved ``pair of pants,'' placing it in the same hyperbolic regime as genus $g \ge 2$:
 \begin{itemize}
@@ -2498,7 +2498,7 @@ Equivalently, after clearing powers of the determinant, any polynomial vanishing
 \end{itemize}
 
 \section{Schanuel's conjecture and classical constants}
-In the 1960s, Stephen Schanuel proposed a unifying principle governing all polynomial relations involving the exponential function $e^z$. Unlike Baker's theorem (where $e^{z_j}$ must be algebraic), Schanuel allows both the inputs $z_j$ and their exponentials $e^{z_j}$ to be transcendental: as long as $z_1, \dots, z_m \in \C$ satisfy no nontrivial rational linear relation, the $2m$ numbers $z_1, \dots, z_m, e^{z_1}, \dots, e^{z_m}$ should include at least $m$ algebraically independent numbers. Before 2026, James Ax~\cite{Ax71} proved the function-field (formal power-series) analogue in 1971, whereas the numerical statement over~$\C$ stayed completely open even for $m = 2$ with $z_1 = 1$ and $z_2 = i\pi$.
+In the 1960s, Stephen Schanuel (also well known as a category theorist) proposed a unifying principle governing all polynomial relations involving the exponential function $e^z$. Unlike Baker's theorem (where $e^{z_j}$ must be algebraic), Schanuel allows both the inputs $z_j$ and their exponentials $e^{z_j}$ to be transcendental. In plain terms: if $z_1, \dots, z_m \in \C$ satisfy no nontrivial rational linear relation, then starting from $z_1, \dots, z_m$ and $e^{z_1}, \dots, e^{z_m}$ using $+, -, \times, \div$, one can always build at least $m$ numbers obeying no polynomial equation over~$\Q$. Before 2026, James Ax~\cite{Ax71} proved the function-field (formal power-series) analogue in 1971, whereas the numerical statement over~$\C$ stayed completely open even for $m = 2$ with $z_1 = 1$ and $z_2 = i\pi$.
 
 \begin{theorem}[Schanuel's inequality, 2026 preprint~\cite{Schanuel}]
 For $z_1, \dots, z_m \in \C$ linearly independent over $\Q$,
@@ -2524,8 +2524,10 @@ Exponential $e^z$ & $e$ & $-1$ & $e^\pi$ & $\pi$ & $\pi^e$ \\
 \end{center}
 Because the four real inputs are distinct monomials in the three algebraically independent numbers $e, \pi, \ln\pi$, they satisfy no rational linear relation, while $i\pi$ is purely imaginary. All ten entries in the table lie in $\Q(i, e, \pi, \ln\pi, e^\pi, \pi^e)$; since $i$ is algebraic over~$\Q$, applying Schanuel's inequality with $m = 5$ forces the five constants $e, \pi, \ln\pi, e^\pi, \pi^e$ to be algebraically independent~\cite[Corollary~1.2]{Schanuel}.
 
+More generally, Giuseppina Terzo~\cite{Ter08} proved that Schanuel's conjecture makes Euler's relation $e^{i\pi} = -1$ (together with $i^2 = -1$) the \emph{only} nontrivial identity among $e$, $\pi$, $i$, arithmetic, and iterated exponentials: the smallest exponential subring of $\C$ containing $i$ and $\pi$ is free modulo those two relations. In particular, exponential towers such as $1, e, e^e, e^{e^e}, \dots$ and $\pi, e^\pi, e^{e^\pi}, \dots$, as well as $\pi^\pi$ and $\ln(\ln 2)$, obey no unexpected polynomial identities.
+
 \subsection*{How derivations replace roots}
-Why is Schanuel's conjecture harder than periods? When $e^z$ is itself transcendental, we can no longer extract $2^h$-th roots of an algebraic endpoint. Instead,~\cite{Schanuel} studies abstract \emph{field derivations} $\delta$ on the finitely generated field $K = \Q(z_1, \dots, z_m, y_1, \dots, y_m)$ (where $y_j = e^{z_j}$): additive maps obeying the product rule $\delta(uv) = u\,\delta v + v\,\delta u$ without assuming the exponential rule $\delta y_j = y_j\,\delta z_j$.
+Why is Schanuel's conjecture harder than periods? When $e^z$ is itself transcendental, we can no longer extract $2^r$-th roots of an algebraic endpoint. Instead,~\cite{Schanuel} studies abstract \emph{field derivations} $\delta$ on the finitely generated field $K = \Q(z_1, \dots, z_m, y_1, \dots, y_m)$ (where $y_j = e^{z_j}$): additive maps obeying the product rule $\delta(uv) = u\,\delta v + v\,\delta u$ without assuming the exponential rule $\delta y_j = y_j\,\delta z_j$.
 
 Just as the tangent space to a $k$-dimensional geometric surface has $k$ independent directional derivatives, the $K$-vector space $\operatorname{Der}_\Q(K)$ of field derivations vanishing on~$\Q$ has dimension equal to the transcendence degree $\trdeg_\Q K$. For instance, on $K = \Q(t, y)$, if $t$ and $y$ are algebraically independent then $\partial/\partial t$ and $\partial/\partial y$ span a two-dimensional space of derivations; if instead $y^2 = t$, the product rule forces $2y\,\delta y = \delta t$, dropping the dimension to~$1$. Measuring how far each derivation departs from the exponential rule gives a $K$-linear discrepancy map
 \[
@@ -2742,7 +2744,7 @@ The 2026 results surveyed here appear in recent preprints. The scope notes in th
 \href{https://github.com/openai/math/blob/main/lean/docs/384.md}{Dedekind zeta functions},
 \href{https://github.com/openai/math/blob/main/lean/docs/383.md}{$abc$, Vojta and Lang}, and
 \href{https://github.com/openai/math/blob/main/lean/docs/385.md}{Beal and Fermat}.
-The last describes an argument distinct from the paper's proof and excludes the main theorems of~\cite{SimAdelic,SpecHeight,EMW}. Formalizing one theorem does not certify every surrounding proof or this exposition.
+The last describes an argument distinct from the paper's proof and excludes the main theorems of~\cite{SimAdelic,SpecHeight,EMW}. Formalizing one theorem does not certify every surrounding proof or this exposition. For an early community perspective on these preprints, independent Lean checks, and the open conceptual question of how much of arithmetic tensor geometry is essential versus replaceable by more direct arguments, see John Baez's December~2026 notes~\cite{Bae26a,Bae26b}; as Baez observes, mathematics digests new methods at a slower pace than the internet.
 \FloatBarrier
 \backmatter
 \renewcommand{\bibname}{References}
@@ -2770,6 +2772,12 @@ Anthropic (Claude), \emph{A $2^{o(n)}$ time algorithm for 3-SAT}, \href{https://
 
 \bibitem{Ax71}
 J.~Ax, \emph{On Schanuel's conjectures}, \href{https://doi.org/10.2307/1970774}{Ann.\ of Math.\ \textbf{93} (1971), 252--268}.
+
+\bibitem{Bae26a}
+J.~C.~Baez, \emph{New number theory results}, \href{https://johncarlosbaez.wordpress.com/2026/12/13/new-number-theory-results/}{Azimuth} (Dec.~13, 2026).
+
+\bibitem{Bae26b}
+J.~C.~Baez (with a letter by M.~Kim), \emph{Vojta's conjecture}, \href{https://golem.ph/category/2026/12/vojtas_conjecture.html}{The $n$-Category Caf\'e} (Dec.~13, 2026).
 
 \bibitem{BPR26}
 D.~Barsky, R.~P\'erez-Marco, and J.-P.~Ramis, \emph{A natural e\~ne product construction of the Big Witt ring}, \href{https://arxiv.org/abs/2606.01395}{\texttt{arXiv:2606.01395}} (June~2026).
@@ -2959,6 +2967,9 @@ T.~Tao, \emph{The sunflower lemma via Shannon entropy}, \href{https://terrytao.w
 
 \bibitem{TS16}
 T.~Tao and W.~Sawin, \emph{Notes on the ``slice rank'' of tensors}, \href{https://terrytao.wordpress.com/2016/08/24/notes-on-the-slice-rank-of-tensors/}{What's new} (Aug.~24, 2016).
+
+\bibitem{Ter08}
+G.~Terzo, \emph{Some consequences of Schanuel's conjecture in exponential rings}, \href{https://doi.org/10.1080/00927870701410694}{Comm.\ Algebra \textbf{36} (2008), no.~3, 1171--1189}.
 
 \bibitem{Val79}
 L.~G.~Valiant, \emph{Completeness classes in algebra}, \href{https://doi.org/10.1145/800135.804419}{11th Annual ACM Symposium on Theory of Computing (STOC 1979), 249--261}.
