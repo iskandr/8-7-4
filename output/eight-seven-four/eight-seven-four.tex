@@ -65,7 +65,7 @@
 % Chapter and section styling
 \titleformat{\chapter}[display]
   {\normalfont\color{ink}\raggedright}
-  {\large\scshape\color{tealink}Chapter \thechapter}
+  {\large\scshape\color{tealink}\chaptertitlename\ \thechapter}
   {4pt}
   {\Huge\bfseries}
   [\vspace{6pt}{\color{rulegray}\titlerule[0.8pt]}]
@@ -261,7 +261,7 @@ Each person sees four possible messages. Recording all joint outcomes as a $4\ti
 \end{enumerate}
 
 \section*{Pre-2026 foundations and why uniting them took decades}
-The pieces came together slowly across three largely separate literatures. On the algebraic side, Ernst Witt introduced Witt vectors in the 1930s. In the 1970s, Gert Almkvist~\cite{Alm73} and Daniel Grayson~\cite{Gra78} made explicit how characteristic polynomials of linear operators populate the big Witt ring. Later, Niranjan Ramachandran~\cite{Ram15} linked Witt multiplication to finite-field zeta functions, and Ricardo P\'erez-Marco~\cite{PM19} (followed in 2026 by Barsky, P\'erez-Marco, and Ramis~\cite{BPR26}) gave a root-product presentation of that ring via the \emph{e\~ne product}.
+The pieces came together slowly across three largely separate literatures. On the algebraic side, Ernst Witt introduced Witt vectors in 1937~\cite{Wit37}. In the 1970s, Gert Almkvist~\cite{Alm73} and Daniel Grayson~\cite{Gra78} made explicit how characteristic polynomials of linear operators populate the big Witt ring. Later, Niranjan Ramachandran~\cite{Ram15} linked Witt multiplication to finite-field zeta functions, and Ricardo P\'erez-Marco~\cite{PM19} (followed in 2026 by Barsky, P\'erez-Marco, and Ramis~\cite{BPR26}) gave a root-product presentation of that ring via the \emph{e\~ne product}.
 
 On the computational side, Volker Strassen showed in 1969~\cite{Str69} that $2\times 2$ matrices can be multiplied using seven products ($\omega \le \log_2 7 \approx 2.807$). More than five decades of algorithms lowered the upper bound to $\omega < 2.37134$, while the lower bound stayed at $\omega \ge 2$. In 1988, Strassen~\cite{Str88} proved his spectral duality theorem characterizing bulk tensor conversions by consistent pricing rules called \emph{spectral points}. For nearly thirty years few spectral points were known beyond matrix flattenings, until Christandl, Vrana, and Zuiddam~\cite{CVZ17} (building on Vrana and Christandl~\cite{VC16}) constructed quantum-entropic spectral points over~$\C$ that solved three-site wire pricing. Meanwhile, in number theory, Gaudron and R\'emond~\cite{GR11} and Bost and Chen~\cite{BC13} established sharp rank-versus-height inequalities for integer lattices and two-index matrices.
 
@@ -295,7 +295,7 @@ We keep these diverse backgrounds in mind throughout the exposition, including s
 Chapter~8 gathers fifteen problems, full solutions, and a guide to the sources, alongside six offline experiments in \texttt{lab.html} and five Python scripts.
 
 \aside{How to read this book the first time.}
-Aim to understand the question each construction answers, work through one small example, and see what becomes possible afterward; you can leave the formal machinery for a second pass. In particular, the Witt-ring discussion in Section~1.5, the acceleration construction in Chapter~3, and the technical arguments in Chapters~5--7 can initially be read for their main ideas. For a first meeting, the opening section of the Preface, the start of Chapter~1 (through Section~1.3), and the first two experiments in \texttt{lab.html} make a self-contained opening.
+Aim to understand the question each construction answers, work through one small example, and see what becomes possible afterward; you can leave the formal machinery for a second pass. In particular, the Witt-ring discussion in Section~1.5, the acceleration construction in Chapter~3, and the technical arguments in Chapters~5--7 can initially be read for their main ideas. If you want a ten-minute bird's-eye map of the whole chain of papers from 1937 to 2026 before diving in, read Appendix~\ref{app:paper-trail} first. For a first meeting, the opening section of the Preface, the start of Chapter~1 (through Section~1.3), and the first two experiments in \texttt{lab.html} make a self-contained opening.
 \tableofcontents
 
 \chapter*{Preliminaries}
@@ -1213,6 +1213,8 @@ In light of the companion 2026 upper bound $\omega \le 9/4$~\cite{NineFourths,AB
 
 How does the 2026 preprint~\cite{MM94} argue for $\omega \ge 9/4$? Rather than building the tripod functional by hand, it proceeds by contradiction. If $\omega < 9/4$, then the desired tripod price cannot exist. The proof uses that exclusion to force local decompositions on a high-dimensional sphere to collapse into a lower-dimensional pattern, converts that collapse into a recursive acceleration of a programmable computation, and then invokes the self-referential diagonal contradiction of Chapter~3 to rule out the acceleration. Combined with the matching upper bound over $\C$ and its extension to arbitrary fields~\cite{NineFourths,ABVZ26}, this gives $\omega = 9/4$ over every field~\cite[Theorem~1.1]{MM94}.
 
+Notice that the two halves of $\omega = 9/4$ belong to different lineages. The upper bound $\omega \le 9/4$~\cite{NineFourths,ABVZ26} is an explicit algebraic algorithm built from polynomial multiplication and border rank (continuing the thread that began with Strassen's seven-product identity in Section~1.1), whereas the lower bound $\omega \ge 9/4$~\cite{MM94} adapts Chapter~3's self-referential contradiction to the non-Euclidean tripod. Proving the tripod existence step in~\cite{MM94} is considerably more intricate than the Euclidean case we carry out in Chapter~3, and nothing in Chapters~3--7 depends on it. Matrix multiplication gave us our on-ramp into tensors and asymptotic spectra; from here on, the core narrative follows the Euclidean and arithmetic engine.
+
 \aside{Where our title leaves us.}
 Under this bound, the limiting build cost of $M_2$ is $\Rtilde(M_2) = 2^{9/4} \approx 4.757$ while its limiting extraction yield is $\Qtilde(M_2) = 4$. Even in the limit of infinitely many tensor powers, expanding and extracting do not meet (the irreversibility phenomenon studied in~\cite{CVZ21}).
 
@@ -1948,21 +1950,36 @@ The argument in~\cite{ERH} uses this masking observation as a test for zeros of 
 
 \section{How zeros enter a prime count}
 \aside{Prime counts and the Riemann hypothesis.}
-Consider the sequence of primes $2, 3, 5, 7, 11, \dots$ and write $\pi(x)$ for the number of primes up to a large threshold~$x$. Around 1792, the teenage Carl Friedrich Gauss noticed empirically that the density of primes near~$x$ is roughly $1/\ln x$, suggesting that $\pi(x)$ ought to stay close to the logarithmic integral $\int_2^x dt/\ln t \approx x/\ln x$. A century later, Jacques Hadamard and Charles Jean de la Vall\'ee Poussin (1896) independently proved this \emph{Prime Number Theorem}. The size of the error remained open: how large can the discrepancy between $\pi(x)$ and its smooth trend become? If primes behaved like independent random coin flips of probability $1/\ln x$, random-walk fluctuations would keep the error close to $\sqrt{x}$.
+Before putting Chapter~4's adelic budget to work on primes, we build the Riemann zeta function from the ground up so the target conjecture makes sense even if you have never met $\zeta(s)$ before. Consider the sequence of primes $2, 3, 5, 7, 11, \dots$ and write $\pi(x)$ for the number of primes up to a large threshold~$x$. Around 1792, the teenage Carl Friedrich Gauss noticed empirically that the density of primes near~$x$ is roughly $1/\ln x$, suggesting that $\pi(x)$ ought to stay close to the logarithmic integral $\operatorname{li}(x) = \int_2^x dt/\ln t \approx x/\ln x$. A century later, Jacques Hadamard and Charles Jean de la Vall\'ee Poussin (1896) independently proved this \emph{Prime Number Theorem}. The size of the error remained open: how large can the discrepancy $|\pi(x) - \operatorname{li}(x)|$ become? If primes behaved like independent random coin flips of probability $1/\ln x$, random-walk fluctuations would keep the error close to $\sqrt{x}$.
 
-In his 1859 paper, Bernhard Riemann showed that these fluctuations are governed by the zeros of a complex function. For any complex number $s = \sigma + it$ with real part $\sigma > 1$, the \textbf{Riemann zeta function} is defined by
+\aside{From the Sieve of Eratosthenes to Euler's product.}
+How can a sum over \emph{all} positive integers know anything about the primes? Recall the ancient Sieve of Eratosthenes: list $1, 2, 3, 4, 5, \dots$, cross out all multiples of~$2$, then all remaining multiples of~$3$, then of~$5$, and so on. In 1737, Leonhard Euler turned that sieve into algebra. Fix a real number $s > 1$ (so the terms shrink fast enough for the infinite sum to converge) and define the \textbf{zeta function} by summing $1/n^s$ over every positive integer:
 \[
-  \zeta(s) \;:=\; \sum_{n=1}^\infty \frac{1}{n^s}.
+  \zeta(s) \;:=\; \sum_{n=1}^\infty \frac{1}{n^s}
+  \;=\; 1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \frac{1}{5^s} + \frac{1}{6^s} + \cdots.
 \]
-More than a century earlier, in 1737, Leonhard Euler had expanded each prime factor as a geometric series and used unique prime factorization to rewrite this sum as a product over all primes:
+Now multiply the whole sum by $1/2^s$ to collect every even denominator ($\frac{1}{2^s} + \frac{1}{4^s} + \frac{1}{6^s} + \cdots$) and subtract it from $\zeta(s)$. Every multiple of~$2$ cancels, carrying out the first pass of the sieve:
+\[
+  \left(1 - \frac{1}{2^s}\right)\zeta(s)
+  \;=\; 1 + \frac{1}{3^s} + \frac{1}{5^s} + \frac{1}{7^s} + \frac{1}{9^s} + \frac{1}{11^s} + \cdots.
+\]
+Next multiply what survives by $1/3^s$ and subtract to erase every multiple of~$3$:
+\[
+  \left(1 - \frac{1}{2^s}\right)\left(1 - \frac{1}{3^s}\right)\zeta(s)
+  \;=\; 1 + \frac{1}{5^s} + \frac{1}{7^s} + \frac{1}{11^s} + \frac{1}{13^s} + \cdots.
+\]
+Continuing through $p = 5, 7, 11, \dots$ crosses out every integer greater than~$1$ (because every integer $n \ge 2$ has a prime factor), leaving only the single leading term~$1$. For $\Re s > 1$, after sieving by all primes up to~$P$, the surviving tail has absolute value at most $\sum_{n > P} n^{-\Re s}$, which shrinks to~$0$ as $P \to \infty$. Passing to the limit gives $\bigl(\prod_{p\text{ prime}} (1 - p^{-s})\bigr)\zeta(s) = 1$, or \textbf{Euler's product formula}:
 \[
   \zeta(s) \;=\; \prod_{p\text{ prime}} \left(1 - \frac{1}{p^s}\right)^{-1} \qquad (\Re s > 1).
 \]
-Riemann extended $\zeta(s)$ by analytic continuation (extending the function uniquely to a wider complex domain while keeping it complex-differentiable) to the whole complex plane, where its only singularity is a simple pole at $s = 1$ (blowing up like $1/(s-1)$). He also proved a \emph{functional equation} linking $\zeta(s)$ and $\zeta(1 - s)$, which gives two symmetries. First, $\zeta(s)$ has ``trivial'' zeros at the negative even integers $s = -2, -4, -6, \dots$. Second, because the Euler product never vanishes for $\Re s > 1$, the functional equation confines all remaining (``nontrivial'') zeros to the closed strip $0 \le \Re s \le 1$, symmetric across the vertical \emph{critical line} $\Re s = 1/2$ (pairing $\rho$ with $1 - \rho$).
+Equivalently, expanding each prime factor as a geometric series $(1 - p^{-s})^{-1} = 1 + p^{-s} + p^{-2s} + \cdots$ and multiplying them together produces $1/n^s$ exactly once for each $n \ge 1$, encoding unique prime factorization in a single formula.
+
+\aside{Riemann's complex step.}
+Euler treated $s$ as a real variable (computing, for example, $\zeta(2) = \pi^2/6$). In his 1859 paper, Bernhard Riemann substituted a \emph{complex} number $s = \sigma + it$, turning Euler's real function into the \textbf{Riemann zeta function}. Writing $n^{-s} = n^{-\sigma} e^{-it\ln n}$ separates the decay rate~$n^{-\sigma}$ from a pure rotation around the unit circle at frequency $\ln n$, turning the sum into a wave detector for the primes. Riemann extended $\zeta(s)$ by analytic continuation (extending the function uniquely to a wider complex domain while keeping it complex-differentiable) to the whole complex plane, where its only singularity is a simple pole at $s = 1$ (blowing up like $1/(s-1)$). He also proved a \emph{functional equation} linking $\zeta(s)$ and $\zeta(1 - s)$, which gives two symmetries. First, $\zeta(s)$ has ``trivial'' zeros at the negative even integers $s = -2, -4, -6, \dots$. Second, because the Euler product never vanishes for $\Re s > 1$, the functional equation confines all remaining (``nontrivial'') zeros to the closed strip $0 \le \Re s \le 1$, symmetric across the vertical \emph{critical line} $\Re s = 1/2$ (pairing $\rho$ with $1 - \rho$).
 
 In 1896, Hadamard and de la Vall\'ee Poussin proved that $\zeta(s)$ has no zeros on the boundary line $\Re s = 1$, and hence none on $\Re s = 0$. That nonvanishing theorem is equivalent to the Prime Number Theorem and places every nontrivial zero strictly inside the open \emph{critical strip} $0 < \Re s < 1$. Because $\zeta(s)$ takes real values on the real axis, nonreal zeros also come in complex-conjugate pairs $\rho$ and $\bar{\rho}$ (Figure~\ref{fig:critical-strip}).
 
-Therefore, if any nontrivial zero lay off the critical line, either $\rho$ or $1 - \rho$ would have real part strictly greater than~$1/2$. How close the zeros stay to $\Re s = 1/2$ directly governs the prime-counting error $|\pi(x) - \operatorname{li}(x)|$ (where $\operatorname{li}(x) = \int_2^x dt/\ln t$). Unconditionally after 1896, that error beats $x/(\ln x)^k$ for every fixed power $k$ (even $k = 1000$), yet never dropped below a smaller power $x^{1-a}$ (even $x^{0.999}$ remained open before late 2026). Confining all nontrivial zeros to a narrower strip $a \le \Re s \le 1 - a$ (the \emph{quasi-Riemann hypothesis}) drops the error to $O(x^{1 - a + \eps})$ for every $\eps > 0$. The full \textbf{Riemann hypothesis} pushes $a$ all the way to $1/2$, asserting that every nontrivial zero satisfies $\Re\rho = 1/2$, which is equivalent to keeping $|\pi(x) - \operatorname{li}(x)|$ on the random-walk scale $O(\sqrt{x}\ln x)$. (For every $x$ ever computed directly, $\pi(x)$ sits below $\operatorname{li}(x)$ because prime squares bias the count by roughly $-\sqrt{x}/\ln x$; yet in 1914 Littlewood proved the sign flips infinitely often, with the first crossover now known to occur before $1.4 \times 10^{316}$, far below Skewes's 1933 bound $10^{10^{10^{34}}}$.)
+Therefore, if any nontrivial zero lay off the critical line, either $\rho$ or $1 - \rho$ would have real part strictly greater than~$1/2$. How close the zeros stay to $\Re s = 1/2$ directly governs the prime-counting error $|\pi(x) - \operatorname{li}(x)|$. Unconditionally after 1896, that error beats $x/(\ln x)^k$ for every fixed power $k$ (even $k = 1000$), yet never dropped below a smaller power $x^{1-a}$ (even $x^{0.999}$ remained open before late 2026). Confining all nontrivial zeros to a narrower strip $a \le \Re s \le 1 - a$ (the \emph{quasi-Riemann hypothesis}) drops the error to $O(x^{1 - a + \eps})$ for every $\eps > 0$. The full \textbf{Riemann hypothesis} pushes $a$ all the way to $1/2$, asserting that every nontrivial zero satisfies $\Re\rho = 1/2$, which is equivalent to keeping $|\pi(x) - \operatorname{li}(x)|$ on the random-walk scale $O(\sqrt{x}\ln x)$. (For every $x$ ever computed directly, $\pi(x)$ sits below $\operatorname{li}(x)$ because prime squares bias the count by roughly $-\sqrt{x}/\ln x$; yet in 1914 Littlewood proved the sign flips infinitely often, with the first crossover now known to occur before $1.4 \times 10^{316}$, far below Skewes's 1933 bound $10^{10^{10^{34}}}$.)
 
 \begin{figure}[!htb]\centering
 \begin{tikzpicture}[font=\small,>=Stealth,scale=1.1]
@@ -2746,6 +2763,97 @@ The 2026 results surveyed here appear in recent preprints. The scope notes in th
 \href{https://github.com/openai/math/blob/main/lean/docs/385.md}{Beal and Fermat}.
 The last describes an argument distinct from the paper's proof and excludes the main theorems of~\cite{SimAdelic,SpecHeight,EMW}. Formalizing one theorem does not certify every surrounding proof or this exposition. For an early community perspective on these preprints, independent Lean checks, and the open conceptual question of how much of arithmetic tensor geometry is essential versus replaceable by more direct arguments, see John Baez's December~2026 notes~\cite{Bae26a,Bae26b}; as Baez observes, mathematics digests new methods at a slower pace than the internet.
 \FloatBarrier
+\appendix
+
+% Appendix A
+\chapter{A plain-English paper trail}
+\label{app:paper-trail}
+This appendix strips away almost all notation and walks through the chain of papers behind this book from 1937 to December~2026 in plain English. It deliberately leans hard on the single repeating mechanism that connects them: \emph{assign consistent prices to multi-way arrays, prove those prices exist by ruling out a self-compressing computer program, lift the pricing rule to integer arrays by balancing ordinary size against rank lost modulo primes, and use that budget to rule out forbidden objects.}
+
+That framing is a deliberate caricature. Every 2026 preprint still adds heavy domain-specific machinery on top of the shared engine (we point out where the caricature stops at the end). Still, viewing the papers as rungs of one ladder makes it easier to see how ideas born inside separate specialties grew into one toolkit.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+Stage & Key papers & Role in the shared mechanism \\
+\midrule
+Pre-2026 & \cite{Wit37,Alm73,PM19,BPR26} & Package lists of invariants and prime-power carries into one algebra. \\
+Pre-2026 & \cite{Str69,Str88,CVZ17,WZ25} & Define consistent tensor prices (spectral points) and link them to geometry. \\
+Pre-2026 & \cite{GR11,BC13} & Balance Euclidean lattice size against divisibility across primes (2 sites). \\
+Nov.~2026 & \cite{Euclid} & Prove Euclidean wire prices exist in any dimension via self-reference. \\
+Nov.~2026 & \cite{Grid,Perm,Sunflower,FFT,MM94} & Feed circuits, sunflowers, FFTs, and $\omega \ge 9/4$ into geometric prices. \\
+Dec.~2026 & \cite{ATG,Adelic,SimAdelic} & Lift wire prices to integer arrays, balancing $\ln\|T\|_F$ against all primes. \\
+Dec.~2026 & \cite{ERH,ABC,Vojta,Beal,Monodromy,Schanuel,OddZeta} & Encode primes, integer sums, and periods as tensors to test conjectures. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Pre-2026 foundations: building the price list}
+Four separate threads built the vocabulary before 2026.
+
+\aside{1. Witt vectors and root products: turning lists into an algebra~\cite{Wit37,Alm73,Gra78,Ram15,PM19,BPR26}.}
+\emph{What was stuck:} In algebra and number theory, people kept meeting sequences of measurements (such as power sums of eigenvalues, point counts over finite fields, or base-$p$ digits with carries modulo $p^k$) that had to turn ``pool two alternatives'' into addition and ``combine two independent choices'' into multiplication.
+\emph{The core move:} Ernst Witt~\cite{Wit37} built a ring of coordinate tuples whose addition and multiplication automatically track prime-power carries. Later, Almkvist~\cite{Alm73}, Grayson~\cite{Gra78}, and Ramachandran~\cite{Ram15} showed that characteristic polynomials of matrices populate the ``big'' Witt ring, and P\'erez-Marco~\cite{PM19} (with Barsky and Ramis~\cite{BPR26}) presented its multiplication directly by multiplying roots pairwise (the e\~ne product).
+\emph{What it feeds forward:} Section~1.5 uses this pattern to motivate spectral points from two lists of numbers; Chapter~6 uses Witt carries modulo $p^k$ to separate repeated prime powers in $a + b = c$.
+
+\aside{2. Strassen's seven products and asymptotic spectrum: pricing tensors in bulk~\cite{Str69,Str87,Str88,Str91}.}
+\emph{What was stuck:} Strassen~\cite{Str69} showed that $2\times 2$ matrix multiplication takes $7$ multiplications instead of~$8$, launching decades of faster algorithms, yet ordinary matrix rank could not tell $2\times 2$ matrix multiplication ($M_2$) apart from four independent products ($D_4$). How do you ever prove that a large block of one multi-index computation cannot simulate another?
+\emph{The core move:} In~\cite{Str88}, Strassen proved a duality theorem (Theorem~1.4): many copies of tensor~$A$ can build many copies of tensor~$B$ if and only if \emph{every} consistent pricing rule (a spectral point turning direct sums into $+$ and tensor products into $\times$, while never rising under local linear maps) prices~$A$ at least as high as~$B$.
+\emph{What it feeds forward:} Every lower bound in this book reduces to Strassen's recipe: find one spectral point that prices the target higher than the allowed budget.
+
+\aside{3. Lattice heights and Arakelov geometry: tracking denominators~\cite{GR11,BC13}.}
+\emph{What was stuck:} Over a field like $\Q$ or $\C$, rescaling a matrix row by $37$ is free. Over the integers $\Z$, reversing that rescaling divides by $37$, which destroys integrality. Number theorists needed sharp rules relating the geometric size of an integer matrix or lattice to its divisibility across primes.
+\emph{The core move:} Gaudron--R\'emond~\cite{GR11} and Bost--Chen~\cite{BC13} treated ordinary Euclidean size (the ``infinite place'') and divisibility at every prime~$p$ on the same footing, proving clean height inequalities that behave well under tensor products.
+\emph{What it feeds forward:} This is the two-index matrix prototype for Chapter~4's adelic budget, where ordinary size $\ln\|T\|_F$ caps how much rank can disappear across all primes combined.
+
+\aside{4. Slice rank and quantum functionals: the first geometric prices~\cite{TS16,VC16,CVZ17,WZ25}.}
+\emph{What was stuck:} For almost thirty years after Strassen's 1988 paper, almost no concrete spectral points were known beyond ordinary matrix rank (flattening one index against the rest). Knowing Strassen's axioms did not tell anyone how to build points that could actually see three-way or four-way structure.
+\emph{The core move:} Tao and Sawin~\cite{TS16} framed the 2016 cap-set breakthrough as ``slice rank'' on three-index arrays. Shortly afterward, Christandl, Vrana, and Zuiddam~\cite{CVZ17} (building on~\cite{VC16} and surveyed with Wigderson in~\cite{WZ25}) borrowed quantum entropy from physics to construct a rich continuous family of three-site spectral points over~$\C$, pricing every triangle of wires by ordinary edge lengths.
+\emph{What it feeds forward:} They revealed that spectral points behave like geometry on sites, while leaving open the barrier at four or more sites (and over finite fields, where complex quantum states do not exist).
+
+\section{The 2026 core engine: geometry, self-reference, and primes}
+Two foundational clusters of late-2026 preprints construct the general pricing engine that Chapters~2--4 build step by step.
+
+\aside{5. Euclidean wire prices by self-referential contradiction (Nov.~2026)~\cite{Euclid}.}
+\emph{What was stuck:} On four sites arranged as a square, hand-crafted geometric candidates break Strassen's rules (averaging matrix cuts fails additivity because $3 \neq 2\sqrt{2}$ in Section~2.3). Nobody knew how to write down a formula for Euclidean spectral points in arbitrary dimension over arbitrary fields.
+\emph{The core move:} Do not write down a formula at all. Prove that Euclidean wire prices \emph{must exist} by contradiction (Chapter~3). Suppose there were a dimensional ceiling above which Euclidean spectral points failed. Strassen's duality hands back a compressed tensor plan that saves operations. Plugging that plan into a parsimonious execution checker (combining Batcher's sorting network~\cite{Bat68} and nearly linear memory checks~\cite{GS89,BS13}, in the spirit of Ryan Williams's algorithmic diagonalization~\cite{Wil13}) lets a computer program verify its own compressed execution trace and produce a logical contradiction.
+\emph{What it feeds forward:} Delivers Theorem~2.1 (mean-width wire prices in any Euclidean dimension over any field) without a single explicit formula.
+
+\aside{6. Arithmetic tensor geometry and simultaneous adelic comparison (Dec.~2026)~\cite{ATG,Adelic,SimAdelic}.}
+\emph{What was stuck:} Moving from a field to the integers introduces a new trap: a small real perturbation and a perturbation divisible by~$2$ can be harmless individually yet team up to cut matrix rank in half (Section~4.1). Exact tensor restriction breaks down.
+\emph{The core move:} Re-run the self-referential existence proof with \emph{controlled errors} (tolerating small real error at $\infty$ and divisible error modulo prime powers). The resulting simultaneous adelic comparison produces compatible spectral prices at $\infty$ and at every prime~$p$ at once, bound together by one global conservation law: the total price lost to rank drops across all primes cannot exceed $\ln\|T\|_F$. To read repeated prime powers smoothly inside this budget, the framework adds two algebraic tools from Section~4.7: Bose's 1924 statistical weighting on prime powers and a first-order prime derivative.
+\emph{What it feeds forward:} Supplies the master inequality used by every arithmetic preprint in Chapters~5--7.
+
+\section{Feeding computation into the Euclidean engine}
+Once Theorem~2.1 hands us Euclidean wire prices in any dimension, several long-standing computational questions reduce to choosing a point configuration and measuring its mean-width shadow.
+
+\aside{7. Circuits, the permanent, sunflowers, and Fourier transforms (Nov.~2026)~\cite{Grid,Perm,Sunflower,FFT,IntMult}.}
+\emph{The core move:} Represent a computation or combinatorial family as a multi-site tensor and place its sites in Euclidean space so that the target object has a larger mean-width shadow than any small circuit or sparse family can pay for. A four-point square (and larger grids) separates Valiant's algebraic complexity classes $\VP \neq \VNP$ and yields superpolynomial circuit bounds for the permanent~\cite{Grid,Perm}; a high-dimensional simplex prices intersections to give an exponential bound for the sunflower conjecture~\cite{Sunflower}; and a $2\times 2$ crossed rectangle forces the $\Omega(N\sqrt{\log N})$ lower bound for finite Fourier transforms~\cite{FFT} (with a companion tape-movement bound for integer multiplication~\cite{IntMult}).
+\emph{Shared spine:} Pure Chapter~2. Once the Euclidean prices exist, each result boils down to choosing the right geometry and auditing its shadow budget.
+
+\aside{8. Matrix multiplication $\omega = 9/4$ (Oct.--Nov.~2026)~\cite{NineFourths,ABVZ26,MM94}.}
+\emph{The core move:} Here two completely separate methods meet at the same fraction. The upper bound $\omega \le 9/4$~\cite{NineFourths,ABVZ26} does \emph{not} use spectral prices at all; it is an explicit algebraic algorithm multiplying matrices via polynomials and border rank (continuing Strassen's 1969 algorithm thread). The lower bound $\omega \ge 9/4$~\cite{MM94} stays inside the spectral engine, but must leave Euclidean space because every Euclidean triangle stalls at $\omega \ge 2$ (Section~2.7). It switches to a four-point non-Euclidean tripod (three tips at distance~$2$, hub at distance~$1$), where a three-way shared bit costs $8/3$ instead of~$3$ (giving $6/(8/3) = 9/4$), and adapts Chapter~3's self-referential contradiction to show that $\omega < 9/4$ would force a high-dimensional spherical collapse into an impossible acceleration.
+
+\section{Feeding number theory into the adelic engine}
+The December~2026 arithmetic preprints follow one broad script: suppose a famous conjecture fails, turn that counterexample into an integer tensor whose prime divisibility looks abnormally cheap, and let Chapter~4's adelic budget rule it out.
+
+\aside{9. Extended Riemann hypothesis for Dedekind zeta functions~\cite{ERH}.}
+\emph{The vague hint:} Build an integer tensor that encodes prime-power residues while hiding a secret base-$q$ digit behind a random mask (Chapter~5's one-time pad). Paying for the exact output costs a fixed amount of information per hidden digit. By Riemann's explicit formula, any zero of $\zeta_K(s)$ off the critical line $\Re s = 1/2$ would create long stretches where primes appear denser than random; packing those primes into the tensor lets finite-prime rank drops consume more than the Euclidean budget $\ln\|T\|_F$, contradicting the adelic comparison.
+
+\aside{10. $abc$, Vojta's inequality, Beal, and Erd\H{o}s--Mollin--Walsh~\cite{ABC,Vojta,SpecHeight,Beal,EMW}.}
+\emph{The vague hint:} For polynomials, Mason--Stothers proves $abc$ in five lines because an ordinary derivative turns a repeated root $(x-r)^k$ into a factor of multiplicity $k-1$. Over the integers, there is no ordinary derivative. Chapter~6 replaces it with Chapter~4's prime derivative and Witt coordinates, building an integer tensor that separates simple prime factors from repeated prime powers. If $a + b = c$ (or a higher-dimensional point in Vojta's conjecture, or an exponential equation $A^x + B^y = C^z$ in Beal's conjecture) packed huge prime powers into a small radical, the finite-prime savings would again overflow the Euclidean budget.
+
+\aside{11. Periods, Schanuel's conjecture, and odd zeta values~\cite{Monodromy,Schanuel,OddZeta}.}
+\emph{The vague hint:} Suppose an unexpected polynomial equation linked classical periods (like $\pi$ or logarithms), exponentials $e^{z_j}$, or odd zeta values $\zeta(3), \zeta(5), \dots$ (Chapter~7). Encode the algebraic equation into a growing family of integer tensors built from $2^r$-th roots (for periods) or abstract field derivations (for Schanuel). Moving along a loop around a singularity (monodromy) or applying a derivation tests whether the polynomial relation survives symmetry. If any relation failed to survive, one side of Chapter~4's adelic comparison would stay bounded while the other grew without limit, forcing every algebraic relation to be symmetric and hence trivial.
+
+\Needspace{8\baselineskip}\section{Where the caricature stops}
+Summarizing a hundred years of mathematics and twenty late-2026 preprints as one repeating script inevitably flattens out real difficulty. Keep two caveats in mind when reading the primary papers:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Heavy domain machinery sits on top of the spine.} Chapter~4's adelic comparison does not solve number theory by itself. The Riemann-hypothesis preprint~\cite{ERH} still relies on smoothed explicit formulas and Stepanov--Bombieri auxiliary-function ideas; the $abc$ and Vojta preprints~\cite{ABC,Vojta,SpecHeight} add Witt carries, jet differentials, and delicate projective-line height estimates; and the transcendence preprints~\cite{Monodromy,Schanuel,OddZeta} bring in monodromy groups, field derivations, and shuffle algebras. Similarly, the matrix-multiplication upper bound $\omega \le 9/4$~\cite{NineFourths,ABVZ26} is an independent algebraic algorithm outside the lower-bound engine.
+  \item \textbf{Ongoing verification and conceptual distillation.} All 2026 results discussed here are recent preprints undergoing community scrutiny and partial Lean formalization (Section~8.4). As John Baez and others have emphasized~\cite{Bae26a,Bae26b}, it remains an open conceptual question how much of arithmetic tensor geometry is genuinely indispensable for each theorem, and which pieces might eventually simplify into more direct arguments.
+\end{itemize}
+\FloatBarrier
 \backmatter
 \renewcommand{\bibname}{References}
 
@@ -2985,6 +3093,9 @@ A.~Wigderson and J.~Zuiddam, \emph{Asymptotic Spectra: Theory, Applications and 
 
 \bibitem{Wil13}
 R.~Williams, \emph{Improving exhaustive search implies superpolynomial lower bounds}, \href{https://doi.org/10.1137/10080703X}{SIAM J.\ Comput.\ \textbf{42} (2013), 1218--1244}.
+
+\bibitem{Wit37}
+E.~Witt, \emph{Zyklische K\"orper und Algebren der Charakteristik $p$ vom Grad $p^n$}, \href{https://doi.org/10.1515/crll.1937.176.126}{J.\ Reine Angew.\ Math.\ \textbf{176} (1937), 126--140}.
 \end{thebibliography}
 }
 
